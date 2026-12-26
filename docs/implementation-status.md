@@ -14,18 +14,18 @@ Version 0.1.0, state of 26 December 2026. Results are listed only when the check
 | Generator and rules with 62 different seeds | nothing missing, nothing additional |
 | ESLint, TypeScript, production build of the frontend | no errors |
 | Playwright against the Docker stack, desktop and smartphone, with axe | 12 passed |
+| GitHub Actions on Ubuntu, first run on 26 December 2026 | all four jobs passed: 1012 backend tests, 12 browser tests with the Chromium bundled with Playwright, dependency audit, secret scan of the history |
 | Start in production mode in a separate Compose project | starts; API docs off; refuses the placeholder key and demo users |
 | `pip-audit`, `npm audit` | no known vulnerabilities on that day |
 | gitleaks on the working directory | only files that Git ignores: the local `.env` and the build output of Next.js |
 | Assistant with a local Ollama model (`qwen3.5:4b`) | 3 explanations and 1 summary, 14 to 22 seconds each |
 
-The browser tests used an installed Chromium build (1243) that differs from the build bundled with Playwright 1.66.
+The local browser tests used an installed Chromium build (1243) that differs from the build bundled with Playwright 1.66.
 
 ## Not run
 
 | Topic | State |
 | --- | --- |
-| GitHub Actions | the workflow file exists; it has never run on GitHub |
 | Real SAP system | none was available; the S/4HANA adapter was tested with scripted HTTP responses |
 | OpenAI provider | tested with scripted responses only |
 | Semantic matching | code path tested without a real model; off by default |
