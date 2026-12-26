@@ -1,0 +1,47 @@
+{
+  "description": "Template with placeholders only. Replace every <...> value with the interface that your SAP project has released for reading. Copy the file outside of the repository, set S4HANA_CONFIG_PATH to it and put the token into S4HANA_TOKEN.",
+  "base_url": "https://<host-of-your-system>",
+  "timeout_seconds": 30,
+  "ca_bundle_path": null,
+  "entities": {
+    "business_partners": {
+      "path": "/<path-of-your-business-partner-interface>",
+      "items_path": ["<key-that-contains-the-list>"],
+      "fields": {
+        "partner_number": "<source-field>",
+        "partner_type": "<source-field-with-PERSON-or-ORGANIZATION>",
+        "organization_name": "<source-field>",
+        "first_name": "<source-field>",
+        "last_name": "<source-field>",
+        "street": "<source-field>",
+        "house_number": "<source-field>",
+        "postal_code": "<source-field>",
+        "city": "<source-field>",
+        "country": "<source-field>"
+      },
+      "query": {},
+      "pagination": {
+        "mode": "offset",
+        "position_param": "<parameter-for-the-start-position>",
+        "size_param": "<parameter-for-the-page-size>",
+        "page_size": 500
+      }
+    },
+    "contract_accounts": {
+      "path": "/<path-of-your-contract-account-interface>",
+      "items_path": [],
+      "fields": {
+        "account_number": "<source-field>",
+        "partner_number": "<source-field>"
+      },
+      "query": {},
+      "pagination": {
+        "mode": "page",
+        "position_param": "<parameter-for-the-page-number>",
+        "size_param": "<parameter-for-the-page-size>",
+        "page_size": 200,
+        "first_page": 1
+      }
+    }
+  }
+}

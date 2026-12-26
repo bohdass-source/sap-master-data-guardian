@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Neutral surfaces with a slightly warm tone */
+  --color-canvas: #f6f5f1;
+  --color-surface: #ffffff;
+  --color-sunken: #efede7;
+  --color-line: #dedbd2;
+  --color-line-strong: #8b877c;
+
+  --color-ink: #17212b;
+  --color-ink-soft: #45505b;
+  --color-ink-faint: #626b74;
+
+  --color-shell: #111c26;
+  --color-shell-raised: #1d2b38;
+  --color-shell-line: #2b3b49;
+  --color-shell-text: #c3ccd4;
+
+  /* Aurora accent */
+  --color-accent: #0a7566;
+  --color-accent-strong: #075b50;
+  --color-accent-soft: #e0f0ec;
+  --color-aurora: #4fd1b3;
+
+  --color-critical: #b3261e;
+  --color-critical-soft: #fbe9e7;
+  --color-high: #b0470a;
+  --color-high-soft: #fcede1;
+  --color-medium: #835c00;
+  --color-medium-soft: #faf0d2;
+  --color-warning-fill: #c79a2b;
+  --color-low: #4a5a6a;
+  --color-low-soft: #e8ecef;
+  --color-good: #1c6b34;
+  --color-good-soft: #e3f2e6;
+
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  dialog::backdrop {
+    background-color: rgb(17 28 38 / 0.55);
+  }
+}
+
+@layer components {
+  .on-shell :focus-visible,
+  .on-shell:focus-visible {
+    outline-color: var(--color-aurora);
+  }
+}
+
+@keyframes enter-dialog {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes enter-drawer {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@utility animate-dialog {
+  animation: enter-dialog 300ms var(--ease-settle);
+}
+
+@utility animate-drawer {
+  animation: enter-drawer 500ms var(--ease-settle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

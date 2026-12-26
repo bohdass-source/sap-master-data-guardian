@@ -1,0 +1,148 @@
+# Local stack. Only the web UI and the API are published, both on 127.0.0.1.
+name: sap-master-data-guardian
+
+x-backend: &backend
+  build: ./backend
+  image: guardian-backend:0.1.0
+  environment: &backend-env
+    ENVIRONMENT: ${ENVIRONMENT:-development}
+    LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    DATABASE_URL: postgresql+psycopg://guardian:${POSTGRES_PASSWORD:?copy .env.example to .env first}@db:5432/guardian
+    REDIS_URL: redis://redis:6379/0
+    SECRET_KEY: ${SECRET_KEY:?copy .env.example to .env first}
+    COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+    AI_PROVIDER: ${AI_PROVIDER:-offline}
+    AI_ALLOW_EXTERNAL: ${AI_ALLOW_EXTERNAL:-false}
+    OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+    OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.1}
+    OPENAI_MODEL: ${OPENAI_MODEL:-}
+    MOCK_SAP_URL: http://mock-sap:8000
+    MOCK_SAP_TOKEN: ${MOCK_SAP_TOKEN:-local-mock-token}
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  read_only: true
+  tmpfs: [/tmp]
+  init: true
+  stop_grace_period: 120s
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: guardian
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env first}
+      POSTGRES_DB: guardian
+    volumes: ["db-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U guardian -d guardian"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [internal]
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    # Append-only file: queued jobs survive a restart.
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1"]
+    volumes: ["redis-data:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [internal]
+    restart: unless-stopped
+
+  # One-shot: schema, reference data and (outside production) the local demo users.
+  migrate:
+    <<: *backend
+    environment:
+      <<: *backend-env
+      SEED_DEMO: ${SEED_DEMO:-false}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+    command: ["python", "-m", "app.cli", "setup"]
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [internal]
+    restart: "no"
+
+  backend:
+    <<: *backend
+    environment:
+      <<: *backend-env
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    ports: ["127.0.0.1:${API_PORT:-8010}:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    # "egress" lets the optional AI providers be reached; db and redis stay on the internal network.
+    networks: [internal, egress]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    restart: unless-stopped
+
+  worker:
+    <<: *backend
+    command: ["python", "-m", "app.workers.main"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    networks: [internal]
+    restart: unless-stopped
+
+  mock-sap:
+    <<: *backend
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      MOCK_SAP_TOKEN: ${MOCK_SAP_TOKEN:-local-mock-token}
+    command: ["uvicorn", "app.integrations.mock_sap.server:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks: [internal]
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    image: guardian-frontend:0.1.0
+    environment:
+      BACKEND_URL: http://backend:8000
+    depends_on:
+      backend: { condition: service_healthy }
+    ports: ["127.0.0.1:${WEB_PORT:-3000}:3000"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/login"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    init: true
+    networks: [internal, egress]
+    restart: unless-stopped
+
+  # Optional: docker compose --profile ollama up -d
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [ollama]
+    volumes: ["ollama-data:/root/.ollama"]
+    networks: [internal, egress]
+    restart: unless-stopped
+
+networks:
+  internal: { internal: true }
+  egress: {}
+
+volumes:
+  db-data:
+  redis-data:
+  ollama-data:

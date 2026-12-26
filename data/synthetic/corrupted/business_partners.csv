@@ -1,0 +1,519 @@
+﻿partner_number;partner_type;organization_name;first_name;last_name;street;house_number;postal_code;city;country;email;phone;changed_on
+0010000001;ORGANIZATION;Kühlhaus Eiszapfen GmbH;;;Amselstraße;45b;00490;Nebelwarder;DE;;+49 000 7078653;2024-11-12
+0010000002;ORGANIZATION;Logistikzentrum Palettenberg AG;;;Nelkenplatz;81;00147;Möwenhörn;DE;;+49 000 1879381;2024-10-10
+0010000003;PERSON;;Ulrike;Birnstiel;Ginsterbogen;50;00147;Möwenhörn;DE;;+49 000 6254481;2023-10-21
+0010000004;PERSON;;Karsten;Fehlhaber;Marderstieg;123a;00415;Sturmhövel;DE;karsten.fehlhaber@post.example;+49 000 7283951;2025-10-14
+0010000005;PERSON;;Detlef;Oellerich;Brombeerhang;75;00447;Grünfinkental;DE;detlef.oellerich@post.example;+49 000 1076162;2024-11-23
+0010000006;PERSON;;Ulrike;Reißmann;Fasanenstraße;128;00211;Bernsteinfurth;DE;;+49 000 3430184;2022-11-19
+0010000007;PERSON;;Tjark;Fuchs;Erlengrund;41a;00258;Wolkenbüttel;DE;tjark.fuchs@post.example;+49 000 5448566;2024-07-23
+0010000008;PERSON;;Xaver;Achterberg;Haselnussweg;119;00211;Bernsteinfurth;DE;xaver.achterberg@mailbox.example;+49 000 4825688;2025-09-21
+0010000009;PERSON;;Lennart;Süßmilch;Kastanienallee;44;00147;Möwenhörn;DE;lennart.suessmilch@nordnetz.example;+49 000 2158161;2024-08-04
+0010000010;PERSON;;Wiebke;Wiedenroth;Eichenplatz;137;00415;Sturmhövel;DE;wiebke.wiedenroth@nordnetz.example;+49 000 2575386;2023-09-14
+0010000011;PERSON;;Wiebke;Niemöller;Kupferstraße;38a;00101;Nordlichtstadt;DE;wiebke.niemoeller@nordnetz.example;+49 000 2712432;2023-06-21
+0010000012;PERSON;;Anja;Quasthoff;Lerchenfeld;57;00415;Sturmhövel;DE;anja.quasthoff@nordnetz.example;+49 000 3431696;2024-11-15
+0010000013;PERSON;;Jasper;Quandt;Wacholderstraße;21;00147;Möwenhörn;DE;jasper.quandt@mailbox.example;+49 000 7115234;2024-04-20
+0010000014;PERSON;;Ulrike;Dähnhardt;Hafenstraße;74;00101;Nordlichtstadt;DE;;;2024-07-28
+0010000015;PERSON;;Philipp;Kuhlmann;Drosselring;57a;00447;Grünfinkental;DE;philipp.kuhlmann@nordnetz.example;;2025-02-23
+0010000016;PERSON;;Hedwig;Nachtigall;Gartenstraße;3a;;Flunderhafen;DE;;+49 000 1496532;2025-04-15
+0010000017;PERSON;;Kerstin;Schönfeld;Wacholderstraße;124;00490;Nebelwarder;DE;kerstin.schoenfeld@mailbox.example;+49 000 8235009;2025-01-03
+0010000018;PERSON;;Arne;Oellerich;Erlengrund;62;00415;Sturmhövel;DE;arne.oellerich@post.example;+49 000 8740519;2023-08-29
+0010000019;PERSON;;Anja;Köhler;Glockenstieg;137;00258;Wolkenbüttel;DE;anja.koehler@nordnetz.example;+49 000 1152526;2023-01-21
+0010000020;PERSON;;Clemens;Niemöller;Deichstraße;6;00304;Flunderhafen;DE;clemens.niemoeller@mailbox.example;+49 000 3148842;2024-04-23
+0010000021;PERSON;;Xaver;Zitzewitz;Buchenstraße;91;00447;Grünfinkental;DE;;+49 000 8301598;2022-07-08
+0010000022;PERSON;;Femke;Kästner;Gartenstraße;105b;00258;Wolkenbüttel;DE;femke.kaestner@post.example;+49 000 7962633;2024-02-12
+0010000023;ORGANIZATION;Einkaufsgemeinschaft Tante Emma eG;;;Zwetschgenhof;7;00123;Sanddornkoog;DE;kontakt@einkaufsgemeinschafttanteemma.example;+49 000 5135462;2024-05-26
+0010000024;PERSON;;Xaver;Pöschel;Ahornweg;39;00211;Bernsteinfurth;DE;xaver.poeschel@post.example;+49 000 5672858;2025-07-30
+0010000025;PERSON;;Jördis;Schlüter;Seglerstraße;51;00415;Sturmhövel;DE;joerdis.schlueter@post.example;+49 000 2383057;2024-12-07
+0010000026;ORGANIZATION;Winzer Traubenlese eG;;;Heckenrosenstraße;63;00258;Wolkenbüttel;DE;kontakt@winzertraubenlese.example;+49 000 5688554;2024-07-27
+0010000027;PERSON;;Silke;Köhler;Heckenrosenstraße;7;00236;Quellmoorhausen;DE;;;2023-06-24
+0010000028;PERSON;;Ulrike;Gärtner;Lerchenfeld;131;00339;Kiefernquell;DE;ulrike.gaertner@mailbox.example;+49 000 4876634;2023-12-10
+0010000029;PERSON;;Volker;Puttkamer;Ahornweg;135;00362;Lichterbrück;DE;volker.puttkamer@post.example;+49 000 9736920;2025-02-05
+0010000030;ORGANIZATION;Getränkemarkt Flaschenpost GmbH & Co. KG;;;Ahornweg;61;00258;Wolkenbüttel;DE;kontakt@getraenkemarktflaschenpost.example;+49 000 7237160;2024-01-30
+0010000031;PERSON;;Nils;Klüver;Ahornweg;37;00147;Möwenhörn;DE;nils.kluever@nordnetz.example;+49 000 5658929;2022-11-20
+0010000032;ORGANIZATION;Druckerei Tintenfisch GmbH;;;Buchenstraße;78a;00211;Bernsteinfurth;DE;;;2023-09-04
+0010000033;PERSON;;Petra;Schönfeld;Schäfergasse;131;00415;Sturmhövel;DE;;+49 000 8800970;2025-10-11
+0010000034;PERSON;;Enno;Grünewald;Kastanienallee;91;00258;Wolkenbüttel;DE;enno.gruenewald@nordnetz.example;+49 000 5499847;2023-08-27
+0010000035;PERSON;;Ilka;Mißfeldt;Buchenstraße;25;00304;Flunderhafen;DE;ilka.missfeldt@post.example;+49 000 5848724;2023-08-27
+0010000036;PERSON;;Yasemin;Fehlhaber;Schäfergasse;34b;00490;Nebelwarder;DE;yasemin.fehlhaber@mailbox.example;+49 000 5795651;2022-09-01
+0010000037;PERSON;;Quirin;Hänsel;Leuchtturmstraße;73;00304;Flunderhafen;DE;quirin.haensel@nordnetz.example;+49 000 6559277;2023-08-02
+0010000038;ORGANIZATION;Angelfreunde Petri Heil e.V.;;;Eichenplatz;26a;00304;Flunderhafen;DE;;;2022-02-11
+0010000039;PERSON;;Rüdiger;Zitzewitz;Haselnussweg;116;00123;Sanddornkoog;DE;ruediger.zitzewitz@nordnetz.example;+49 000 5486881;2025-09-04
+0010000040;PERSON;;Volker;Niemöller;Glockenstieg;10;00339;Kiefernquell;DE;;+49 000 7057788;2023-10-04
+0010000041;PERSON;;Günther;Claußen;Schlehenring;42;00415;Sturmhövel;DE;guenther.claussen@mailbox.example;+49 000 4464938;2022-11-27
+0010000042;PERSON;;Wiebke;Liebknecht;Seglerstraße;74a;00211;Bernsteinfurth;DE;;+49 000 2242529;2025-07-03
+0010000043;PERSON;;Kerstin;Buntrock;Ostseeblick;83b;00339;Kiefernquell;DE;kerstin.buntrock@mailbox.example;+49 000 2221324;2025-02-09
+0010000044;PERSON;;Tjark;Dombrowski;Jasminstraße;116a;00101;Nordlichtstadt;DE;tjark.dombrowski@nordnetz.example;+49 000 1615217;2025-05-01
+0010000045;PERSON;;Nils;Knobloch;Ziegeleistraße;117;00101;Nordlichtstadt;DE;nils.knobloch@nordnetz.example;+49 000 9935217;2023-08-31
+0010000046;PERSON;;Volker;Haberkorn;Seglerstraße;117;00258;Wolkenbüttel;DE;volker.haberkorn@post.example;+49 000 8641763;2023-03-13
+0010000047;PERSON;;Lennart;Haberkorn;Buchenstraße;134;00236;Quellmoorhausen;DE;lennart.haberkorn@nordnetz.example;+49 000 5481321;2023-07-09
+0010000048;PERSON;;Nils;Özdemir;Brombeerhang;90;00415;Sturmhövel;DE;nils.oezdemir@post.example;+49 000 9302662;2022-11-02
+0010000049;PERSON;;Arne;Türk;Rosenstraße;83a;00258;Wolkenbüttel;DE;arne.tuerk@nordnetz.example;+49 000 2054024;2024-09-13
+0010000050;PERSON;;Silke;Stöver;Birkenallee;45;00147;Möwenhörn;DE;silke.stoever@post.example;;2023-02-27
+0010000051;PERSON;;Rüdiger;Niemöller;Rosenstraße;99;00362;Lichterbrück;DE;ruediger.niemoeller@post.example;+49 000 8550402;2022-05-11
+0010000052;PERSON;;Hedwig;Grünewald;Mühlenstraße;134;00123;Sanddornkoog;DE;hedwig.gruenewald@nordnetz.example;+49 000 7549386;2025-09-30
+0010000053;PERSON;;Petra;Dähnhardt;Heckenrosenstraße;29;00211;Bernsteinfurth;DE;petra.daehnhardt@post.example;+49 000 1252931;2025-08-24
+0010000054;PERSON;;Anja;Carstensen;Weidenkamp;41;00211;Bernsteinfurth;DE;anja.carstensen@nordnetz.example;;2024-02-06
+0010000055;;Medizintechnik Pulsschlag AG;;;Rapsblütenweg;39;00101;Nordlichtstadt;DE;;+49 000 8190669;2023-08-16
+0010000056;PERSON;;Tjark;Buntrock;Ziegeleistraße;6;00415;Sturmhövel;DE;tjark.buntrock@nordnetz.example;+49 000 6442896;2023-07-06
+0010000057;PERSON;;Björn;Weißenborn;Salzwiesen;125;00101;Nordlichtstadt;DE;bjoern.weissenborn@post.example;+49 000 2596571;2025-04-15
+0010000058;PERSON;;Tjark;Kästner;Erlengrund;26;00362;Lichterbrück;DE;tjark.kaestner@mailbox.example;+49 000 6661739;2022-02-08
+0010000059;PERSON;;Carla;Uhlenbrock;Brombeerhang;113b;00211;Bernsteinfurth;DE;carla.uhlenbrock@nordnetz.example;+49 000 4892609;2023-09-21
+0010000060;PERSON;;Ilka;Grünewald;Fliederweg;136b;00447;Grünfinkental;DE;ilka.gruenewald@nordnetz.example;+49 000 2658038;2022-12-22
+0010000061;PERSON;;Xaver;Liebknecht;Uferpromenade;54;00339;Kiefernquell;DE;xaver.liebknecht@mailbox.example;+49 000 9510939;2023-05-25
+0010000062;PERSON;;Frauke;Ahlgrimm;Brombeerhang;25b;00101;Nordlichtstadt;DE;;;2023-03-27
+0010000063;PERSON;;Hedwig;Schlüter;Jasminstraße;32;00362;Lichterbrück;DE;hedwig.schlueter@nordnetz.example;+49 000 1008846;2025-06-10
+0010000064;PERSON;;Gesa;Bäcker;Gartenstraße;92;00415;Sturmhövel;DE;gesa.baecker@nordnetz.example;+49 000 9262936;2025-11-30
+0010000065;PERSON;;Günther;Zitzewitz;Heckenrosenstraße;91a;00490;Nebelwarder;DE;;+49 000 6279989;2023-07-25
+0010000066;ORGANIZATION;Kleingartenverein Harkenfreunde e.V.;;;Distelpfad;59;00490;Nebelwarder;DE;kontakt@kleingartenvereinharkenfreunde.example;;2022-05-24
+0010000067;ORGANIZATION;Kaufhaus Drehtür AG;;;Fliederweg;51;00147;Möwenhörn;DE;kontakt@kaufhausdrehtuer.example;+49 000 3986158;2024-09-27
+0010000068;ORGANIZATION;Immobilien Schlüsselbund AG;;;Quittengarten;44;00490;Nebelwarder;DE;kontakt@immobilienschluesselbund.example;+49 000 2560419;2022-03-13
+0010000069;PERSON;;Ilka;Jablonski;Torfstecherweg;64;00447;Grünfinkental;DE;ilka.jablonski@mailbox.example;+49 000 7969038;2024-04-20
+0010000070;PERSON;;Elke;Faßbender;Tannenhöhe;22b;00123;Sanddornkoog;DE;;+49 000 1015904;2023-08-30
+0010000071;PERSON;;Bärbel;Haberkorn;Deichstraße;129b;00490;Nebelwarder;DE;baerbel.haberkorn@mailbox.example;+49 000 1914334;2025-05-04
+0010000072;PERSON;;Jördis;Schönfeld;Zwetschgenhof;131;00258;Wolkenbüttel;DE;joerdis.schoenfeld@post.example;+49 000 9726956;2025-08-27
+0010000073;PERSON;;Mechthild;Unverzagt;Ziegeleistraße;53b;00447;Grünfinkental;DE;mechthild.unverzagt@mailbox.example;+49 000 7150918;2023-09-12
+0010000074;ORGANIZATION;Fischräucherei Aalglatt GmbH;;;Bachstelzengasse;104a;00258;Wolkenbüttel;DE;kontakt@fischraeuchereiaalglatt.example;+49 000 4072440;2025-11-18
+0010000075;PERSON;;Detlef;Wagenknecht;Heckenrosenstraße;88b;00123;Sanddornkoog;DE;;+49 000 1832141;2024-06-08
+0010000076;ORGANIZATION;Ruderclub Steuerbord e.V.;;;Pappelstraße;79a;00362;Lichterbrück;DE;;+49 000 2307949;2022-12-23
+0010000077;PERSON;;Tjark;Brüggemann;Kastanienallee;61a;00101;Nordlichtstadt;DE;tjark.brueggemann@mailbox.example;;2022-04-12
+0010000078;PERSON;;Lieselotte;Lüdtke;Lindenstraße;113b;00147;Möwenhörn;DE;lieselotte.luedtke@nordnetz.example;+49 000 2942325;2022-08-27
+0010000079;PERSON;;Okko;Wagenknecht;Amselstraße;121;00447;Grünfinkental;DE;okko.wagenknecht@mailbox.example;+49 000 9549477;2025-04-06
+0010000080;PERSON;;Frauke;Schönfeld;Bachstelzengasse;90;00211;Bernsteinfurth;DE;frauke.schoenfeld@mailbox.example;+49 000 2165786;2022-05-26
+0010000081;PERSON;;Gesa;Nüßlein;Veilchenstraße;14a;00101;Nordlichtstadt;DE;;;2023-11-08
+0010000082;PERSON;;Arne;Großkopf;Fliederweg;54a;00211;Bernsteinfurth;DE;;+49 000 2339983;2025-09-21
+0010000083;ORGANIZATION;Schuhmacherei Absatzhoch e.K.;;;Glockenstieg;46;00304;Flunderhafen;DE;kontakt@schuhmachereiabsatzhoch.example;+49 000 8000485;2025-01-16
+0010000084;PERSON;;Lieselotte;Nachtigall;Salzwiesen;127b;00123;Sanddornkoog;DE;;+49 000 8197207;2025-08-30
+0010000085;PERSON;;Ingo;Langhammer;Birkenallee;59;00362;Lichterbrück;DE;;+49 000 7185238;2022-01-04
+0010000086;PERSON;;Jördis;Iversen;Ahornweg;80;00123;Sanddornkoog;DE;joerdis.iversen@post.example;;2025-01-31
+0010000087;PERSON;;Jasper;Türk;Haselnussweg;65;00304;Flunderhafen;DE;jasper.tuerk@nordnetz.example;+49 000 7327813;2022-11-20
+0010000088;PERSON;;Lennart;Großkopf;Drosselring;55;00236;Quellmoorhausen;DE;;+49 000 9370204;2023-01-15
+0010000089;PERSON;;Björn;Grünewald;Schäfergasse;127b;00211;Bernsteinfurth;DE;bjoern.gruenewald@post.example;+49 000 7559144;2022-03-29
+0010000090;PERSON;;Hedwig;Fuchs;Jasminstraße;115;00304;Flunderhafen;DE;hedwig.fuchs@mailbox.example;+49 000 4466209;2025-06-30
+0010000091;ORGANIZATION;Großbäckerei Teigling GmbH & Co. KG;;;Igelwinkel;88;00362;Lichterbrück;DE;kontakt@grossbaeckereiteigling.example;;2025-03-29
+0010000092;PERSON;;Petra;Mönkemeier;Hafenstraße;46b;00447;Grünfinkental;DE;petra.moenkemeier@nordnetz.example;+49 000 3367787;2025-11-12
+0010000093;PERSON;;Carla;Haberkorn;Kranichufer;33b;00123;Sanddornkoog;DE;carla.haberkorn@mailbox.example;+49 000 7897291;2025-03-10
+0010000094;ORGANIZATION;Maschinenbau Zahnrad Süd GmbH;;;Bachstelzengasse;23;00339;;DE;kontakt@maschinenbauzahnradsued.example;+49 000 7511421;2024-07-06
+0010000095;PERSON;;Gesa;Dühring;Heckenrosenstraße;133;00447;Grünfinkental;DE;;+49 000 2066127;2024-09-01
+0010000096;PERSON;;Frauke;Knobloch;Rapsblütenweg;46;00415;Sturmhövel;DE;frauke.knobloch@nordnetz.example;;2024-03-22
+0010000097;PERSON;;Volker;Sauerbier;Fliederweg;4;00415;Sturmhövel;DE;volker.sauerbier@mailbox.example;+49 000 9717158;2022-06-04
+0010000098;PERSON;;Dörte;Brüggemann;Kastanienallee;118a;00339;Kiefernquell;DE;;+49 000 1964514;2025-09-22
+0010000099;PERSON;;Zoran;Bindewald;Kapitänsweg;3;00236;Quellmoorhausen;DE;;+49 000 1889766;2024-10-29
+0010000100;PERSON;;Björn;Pfefferkorn;Kranichufer;67;00362;Lichterbrück;DE;bjoern.pfefferkorn@mailbox.example;+49 000 5319935;2024-10-18
+0010000101;PERSON;;Arne;Buntrock;Schlehenring;26;00101;Nordlichtstadt;DE;arne.buntrock@nordnetz.example;+49 000 1163755;2022-08-02
+0010000102;PERSON;;Uwe;Gärtner;Rosenstraße;100b;00101;Nordlichtstadt;DE;uwe.gaertner@mailbox.example;+49 000 3014481;2024-11-18
+0010000103;PERSON;;Zeynep;Hänsel;Kastanienallee;135;00236;Quellmoorhausen;DE;zeynep.haensel@mailbox.example;;2024-01-08
+0010000104;PERSON;;Dörte;Kuhlmann;Marderstieg;9;00211;Bernsteinfurth;DE;doerte.kuhlmann@nordnetz.example;+49 000 4028482;2025-02-08
+0010000105;PERSON;;Wolfgang;Dietzel;Ginsterbogen;115a;00339;Kiefernquell;DE;wolfgang.dietzel@nordnetz.example;+49 000 2940778;2025-10-10
+0010000106;PERSON;;Zoran;Zitzewitz;Quittengarten;49;00236;Quellmoorhausen;DE;zoran.zitzewitz@post.example;;2022-12-02
+0010000107;PERSON;;Philipp;Mißfeldt;Ostseeblick;55;00415;Sturmhövel;DE;;+49 000 4381063;2022-05-02
+0010000108;PERSON;;Malte;Siebenschläfer;Marderstieg;134a;00147;Möwenhörn;DE;;;2024-11-22
+0010000109;PERSON;;Ingo;Süßmilch;Mühlenstraße;104;00447;Grünfinkental;DE;;+49 000 3345997;2025-11-06
+0010000110;PERSON;;Nils;Nüßlein;Bachstelzengasse;8;00147;Möwenhörn;DE;;+49 000 6094630;2024-08-24
+0010000111;PERSON;;Lennart;Kuhlmann;Bachstelzengasse;64;00123;Sanddornkoog;DE;lennart.kuhlmann@post.example;+49 000 5027841;2023-07-24
+0010000112;PERSON;;Wolfgang;Dombrowski;Gartenstraße;12;00211;Bernsteinfurth;DE;wolfgang.dombrowski@nordnetz.example;+49 000 2569640;2024-07-04
+0010000113;PERSON;;Ragnhild;Jürgensen;Heckenrosenstraße;50;00339;Kiefernquell;DE;ragnhild.juergensen@post.example;+49 000 2241246;2022-11-22
+0010000114;PERSON;;Frauke;Birnstiel;Ahornweg;55b;00339;Kiefernquell;DE;;+49 000 8431189;2023-05-31
+0010000115;PERSON;;Gesa;;Gartenstraße;86;00147;Möwenhörn;DE;gesa.rademacher@nordnetz.example;+49 000 1671105;2023-02-27
+0010000116;PERSON;;Malte;Tiedemann;Rosenstraße;129;00147;Möwenhörn;DE;malte.tiedemann@nordnetz.example;+49 000 1675576;2025-09-05
+0010000117;PERSON;;Wiebke;Erdmann;Distelpfad;39a;00339;Kiefernquell;DE;;+49 000 2893753;2022-11-23
+0010000118;PERSON;;Yasemin;Wagenknecht;Birkenallee;95;00304;Flunderhafen;DE;yasemin.wagenknecht@nordnetz.example;;2024-05-23
+0010000119;ORGANIZATION;Hotel Zur Goldenen Möwe GmbH;;;Lerchenfeld;59;00123;Sanddornkoog;DE;kontakt@hotelzurgoldenenmoewe.example;+49 000 2729796;2025-11-17
+0010000120;PERSON;;Elke;Quasthoff;Zwetschgenhof;112a;00211;Bernsteinfurth;DE;elke.quasthoff@mailbox.example;;2024-04-11
+0010000121;PERSON;;Elke;Quandt;Brombeerhang;30;00490;Nebelwarder;DE;;+49 000 7306848;2024-12-27
+0010000122;PERSON;;Ulrike;Puttkamer;Kupferstraße;19;00304;Flunderhafen;DE;ulrike.puttkamer@nordnetz.example;+49 000 9809360;2024-02-29
+0010000123;PERSON;;Lennart;Wiedenroth;Fasanenstraße;75;00236;Quellmoorhausen;DE;lennart.wiedenroth@post.example;;2022-07-12
+0010000124;ORGANIZATION;Versicherung Regenschirm AG;;;Uferpromenade;29;00415;Sturmhövel;DE;kontakt@versicherungregenschirm.example;;2024-12-09
+0010000125;PERSON;;Volker;Cordua;Tannenhöhe;85;00147;Möwenhörn;DE;volker.cordua@nordnetz.example;+49 000 8966043;2022-09-22
+0010000126;PERSON;;Elke;Töpfer;Uferpromenade;91;00362;Lichterbrück;DE;;+49 000 5433469;2025-04-28
+0010000127;PERSON;;Lieselotte;Nüßlein;Pappelstraße;122;00339;Kiefernquell;DE;lieselotte.nuesslein@mailbox.example;+49 000 6244927;2022-10-14
+0010000128;PERSON;;Anja;Claußen;Salzwiesen;13;00339;Kiefernquell;DE;anja.claussen@mailbox.example;+49 000 6157430;2025-02-27
+0010000129;PERSON;;Malte;Fröhlich;Hafenstraße;68;00362;Lichterbrück;DE;malte.froehlich@nordnetz.example;+49 000 7096347;2023-01-28
+0010000130;PERSON;;Björn;Zeißig;Eichenplatz;135b;00123;Sanddornkoog;DE;bjoern.zeissig@mailbox.example;;2025-03-09
+0010000131;ORGANIZATION;Pharma Tropfenweise AG;;;Bachstelzengasse;91;00236;Quellmoorhausen;DE;kontakt@pharmatropfenweise.example;+49 000 4614687;2023-12-06
+0010000132;PERSON;;Bärbel;Sonnabend;Buchenstraße;96b;00123;Sanddornkoog;DE;;+49 000 8117139;2025-11-01
+0010000133;PERSON;;Clemens;Schönfeld;Wacholderstraße;23;00123;Sanddornkoog;DE;clemens.schoenfeld@post.example;+49 000 5165991;2025-08-21
+0010000134;PERSON;;Malte;Buntrock;Wacholderstraße;110b;00236;Quellmoorhausen;DE;;+49 000 5847048;2022-05-18
+0010000135;PERSON;;Wolfgang;Schäfer;Ostseeblick;15b;00362;Lichterbrück;DE;wolfgang.schaefer@nordnetz.example;+49 000 7878857;2024-10-04
+0010000136;PERSON;;Volker;Zabel;Schäfergasse;139;00447;Grünfinkental;DE;volker.zabel@mailbox.example;+49 000 5608548;2025-01-21
+0010000137;PERSON;;Enno;Mehlhorn;Drosselring;135;00304;Flunderhafen;DE;enno.mehlhorn@mailbox.example;+49 000 4507971;2024-06-03
+0010000138;PERSON;;Zoran;Jürgensen;Pappelstraße;136;00490;Nebelwarder;DE;;;2023-05-31
+0010000139;PERSON;;Yasemin;Hufnagel;Igelwinkel;62b;00339;Kiefernquell;DE;yasemin.hufnagel@post.example;;2022-11-21
+0010000140;ORGANIZATION;Blumen Immergrün e.K.;;;Weidenkamp;101b;00123;Sanddornkoog;DE;kontakt@blumenimmergruen.example;;2024-10-08
+0010000141;PERSON;;Günther;Jürgensen;Marderstieg;67;00123;Sanddornkoog;DE;guenther.juergensen@post.example;;2022-11-14
+0010000142;PERSON;;Zoran;Löwenstein;Gartenstraße;116;00339;Kiefernquell;DE;;+49 000 8020412;2023-09-25
+0010000143;PERSON;;Kerstin;Knobloch;Tannenhöhe;134;00447;Grünfinkental;DE;kerstin.knobloch@nordnetz.example;+49 000 2207873;2022-09-06
+0010000144;PERSON;;Femke;Jürgensen;Deichstraße;104;00101;Nordlichtstadt;DE;femke.juergensen@post.example;+49 000 8778115;2024-09-25
+0010000145;PERSON;;Frauke;Kuhlmann;Mühlenstraße;28b;00101;Nordlichtstadt;DE;frauke.kuhlmann@nordnetz.example;+49 000 5779032;2022-11-27
+0010000146;PERSON;;Uwe;Kaltwasser;Uferpromenade;82;00304;Flunderhafen;DE;;+49 000 5527637;2023-09-02
+0010000147;PERSON;;Mechthild;Fröhlich;Torfstecherweg;57;00211;Bernsteinfurth;DE;;+49 000 5898468;2023-04-04
+0010000148;PERSON;;Xaver;Löwenstein;Kastanienallee;38;00415;Sturmhövel;DE;xaver.loewenstein@mailbox.example;+49 000 2895585;2023-03-23
+0010000149;PERSON;;Okko;Uhlenbrock;Zwetschgenhof;5;00447;Grünfinkental;DE;okko.uhlenbrock@nordnetz.example;+49 000 5722637;2025-10-05
+0010000150;ORGANIZATION;Wohnbau Dachziegel AG;;;Bachstelzengasse;87;00447;Grünfinkental;DE;kontakt@wohnbaudachziegel.example;;2022-06-23
+0010000151;PERSON;;Bärbel;   ;Holunderallee;138;00211;Bernsteinfurth;DE;baerbel.langhammer@nordnetz.example;+49 000 7089831;2025-05-07
+0010000152;PERSON;;Anja;Wöhrmann;Jasminstraße;9;00236;Quellmoorhausen;DE;;;2023-01-07
+0010000153;PERSON;;Philipp;Birnstiel;Marderstieg;120;00236;Quellmoorhausen;DE;;+49 000 7333761;2022-04-30
+0010000154;PERSON;;Arne;Fehlhaber;Amselstraße;114;00236;Quellmoorhausen;DE;arne.fehlhaber@post.example;+49 000 7264908;2025-11-01
+0010000155;PERSON;;Dörte;Lämmerhirt;Ginsterbogen;129;00123;Sanddornkoog;DE;doerte.laemmerhirt@mailbox.example;;2022-02-20
+0010000156;PERSON;;Olga;Höppner;Fliederweg;134a;00490;Nebelwarder;DE;olga.hoeppner@nordnetz.example;;2024-06-02
+0010000157;ORGANIZATION;Molkerei Weiße Wolke GmbH;;;Glockenstieg;131;00447;Grünfinkental;DE;kontakt@molkereiweissewolke.example;+49 000 3437939;2024-09-04
+0010000158;PERSON;;Lennart;Gutknecht;Ahornweg;86;00304;Flunderhafen;DE;lennart.gutknecht@nordnetz.example;;2025-02-25
+0010000159;PERSON;;Sönke;Höppner;Rosenstraße;49a;00415;Sturmhövel;DE;soenke.hoeppner@nordnetz.example;+49 000 6111298;2022-02-09
+0010000160;PERSON;;Wolfgang;Zuckschwerdt;Zwetschgenhof;100;00304;Flunderhafen;DE;wolfgang.zuckschwerdt@post.example;+49 000 7258143;2023-10-22
+0010000161;PERSON;;Günther;Kaltwasser;Schlehenring;106;00447;Grünfinkental;DE;guenther.kaltwasser@mailbox.example;+49 000 2979925;2022-03-15
+0010000162;PERSON;;Ingo;Rübsam;Quittengarten;96;00147;Möwenhörn;DE;ingo.ruebsam@mailbox.example;+49 000 9300710;2022-09-28
+0010000163;PERSON;;Ragnhild;Brüggemann;Lerchenfeld;42;00447;Grünfinkental;DE;;+49 000 5635660;2022-01-30
+0010000164;PERSON;;Bärbel;Reißmann;Salzwiesen;90a;00362;Lichterbrück;DE;baerbel.reissmann@nordnetz.example;;2023-12-27
+0010000165;PERSON;;Ulrike;Fuchs;Buchenstraße;79;00147;Möwenhörn;DE;ulrike.fuchs@post.example;+49 000 4140395;2024-04-24
+0010000166;PERSON;;Zoran;Lämmerhirt;Schäfergasse;13;00236;Quellmoorhausen;DE;zoran.laemmerhirt@nordnetz.example;+49 000 3511297;2024-09-06
+0010000167;PERSON;;Arne;Vößing;Nelkenplatz;112;00236;Quellmoorhausen;DE;arne.voessing@post.example;+49 000 1679835;2022-12-17
+0010000168;ORGANIZATION;Softwarehaus Nullpunkt GmbH;;;Erlengrund;46;00339;Kiefernquell;DE;kontakt@softwarehausnullpunkt.example;+49 000 5941707;2024-12-29
+0010000169;PERSON;;Clemens;Kirschbaum;Fasanenstraße;108;00339;Kiefernquell;DE;;+49 000 3899199;2023-02-22
+0010000170;PERSON;;Detlef;Nachtigall;Zwetschgenhof;124;00147;Möwenhörn;DE;detlef.nachtigall@nordnetz.example;+49 000 7705945;2024-08-22
+0010000171;PERSON;;Bärbel;Stöver;Ahornweg;48b;00490;Nebelwarder;DE;;+49 000 4718428;2024-09-05
+0010000172;PERSON;;Elke;Hinrichsen;Rosenstraße;63a;00236;Quellmoorhausen;DE;;+49 000 4150079;2022-07-24
+0010000173;PERSON;;Mechthild;Weißenborn;Ziegeleistraße;3;00362;Lichterbrück;DE;mechthild.weissenborn@nordnetz.example;+49 000 6094729;2025-06-13
+0010000174;PERSON;;Dörte;Dietzel;Ginsterbogen;67b;00236;Quellmoorhausen;DE;doerte.dietzel@post.example;+49 000 8830434;2022-07-05
+0010000175;PERSON;;Ulrike;Unverzagt;Kranichufer;114;00101;Nordlichtstadt;DE;ulrike.unverzagt@nordnetz.example;+49 000 3271546;2023-08-06
+0010000176;PERSON;;Rüdiger;Osterloh;Weidenkamp;107;00258;Wolkenbüttel;DE;ruediger.osterloh@post.example;+49 000 4129241;2023-01-11
+0010000177;PERSON;;Kerstin;Schäfer;Seglerstraße;61;00123;Sanddornkoog;DE;;;2022-04-09
+0010000178;ORGANIZATION;Zimmerei Dachstuhl Nord GmbH;;;Haselnussweg;8;00447;Grünfinkental;DE;;;2024-03-04
+0010000179;PERSON;;Jördis;Eggebrecht;Ziegeleistraße;55b;00490;Nebelwarder;DE;;+49 000 7144949;2022-02-05
+0010000180;PERSON;;Björn;Hinrichsen;Buchenstraße;119;00362;Lichterbrück;DE;;+49 000 1067194;2025-10-31
+0010000181;PERSON;;Philipp;Erdmann;Heckenrosenstraße;60;00101;Nordlichtstadt;DE;philipp.erdmann@nordnetz.example;;2022-08-27
+0010000182;PERSON;;Jördis;Kästner;Rapsblütenweg;84;00147;Möwenhörn;DE;joerdis.kaestner@nordnetz.example;+49 000 5478996;2025-03-31
+0010000183;PERSON;;Detlef;Vößing;Holunderallee;125;00339;Kiefernquell;DE;;+49 000 8064505;2022-02-07
+0010000184;PERSON;;Rüdiger;Wiedenroth;Haselnussweg;136;00258;Wolkenbüttel;DE;ruediger.wiedenroth@mailbox.example;+49 000 2632976;2023-11-10
+0010000185;PERSON;;Arne;Stöver;Fischerstraße;34;00362;Lichterbrück;DE;;+49 000 4508726;2025-08-01
+0010000186;PERSON;;Quirin;Bäcker;Kastanienallee;49a;00211;Bernsteinfurth;DE;quirin.baecker@nordnetz.example;;2024-11-01
+0010000187;ORGANIZATION;Windpark Flügelschlag GmbH & Co. KG;;;Veilchenstraße;31;00236;Quellmoorhausen;DE;kontakt@windparkfluegelschlag.example;+49 000 9584812;2025-07-26
+0010000188;ORGANIZATION;Agrarvertrieb Ackerfurche eG;;;Igelwinkel;137;00304;Flunderhafen;DE;kontakt@agrarvertriebackerfurche.example;+49 000 9551866;2023-11-15
+0010000189;PERSON;;Quirin;Böttcher;Fischerstraße;69a;00101;Nordlichtstadt;DE;quirin.boettcher@nordnetz.example;;2023-02-02
+0010000190;PERSON;;Okko;Kuhlmann;Weidenkamp;49a;00362;Lichterbrück;DE;okko.kuhlmann@post.example;+49 000 5517381;2022-07-13
+0010000191;PERSON;;Bärbel;Osterloh;Ziegeleistraße;72;00123;Sanddornkoog;DE;;+49 000 8561517;2024-06-01
+0010000192;PERSON;;Olga;Quandt;Ziegeleistraße;11;00211;Bernsteinfurth;DE;;+49 000 2840745;2024-06-16
+0010000193;PERSON;;Ragnhild;Jablonski;Holunderallee;120;00304;Flunderhafen;DE;ragnhild.jablonski@post.example;;2023-02-16
+0010000194;;;Quirin;Rönnfeldt;Kupferstraße;134;00339;Kiefernquell;DE;quirin.roennfeldt@mailbox.example;+49 000 3742871;2025-09-04
+0010000195;PERSON;;Jördis;Niemöller;Uferpromenade;51a;00258;Wolkenbüttel;DE;;;2023-01-28
+0010000196;PERSON;;Tjark;Quasthoff;Fliederweg;132b;00339;Kiefernquell;DE;tjark.quasthoff@mailbox.example;+49 000 1739426;2025-02-02
+0010000197;PERSON;;Femke;Ahlgrimm;Kupferstraße;13;00211;Bernsteinfurth;DE;femke.ahlgrimm@post.example;;2024-06-04
+0010000198;PERSON;;Günther;Oellerich;Tannenhöhe;23b;00304;Flunderhafen;DE;;+49 000 1369928;2025-09-22
+0010000199;PERSON;;Arne;Krüger;Leuchtturmstraße;83a;00211;Bernsteinfurth;DE;arne.krueger@nordnetz.example;+49 000 6778434;2023-10-08
+0010000200;PERSON;;Ragnhild;Stöver;Fischerstraße;80;00258;Wolkenbüttel;DE;ragnhild.stoever@post.example;;2023-10-06
+0010000201;PERSON;;Jasper;Jablonski;Mühlenstraße;33;00362;Lichterbrück;DE;jasper.jablonski@post.example;+49 000 4545116;2023-12-27
+0010000202;ORGANIZATION;Brauerei Schaumkrone GmbH;;;Birkenallee;129b;00211;Bernsteinfurth;DE;kontakt@brauereischaumkrone.example;+49 000 5413247;2022-05-30
+0010000203;PERSON;;Wiebke;Bindewald;Schlehenring;136;00123;Sanddornkoog;DE;wiebke.bindewald@mailbox.example;+49 000 9897415;2023-02-28
+0010000204;PERSON;;Bärbel;Grünewald;Bachstelzengasse;49;00490;Nebelwarder;DE;baerbel.gruenewald@mailbox.example;+49 000 5703172;2025-04-03
+0010000205;PERSON;;Xaver;Tiedemann;Igelwinkel;35;00415;Sturmhövel;DE;;+49 000 5758478;2024-03-19
+0010000206;PERSON;;Zoran;Nüßlein;Veilchenstraße;136;00415;Sturmhövel;DE;zoran.nuesslein@nordnetz.example;+49 000 2117690;2023-07-21
+0010000207;PERSON;;Okko;Fehlhaber;Eichenplatz;6;00258;Wolkenbüttel;DE;okko.fehlhaber@mailbox.example;;2023-09-30
+0010000208;PERSON;;Frauke;Kaltwasser;Amselstraße;82a;00415;Sturmhövel;DE;frauke.kaltwasser@post.example;+49 000 6126235;2023-04-10
+0010000209;PERSON;;Zeynep;Rönnfeldt;Leuchtturmstraße;60;00447;Grünfinkental;DE;zeynep.roennfeldt@mailbox.example;+49 000 7248767;2024-01-19
+0010000210;PERSON;;Silke;Rönnfeldt;Drosselring;36;00123;Sanddornkoog;DE;silke.roennfeldt@nordnetz.example;+49 000 7322926;2025-03-26
+0010000211;PERSON;;Quirin;Tiedemann;Amselstraße;24b;00304;Flunderhafen;DE;quirin.tiedemann@nordnetz.example;;2024-09-12
+0010000212;PERSON;;Clemens;Brüggemann;Glockenstieg;106;00123;Sanddornkoog;DE;clemens.brueggemann@nordnetz.example;+49 000 8188102;2023-09-01
+0010000213;PERSON;;Silke;Zabel;Rapsblütenweg;49;00304;Flunderhafen;DE;silke.zabel@post.example;+49 000 4448178;2024-05-08
+0010000214;PERSON;;Femke;Müller;Heckenrosenstraße;130;00415;Sturmhövel;DE;;+49 000 1690789;2025-06-23
+0010000215;PERSON;;Tjark;Oellerich;Distelpfad;48b;00258;Wolkenbüttel;DE;tjark.oellerich@mailbox.example;+49 000 8523834;2023-03-24
+0010000216;PERSON;;Uwe;Nüßlein;Marderstieg;44;00447;Grünfinkental;DE;;+49 000 2835546;2025-06-04
+0010000217;ORGANIZATION;Wohnungsgenossenschaft Treppenhaus eG;;;Lerchenfeld;17;00236;Quellmoorhausen;DE;kontakt@wohnungsgenossenschafttreppenhaus.example;+49 000 4305441;2023-04-07
+0010000218;ORGANIZATION;Kartbahn Vollgas GmbH & Co. KG;;;Fasanenstraße;65b;00101;Nordlichtstadt;DE;kontakt@kartbahnvollgas.example;+49 000 2974643;2024-01-08
+0010000219;ORGANIZATION;Gebäudetechnik Schraubstock GmbH;;;Kranichufer;76;00415;Sturmhövel;DE;;+49 000 8679801;2023-01-15
+0010000220;PERSON;;Günther;Puttkamer;Kastanienallee;13;00123;Sanddornkoog;DE;guenther.puttkamer@mailbox.example;+49 000 9926989;2024-04-18
+0010000221;PERSON;;Traute;Gieseking;Heckenrosenstraße;1a;00362;Lichterbrück;DE;traute.gieseking@post.example;+49 000 6110504;2024-01-23
+0010000222;PERSON;;Arne;Cordua;Quittengarten;46;00211;Bernsteinfurth;DE;arne.cordua@mailbox.example;+49 000 8747353;2023-06-29
+0010000223;PERSON;;Enno;Gutknecht;Lerchenfeld;30;00147;Möwenhörn;DE;;+49 000 4954963;2024-04-10
+0010000224;PERSON;;Gesa;Brüggemann;Fliederweg;119;00304;Flunderhafen;DE;gesa.brueggemann@nordnetz.example;+49 000 6242802;2023-05-17
+0010000225;PERSON;;Uwe;Cordua;Heckenrosenstraße;37b;00304;Flunderhafen;DE;uwe.cordua@mailbox.example;+49 000 5581461;2023-12-02
+0010000226;PERSON;;Yasemin;Iversen;Kupferstraße;35;00447;Grünfinkental;DE;yasemin.iversen@mailbox.example;+49 000 6530291;2023-06-25
+0010000227;PERSON;;Lieselotte;Sonnabend;Drosselring;38a;00211;Bernsteinfurth;DE;lieselotte.sonnabend@nordnetz.example;+49 000 7161538;2025-03-12
+0010000228;PERSON;;Hedwig;Zabel;Distelpfad;117;00415;Sturmhövel;DE;hedwig.zabel@nordnetz.example;+49 000 1558621;2022-04-27
+0010000229;PERSON;;Jördis;Tiedemann;Nelkenplatz;78;00362;Lichterbrück;DE;joerdis.tiedemann@mailbox.example;+49 000 1571555;2025-05-08
+0010000230;ORGANIZATION;Catering Löffelweise GmbH;;;Rapsblütenweg;79;00258;Wolkenbüttel;DE;kontakt@cateringloeffelweise.example;;2024-10-18
+0010000231;PERSON;;Quirin;Dietzel;Jasminstraße;112;00415;Sturmhövel;DE;quirin.dietzel@post.example;+49 000 1582285;2025-07-21
+0010000232;ORGANIZATION;Goldschmiede Feingehalt e.K.;;;Fischerstraße;71b;00147;Möwenhörn;DE;kontakt@goldschmiedefeingehalt.example;+49 000 5383162;2025-11-02
+0010000233;PERSON;;Karsten;Großkopf;Salzwiesen;43b;00258;Wolkenbüttel;DE;;+49 000 3370387;2022-01-21
+0010000234;PERSON;;Bärbel;Iversen;Weidenkamp;119;00101;Nordlichtstadt;DE;baerbel.iversen@post.example;+49 000 9927182;2023-07-15
+0010000235;PERSON;;Quirin;Bindewald;Wacholderstraße;12;00258;Wolkenbüttel;DE;quirin.bindewald@mailbox.example;;2024-02-24
+0010000236;PERSON;;Jasper;Haberkorn;Schlehenring;121a;00362;Lichterbrück;DE;jasper.haberkorn@post.example;+49 000 8709563;2024-05-29
+0010000237;PERSON;;Malte;Mönkemeier;Veilchenstraße;38;00147;Möwenhörn;DE;malte.moenkemeier@nordnetz.example;+49 000 3127271;2023-01-08
+0010000238;PERSON;;Traute;Schäfer;Quittengarten;93;00101;Nordlichtstadt;DE;traute.schaefer@post.example;+49 000 6827340;2022-11-05
+0010000239;PERSON;;Zeynep;Goldammer;Quittengarten;89;00123;Sanddornkoog;DE;;+49 000 7047190;2025-01-02
+0010000240;PERSON;;Björn;Wagenknecht;Hafenstraße;32;00258;Wolkenbüttel;DE;;+49 000 5988638;2024-08-31
+0010000241;PERSON;;Malte;Langhammer;Unbekannt;86a;00447;Grünfinkental;DE;;+49 000 6029923;2025-08-13
+0010000242;PERSON;;Tjark;Zabel;Ostseeblick;5;00123;Sanddornkoog;DE;tjark.zabel@nordnetz.example;+49 000 9547814;2024-12-13
+0010000243;PERSON;;Carla;Grünewald;Glockenstieg;30b;00101;Nordlichtstadt;DE;carla.gruenewald@nordnetz.example;+49 000 3902939;2024-06-23
+0010000244;PERSON;;Volker;Achterberg;Hafenstraße;130b;00147;Möwenhörn;DE;volker.achterberg@nordnetz.example;+49 000 8307141;2025-05-27
+0010000245;PERSON;;Lennart;Klüver;Schäfergasse;126;00123;Sanddornkoog;DE;;+49 000 2112881;2024-04-17
+0010000246;PERSON;;Wiebke;Zuckschwerdt;Drosselring;3;00258;Wolkenbüttel;DE;wiebke.zuckschwerdt@nordnetz.example;+49 000 7210650;2025-08-22
+0010000247;PERSON;;Yasemin;Reißmann;Brombeerhang;137;00236;Quellmoorhausen;DE;yasemin.reissmann@mailbox.example;;2022-10-02
+0010000248;ORGANIZATION;Eisdiele Pistazie e.K.;;;Uferpromenade;18b;00211;Bernsteinfurth;DE;kontakt@eisdielepistazie.example;+49 000 4593358;2025-06-26
+0010000249;PERSON;;Xaver;Carstensen;Fischerstraße;28;00123;Sanddornkoog;DE;xaver.carstensen@post.example;;2023-06-11
+0010000250;PERSON;;Ilka;Langhammer;Rapsblütenweg;95;00123;Sanddornkoog;DE;ilka.langhammer@post.example;;2024-01-14
+0010000251;PERSON;;Lieselotte;Zitzewitz;Haselnussweg;74;00147;Möwenhörn;DE;;+49 000 6121351;2022-08-31
+0010000252;ORGANIZATION;Kieswerk Rundkorn GmbH & Co. KG;;;Quittengarten;30a;00339;Kiefernquell;DE;;+49 000 3465831;2022-04-30
+0010000253;PERSON;;Ragnhild;Carstensen;Erlengrund;107a;00236;Quellmoorhausen;DE;;+49 000 1431551;2024-04-25
+0010000254;PERSON;;Silke;Birnstiel;Distelpfad;66;00101;Nordlichtstadt;DE;;+49 000 9459481;2024-03-26
+0010000255;PERSON;;Enno;Zitzewitz;Amselstraße;99;00258;Wolkenbüttel;DE;enno.zitzewitz@mailbox.example;+49 000 7958046;2024-01-30
+0010000256;PERSON;;Nurcan;Pfefferkorn;Deichstraße;34b;00258;Wolkenbüttel;DE;nurcan.pfefferkorn@mailbox.example;+49 000 7792664;2022-02-20
+0010000257;PERSON;;Nils;Fehlhaber;Leuchtturmstraße;31a;00101;Nordlichtstadt;DE;nils.fehlhaber@nordnetz.example;+49 000 7015046;2024-05-15
+0010000258;PERSON;;Frauke;Dietzel;Deichstraße;108b;00447;Grünfinkental;DE;;;2023-10-01
+0010000259;PERSON;;Arne;Schäfer;Leuchtturmstraße;4;00490;Nebelwarder;DE;arne.schaefer@mailbox.example;+49 000 2107808;2025-11-12
+0010000260;PERSON;;Quirin;Töpfer;Deichstraße;71;00339;Kiefernquell;DE;quirin.toepfer@nordnetz.example;;2022-05-01
+0010000261;PERSON;;Okko;Nachtigall;Fasanenstraße;66;00447;Grünfinkental;DE;okko.nachtigall@post.example;+49 000 1628049;2023-01-20
+0010000262;PERSON;;Arne;Rübsam;Nelkenplatz;77;00490;Nebelwarder;DE;arne.ruebsam@post.example;+49 000 9545480;2022-06-06
+0010000263;PERSON;;Tjark;Claußen;Heckenrosenstraße;102;00147;Möwenhörn;DE;tjark.claussen@mailbox.example;+49 000 8114943;2023-11-16
+0010000264;PERSON;;Quirin;Dühring;Nelkenplatz;;00258;Wolkenbüttel;DE;;;2025-06-02
+0010000265;PERSON;;Volker;Gieseking;Veilchenstraße;92;00211;Bernsteinfurth;DE;volker.gieseking@mailbox.example;+49 000 2225918;2024-11-11
+0010000266;PERSON;;Karsten;Dietzel;Ziegeleistraße;89;00147;Möwenhörn;DE;karsten.dietzel@nordnetz.example;+49 000 8442875;2022-08-18
+0010000267;PERSON;;Nils;Liebknecht;Zwetschgenhof;57;00236;Quellmoorhausen;DE;nils.liebknecht@nordnetz.example;+49 000 3777628;2023-10-11
+0010000268;PERSON;;Detlef;Quandt;Kapitänsweg;48;00304;Flunderhafen;DE;;+49 000 8971710;2024-04-21
+0010000269;PERSON;;Kerstin;Wöhrmann;Schäfergasse;1;00101;Nordlichtstadt;DE;kerstin.woehrmann@nordnetz.example;+49 000 7440249;2022-08-29
+0010000270;PERSON;;Lennart;Stöver;Hafenstraße;3;00339;Kiefernquell;DE;;+49 000 1035554;2022-11-25
+0010000271;PERSON;;Carla;Schönfeld;Birkenallee;4b;00236;Quellmoorhausen;DE;carla.schoenfeld@mailbox.example;+49 000 1113224;2023-12-22
+0010000272;ORGANIZATION;Uhrmacher Zeigersprung e.K.;;;Schlehenring;98;00258;Wolkenbüttel;DE;;+49 000 5494359;2025-06-12
+0010000273;PERSON;;Lennart;Töpfer;Lindenstraße;1;00258;Wolkenbüttel;DE;lennart.toepfer@post.example;+49 000 4103801;2025-07-22
+0010000274;PERSON;;Ilka;Dietzel;Veilchenstraße;2;00258;Wolkenbüttel;DE;ilka.dietzel@mailbox.example;+49 000 1120583;2022-01-31
+0010000275;PERSON;;Dörte;Birnstiel;Gartenstraße;107a;00362;Lichterbrück;DE;doerte.birnstiel@nordnetz.example;;2023-01-05
+0010000276;PERSON;;Jasper;Sonnabend;Quittengarten;43a;00362;Lichterbrück;DE;jasper.sonnabend@nordnetz.example;+49 000 3918575;2022-04-21
+0010000277;PERSON;;Nurcan;Uhlenbrock;Ginsterbogen;100b;00362;Lichterbrück;DE;nurcan.uhlenbrock@post.example;+49 000 4457949;2025-09-11
+0010000278;PERSON;;Okko;Vahrenkamp;Mühlenstraße;9;00339;Kiefernquell;DE;okko.vahrenkamp@nordnetz.example;+49 000 8362198;2023-09-05
+0010000279;PERSON;;Wolfgang;Köhler;Lerchenfeld;45a;00211;Bernsteinfurth;DE;wolfgang.koehler@post.example;+49 000 3872889;2022-09-08
+0010000280;ORGANIZATION;Tierheim Samtpfote e.V.;;;Drosselring;133;00101;Nordlichtstadt;DE;kontakt@tierheimsamtpfote.example;+49 000 1096744;2022-05-31
+0010000281;PERSON;;Günther;Schlüter;Kranichufer;131;00490;Nebelwarder;DE;guenther.schlueter@nordnetz.example;+49 000 6101925;2022-06-29
+0010000282;PERSON;;Enno;Hänsel;Lerchenfeld;68a;00101;Nordlichtstadt;DE;enno.haensel@nordnetz.example;+49 000 4746808;2024-01-26
+0010000283;PERSON;;Ilka;Stöver;Schlehenring;34;00211;Bernsteinfurth;DE;ilka.stoever@post.example;+49 000 9167356;2024-07-11
+0010000284;PERSON;;Nurcan;Osterloh;Rosenstraße;128;00304;Flunderhafen;DE;nurcan.osterloh@mailbox.example;+49 000 4255660;2023-11-25
+0010000285;PERSON;;Gesa;Würfel;Schlehenring;24b;00339;Kiefernquell;DE;gesa.wuerfel@nordnetz.example;+49 000 5477968;2025-08-06
+0010000286;ORGANIZATION;Schützenverein Zwölfer Ring e.V.;;;Deichstraße;60;00236;Quellmoorhausen;DE;kontakt@schuetzenvereinzwoelferring.example;;2023-05-15
+0010000287;PERSON;;Jördis;Langhammer;Fasanenstraße;126;00415;Sturmhövel;DE;;+49 000 2736693;2025-10-09
+0010000288;PERSON;;Ragnhild;Pöschel;Zwetschgenhof;123;00339;Kiefernquell;DE;ragnhild.poeschel@mailbox.example;;2025-01-04
+0010000289;PERSON;;Jasper;Hufnagel;Mühlenstraße;106b;00490;Nebelwarder;DE;;;2024-08-18
+0010000290;PERSON;;Jördis;Fuchs;Buchenstraße;53;00490;Nebelwarder;DE;joerdis.fuchs@nordnetz.example;+49 000 5779956;2024-02-18
+0010000291;PERSON;;Sönke;;Leuchtturmstraße;42;00123;Sanddornkoog;DE;soenke.nuesslein@post.example;+49 000 6894669;2025-01-24
+0010000292;PERSON;;Karsten;Gutknecht;Holunderallee;51;00123;Sanddornkoog;DE;karsten.gutknecht@mailbox.example;+49 000 2224358;2023-10-23
+0010000293;PERSON;;Ingo;Knobloch;Amselstraße;68a;00123;Sanddornkoog;DE;;+49 000 4210881;2025-01-08
+0010000294;PERSON;;Nils;Großkopf;Birkenallee;26;00123;Sanddornkoog;DE;nils.grosskopf@nordnetz.example;;2024-04-17
+0010000295;PERSON;;Malte;Zitzewitz;Marderstieg;82;00339;Kiefernquell;DE;;+49 000 1096506;2022-09-06
+0010000296;PERSON;;Dörte;Hufnagel;Glockenstieg;84;00415;Sturmhövel;DE;doerte.hufnagel@nordnetz.example;+49 000 3421120;2022-02-28
+0010000297;PERSON;;Kerstin;Hänsel;Kapitänsweg;35;00211;Bernsteinfurth;DE;;;2024-02-29
+0010000298;PERSON;;Hedwig;Zeißig;Ahornweg;68;00415;Sturmhövel;DE;hedwig.zeissig@post.example;+49 000 6527455;2022-07-22
+0010000299;ORGANIZATION;Campingplatz Zeltstange GmbH & Co. KG;;;Deichstraße;106a;00362;Lichterbrück;DE;;+49 000 5534869;2023-12-23
+0010000300;ORGANIZATION;Schachclub Bauernopfer e.V.;;;Zwetschgenhof;48;00415;Sturmhövel;DE;;+49 000 4230753;2025-03-26
+0010000301;PERSON;;Quirin;Kästner;Pappelstraße;3b;00101;Nordlichtstadt;DE;quirin.kaestner@nordnetz.example;+49 000 4278265;2023-06-26
+0010000302;PERSON;;;Trautwein;Ginsterbogen;10b;00304;Flunderhafen;DE;volker.trautwein@mailbox.example;+49 000 5532895;2022-12-11
+0010000303;PERSON;;Gesa;Bindewald;Lindenstraße;127b;00362;Lichterbrück;DE;gesa.bindewald@nordnetz.example;;2023-05-27
+0010000304;PERSON;;Zoran;Reißmann;Eichenplatz;114;00490;Nebelwarder;DE;zoran.reissmann@nordnetz.example;+49 000 3828375;2022-09-26
+0010000305;PERSON;;Malte;Weißenborn;Birkenallee;121;00415;Sturmhövel;DE;;+49 000 1538876;2023-12-07
+0010000306;PERSON;;Carla;Birnstiel;Lerchenfeld;98;00304;Flunderhafen;DE;;+49 000 6951052;2023-08-18
+0010000307;PERSON;;Okko;Quasthoff;Erlengrund;38b;00304;Flunderhafen;DE;;+49 000 3027317;2022-01-22
+0010000308;PERSON;;Malte;Reißmann;Lindenstraße;35;00339;Kiefernquell;DE;malte.reissmann@post.example;+49 000 3539875;2024-10-22
+0010000309;PERSON;;Rüdiger;Krüger;Pappelstraße;63;1234 AB;Fiktivdam;NL;;+49 000 6514532;2022-04-16
+0010000310;PERSON;;Nurcan;Nachtigall;Kranichufer;128;00236;Quellmoorhausen;DE;;+49 000 4940576;2025-01-12
+0010000311;PERSON;;Enno;Dähnhardt;Lindenstraße;102;00415;Sturmhövel;DE;;;2022-03-05
+0010000312;ORGANIZATION;;;;Glockenstieg;98a;00147;Möwenhörn;DE;;;2022-01-29
+0010000313;PERSON;;Elke;Cordua;Nelkenplatz;12;00447;Grünfinkental;DE;elke.cordua@nordnetz.example;+49 000 7360259;2023-09-23
+0010000314;PERSON;;Clemens;Hänsel;Fischerstraße;32;00490;Nebelwarder;DE;clemens.haensel@mailbox.example;+49 000 6334439;2024-02-22
+0010000315;PERSON;;Carla;Mehlhorn;Lerchenfeld;139;00258;Wolkenbüttel;DE;carla.mehlhorn@mailbox.example;+49 000 6425695;2024-08-14
+0010000316;ORGANIZATION;Buchhandlung Lesezeichen e.K.;;;Weidenkamp;42;00304;Flunderhafen;DE;;+49 000 5938190;2022-01-28
+0010000317;PERSON;;Clemens;Oellerich;Kupferstraße;100;00236;Quellmoorhausen;DE;;;2023-10-13
+0010000318;PERSON;;Philipp;Haberkorn;Zwetschgenhof;115;00101;Nordlichtstadt;DE;;+49 000 7456029;2024-07-03
+0010000319;ORGANIZATION;Friseursalon Scherenschnitt e.K.;;;Fischerstraße;33;00304;Flunderhafen;DE;kontakt@friseursalonscherenschnitt.example;+49 000 4556250;2025-08-16
+0010000320;PERSON;;Björn;Liebknecht;Brombeerhang;111;00258;Wolkenbüttel;DE;;+49 000 4192631;2024-05-04
+0010000321;PERSON;;Mechthild;Birnstiel;Ziegeleistraße;106;00258;Wolkenbüttel;DE;;+49 000 9490233;2022-01-23
+0010000322;PERSON;;Kerstin;Yıldız;Mühlenstraße;65a;00258;Wolkenbüttel;DE;kerstin.yildiz@nordnetz.example;+49 000 8477638;2024-09-08
+0010000323;PERSON;;Bärbel;Bäcker;Kranichufer;105;00447;Grünfinkental;DE;baerbel.baecker@nordnetz.example;+49 000 3159958;2022-10-19
+0010000324;PERSON;;Elke;Claußen;Kupferstraße;15;00490;Nebelwarder;DE;elke.claussen@mailbox.example;+49 000 8417310;2023-10-17
+0010000325;PERSON;;Arne;Ahlgrimm;Buchenstraße;57;00339;Kiefernquell;DE;arne.ahlgrimm@mailbox.example;+49 000 5584348;2025-11-25
+0010000326;PERSON;;Elke;Wagenknecht;Eichenplatz;108;00101;Nordlichtstadt;DE;;+49 000 6763297;2025-06-30
+0010000327;PERSON;;Yasemin;Wiedenroth;Salzwiesen;53;00211;Bernsteinfurth;DE;yasemin.wiedenroth@mailbox.example;+49 000 6460417;2022-05-11
+0010000328;PERSON;;Petra;Achterberg;Rapsblütenweg;109;00339;Kiefernquell;DE;petra.achterberg@nordnetz.example;;2022-06-29
+0010000329;ORGANIZATION;Baustoffe Ziegelrot GmbH;;;Jasminstraße;10a;00490;Nebelwarder;DE;kontakt@baustoffeziegelrot.example;+49 000 8161120;2022-08-29
+0010000330;PERSON;;Wolfgang;Türk;Leuchtturmstraße;40;00339;Kiefernquell;DE;wolfgang.tuerk@post.example;;2022-03-13
+0010000331;PERSON;;Xaver;Kästner;Weidenkamp;93;00236;Quellmoorhausen;DE;;+49 000 5969261;2025-03-23
+0010000332;PERSON;;Gesa;Puttkamer;Haselnussweg;30;00415;Sturmhövel;DE;;+49 000 1450246;2022-08-16
+0010000333;PERSON;;Karsten;Hinrichsen;Kapitänsweg;4;00123;Sanddornkoog;DE;karsten.hinrichsen@nordnetz.example;+49 000 6302660;2025-07-16
+0010000334;PERSON;;Sönke;Schäfer;Pappelstraße;43;00447;Grünfinkental;DE;soenke.schaefer@post.example;;2025-04-02
+0010000335;PERSON;;Björn;Özdemir;Wacholderstraße;26b;00211;Bernsteinfurth;DE;bjoern.oezdemir@nordnetz.example;+49 000 1824504;2024-06-21
+0010000336;PERSON;;Wolfgang;Ebbinghaus;Seglerstraße;56;00147;Möwenhörn;DE;wolfgang.ebbinghaus@nordnetz.example;;2024-02-12
+0010000337;PERSON;;Ilka;Rademacher;Fischerstraße;50;00447;Grünfinkental;DE;;+49 000 6561218;2024-10-29
+0010000338;PERSON;;Björn;Tiedemann;Ostseeblick;130a;00236;Quellmoorhausen;DE;bjoern.tiedemann@nordnetz.example;+49 000 7670998;2024-07-15
+0010000339;PERSON;;Zoran;Unverzagt;Leuchtturmstraße;18a;00415;Sturmhövel;DE;zoran.unverzagt@post.example;+49 000 2966810;2024-11-30
+0010000340;PERSON;;Zoran;Krüger;Gartenstraße;100b;00490;Nebelwarder;DE;;+49 000 8119763;2022-04-12
+0010000341;PERSON;;Silke;Cordua;Holunderallee;136;00362;Lichterbrück;DE;silke.cordua@post.example;+49 000 5020187;2024-02-11
+0010000342;PERSON;;Hedwig;Dähnhardt;Ziegeleistraße;105b;00339;Kiefernquell;DE;hedwig.daehnhardt@post.example;+49 000 2626290;2025-10-29
+0010000343;PERSON;;Clemens;Rönnfeldt;Tannenhöhe;31;00362;Lichterbrück;DE;;+49 000 6490943;2024-03-03
+0010000344;PERSON;;Anja;Jablonski;Tannenhöhe;92;00236;Quellmoorhausen;DE;anja.jablonski@mailbox.example;+49 000 7637869;2022-05-17
+0010000345;PERSON;;Uwe;Carstensen;Rosenstraße;90;00447;Grünfinkental;DE;uwe.carstensen@post.example;+49 000 6779816;2022-03-12
+0010000346;PERSON;;Frauke;Schlüter;Veilchenstraße;60;00339;Kiefernquell;DE;;+49 000 7723160;2022-08-23
+0010000347;PERSON;;Quirin;Brüggemann;Glockenstieg;75a;00211;Bernsteinfurth;DE;quirin.brueggemann@post.example;;2023-09-17
+0010000348;PERSON;;Jördis;Brüggemann;Eichenplatz;35;00147;Möwenhörn;DE;;+49 000 6973711;2024-04-07
+0010000349;PERSON;;Traute;Bindewald;Kupferstraße;14a;00147;Möwenhörn;DE;traute.bindewald@mailbox.example;+49 000 2158347;2025-04-17
+0010000350;PERSON;;Frauke;Quandt;Lindenstraße;24;00236;Quellmoorhausen;DE;;+49 000 5708806;2023-08-04
+0010000351;PERSON;;Nurcan;Liebknecht;Holunderallee;107b;00447;Grünfinkental;DE;nurcan.liebknecht@mailbox.example;+49 000 4128874;2024-05-25
+0010000352;PERSON;;Tjark;Hänsel;Kapitänsweg;66b;00339;Kiefernquell;DE;;;2024-01-04
+0010000353;ORGANIZATION;Metallbau Funkenflug GmbH;;;Ostseeblick;99a;00147;Möwenhörn;DE;kontakt@metallbaufunkenflug.example;+49 000 3891871;2022-04-30
+0010000354;ORGANIZATION;Autohaus Kolbenfresser GmbH;;;Ostseeblick;120;00258;Wolkenbüttel;DE;;+49 000 7325389;2023-07-31
+0010000355;PERSON;;Clemens;Wagenknecht;Pappelstraße;13;00147;Möwenhörn;DE;;+49 000 7979124;2024-01-01
+0010000356;PERSON;;Uwe;Eggebrecht;Mühlenstraße;110;00211;Bernsteinfurth;DE;uwe.eggebrecht@mailbox.example;+49 000 6745676;2022-07-27
+0010000357;PERSON;;Bärbel;Hinrichsen;Salzwiesen;22;00447;Grünfinkental;DE;;+49 000 8489581;2024-02-02
+0010000358;PERSON;;Nils;Machnik;Tannenhöhe;116;00415;Sturmhövel;DE;nils.machnik@nordnetz.example;+49 000 8214116;2022-06-12
+0010000359;ORGANIZATION;Gärtnerei Blattgold GmbH;;;Lindenstraße;5;00211;Bernsteinfurth;DE;kontakt@gaertnereiblattgold.example;+49 000 4526413;2022-01-03
+0010000360;PERSON;;Detlef;Kirschbaum;Amselstraße;133;00362;Lichterbrück;DE;detlef.kirschbaum@post.example;+49 000 3792262;2024-08-13
+0010000361;PERSON;;Rüdiger;Liebknecht;Veilchenstraße;127;00304;Flunderhafen;DE;ruediger.liebknecht@post.example;;2025-06-27
+0010000362;PERSON;;Dörte;Türk;Brombeerhang;93b;00362;Lichterbrück;DE;doerte.tuerk@nordnetz.example;+49 000 8786203;2024-07-25
+0010000363;PERSON;;Enno;Kaltwasser;Deichstraße;58;00123;Sanddornkoog;DE;enno.kaltwasser@post.example;+49 000 1002890;2022-08-22
+0010000364;ORGANIZATION;Biogas Gärtank GmbH & Co. KG;;;Wacholderstraße;73b;00339;Kiefernquell;DE;kontakt@biogasgaertank.example;+49 000 9704980;2022-11-19
+0010000365;PERSON;;Nurcan;Özdemir;Holunderallee;28;00490;Nebelwarder;DE;;;2025-08-04
+0010000366;PERSON;;Hauke;Müller;Jasminstraße;57b;00147;Möwenhörn;DE;;;2022-02-14
+0010000367;ORGANIZATION;Chemiewerk Reagenzglas AG;;;Seglerstraße;107;00101;Nordlichtstadt;DE;kontakt@chemiewerkreagenzglas.example;+49 000 8711658;2023-09-02
+0010000368;PERSON;;Björn;Sonnabend;Drosselring;122b;00415;Sturmhövel;DE;bjoern.sonnabend@mailbox.example;;2022-06-14
+0010000369;PERSON;;Traute;Pöschel;Igelwinkel;52;00147;Möwenhörn;DE;traute.poeschel@nordnetz.example;+49 000 4026836;2024-09-05
+0010000370;PERSON;;Volker;Tiedemann;Kranichufer;62;00258;Wolkenbüttel;DE;volker.tiedemann@mailbox.example;+49 000 1834309;2022-01-30
+0010000371;PERSON;;Jasper;Vößing;Erlengrund;127a;00447;Grünfinkental;DE;jasper.voessing@nordnetz.example;+49 000 3175468;2022-08-14
+0010000372;PERSON;;Dörte;Lüdtke;Ostseeblick;84;00447;Grünfinkental;DE;;;2022-05-18
+0010000373;PERSON;;Gesa;Mißfeldt;Pappelstraße;131b;00236;Quellmoorhausen;DE;gesa.missfeldt@nordnetz.example;+49 000 3525408;2023-12-19
+0010000374;PERSON;;Wiebke;Köhler;Torfstecherweg;11a;00101;Nordlichtstadt;DE;;+49 000 3285901;2022-02-09
+0010000375;PERSON;;Tjark;Schäfer;Drosselring;48;00339;Kiefernquell;DE;;;2024-08-20
+0010000376;PERSON;;Bärbel;Yıldız;Deichstraße;8;00211;Bernsteinfurth;DE;;+49 000 6721484;2022-08-19
+0010000377;PERSON;;Frauke;Rönnfeldt;Leuchtturmstraße;124;00236;Quellmoorhausen;DE;frauke.roennfeldt@nordnetz.example;;2025-05-16
+0010000378;PERSON;;Bärbel;Höppner;Nelkenplatz;56;00211;Bernsteinfurth;DE;;+49 000 8345905;2022-04-25
+0010000379;PERSON;;Silke;Müller;Uferpromenade;27;00236;Quellmoorhausen;DE;;+49 000 6325395;2024-10-21
+0010000380;PERSON;;Hauke;Niemöller;Schlehenring;66;00236;Quellmoorhausen;DE;hauke.niemoeller@nordnetz.example;+49 000 8610477;2022-04-13
+0010000381;PERSON;;Malte;Fehlhaber;Drosselring;29;00362;Lichterbrück;DE;malte.fehlhaber@nordnetz.example;+49 000 7239423;2025-06-04
+0010000382;PERSON;;Femke;Schlüter;Torfstecherweg;129;00304;Flunderhafen;DE;;+49 000 6424670;2025-07-19
+0010000383;PERSON;;Enno;Unverzagt;Igelwinkel;25b;00236;Quellmoorhausen;DE;enno.unverzagt@nordnetz.example;+49 000 4439797;2024-01-28
+0010000384;PERSON;;Yasemin;Quasthoff;Zwetschgenhof;77;00362;Lichterbrück;DE;yasemin.quasthoff@post.example;+49 000 2633157;2023-10-17
+0010000385;PERSON;;Ragnhild;Kuhlmann;Birkenallee;35a;00258;Wolkenbüttel;DE;;+49 000 3564862;2022-04-19
+0010000386;PERSON;;Arne;Wöhrmann;Brombeerhang;57b;00123;Sanddornkoog;DE;arne.woehrmann@nordnetz.example;;2024-12-20
+0010000387;PERSON;;Sönke;Klüver;Zwetschgenhof;8;00490;Nebelwarder;DE;soenke.kluever@mailbox.example;+49 000 2633774;2024-06-07
+0010000388;PERSON;;Nurcan;Brüggemann;Lindenstraße;68b;00490;Nebelwarder;DE;nurcan.brueggemann@post.example;+49 000 1929726;2025-11-20
+0010000389;PERSON;;Lieselotte;Langhammer;Kapitänsweg;53;00258;Wolkenbüttel;DE;lieselotte.langhammer@mailbox.example;;2024-05-24
+0010000390;PERSON;;Volker;Nachtigall;Seglerstraße;126;00490;Nebelwarder;DE;volker.nachtigall@mailbox.example;+49 000 4865609;2024-10-18
+0010000391;PERSON;;Kerstin;Gutknecht;Torfstecherweg;94;00258;Wolkenbüttel;DE;kerstin.gutknecht@post.example;+49 000 9721614;2022-10-19
+0010000392;PERSON;;Detlef;Sauerbier;Torfstecherweg;72;00490;Nebelwarder;DE;detlef.sauerbier@mailbox.example;+49 000 6076868;2023-03-07
+0010000393;PERSON;;Tjark;Trautwein;Birkenallee;16a;00447;Grünfinkental;DE;tjark.trautwein@mailbox.example;+49 000 1366862;2025-06-30
+0010000394;PERSON;;Detlef;Kaltwasser;Bachstelzengasse;124b;123;Lichterbrück;DE;detlef.kaltwasser@mailbox.example;+49 000 9152957;2025-03-16
+0010000395;PERSON;;Enno;Großkopf;Ostseeblick;121a;00101;Nordlichtstadt;DE;enno.grosskopf@post.example;+49 000 1255792;2025-06-11
+0010000396;PERSON;;Bärbel;Unverzagt;Amselstraße;15;00211;Bernsteinfurth;DE;baerbel.unverzagt@nordnetz.example;+49 000 6491503;2023-01-14
+0010000397;PERSON;;Günther;Wagenknecht;Schäfergasse;53;00362;Lichterbrück;DE;;+49 000 6251836;2025-05-01
+0010000398;PERSON;;Petra;Trautwein;Ginsterbogen;80;00211;Bernsteinfurth;DE;petra.trautwein@nordnetz.example;+49 000 6801361;2022-12-04
+0010000399;ORGANIZATION;Sägewerk Astloch GmbH;;;Bachstelzengasse;71b;00101;Nordlichtstadt;DE;kontakt@saegewerkastloch.example;+49 000 7819338;2023-10-25
+0010000400;PERSON;;Arne;Höppner;Kupferstraße;46;00362;Lichterbrück;DE;arne.hoeppner@nordnetz.example;+49 000 8577957;2024-08-06
+0010000401;PERSON;;Nurcan;Türk;Kapitänsweg;76;00147;Möwenhörn;DE;;+49 000 3781623;2022-10-15
+0010000402;PERSON;;Okko;Achterberg;Fischerstraße;100b;00415;Sturmhövel;DE;okko.achterberg@nordnetz.example;;2023-12-16
+0010000403;PERSON;;Dörte;Kästner;Kupferstraße;123;00123;Sanddornkoog;DE;doerte.kaestner@mailbox.example;+49 000 6222706;2025-07-03
+0010000404;ORGANIZATION;Fahrradladen Speichenbruch GmbH;;;Rosenstraße;116;00211;Bernsteinfurth;DE;kontakt@fahrradladenspeichenbruch.example;+49 000 9838942;2025-01-09
+0010000405;ORGANIZATION;Spedition Rollende Kiste GmbH;;;Wacholderstraße;132;00447;Grünfinkental;DE;kontakt@speditionrollendekiste.example;+49 000 4605455;2022-01-10
+0010000406;PERSON;;Günther;Mißfeldt;Schäfergasse;10;00147;Möwenhörn;DE;guenther.missfeldt@mailbox.example;+49 000 2367614;2022-12-01
+0010000407;PERSON;;Lieselotte;Rönnfeldt;Pappelstraße;39;00415;Sturmhövel;DE;;+49 000 6055762;2022-10-07
+0010000408;PERSON;;Quirin;Klüver;Kapitänsweg;80;00101;Nordlichtstadt;DE;;+49 000 3509181;2022-05-08
+0010000409;PERSON;;Okko;Nüßlein;Tannenhöhe;73;00211;Bernsteinfurth;DE;okko.nuesslein@mailbox.example;;2025-07-24
+0010000410;PERSON;;Ulrike;Rademacher;Kastanienallee;22;00304;Flunderhafen;DE;ulrike.rademacher@nordnetz.example;;2024-11-06
+0010000411;PERSON;;Anja;Vößing;Haselnussweg;130;00101;Nordlichtstadt;DE;anja.voessing@mailbox.example;+49 000 1918246;2025-05-22
+0010000412;PERSON;;Dörte;Iversen;Leuchtturmstraße;107;00147;Möwenhörn;DE;doerte.iversen@mailbox.example;+49 000 7330856;2023-06-26
+0010000413;PERSON;;Zeynep;Gieseking;Rapsblütenweg;69b;00490;Nebelwarder;DE;zeynep.gieseking@mailbox.example;+49 000 9150030;2022-05-15
+0010000414;ORGANIZATION;Spielwaren Kreiselwelt e.K.;;;Torfstecherweg;1;00123;Sanddornkoog;DE;;+49 000 1814087;2024-01-25
+0010000415;PERSON;;Anja;Lüdtke;Brombeerhang;107a;00304;Flunderhafen;DE;;+49 000 1352720;2022-08-03
+0010000416;PERSON;;Hauke;Nachtigall;Seglerstraße;18;00362;Lichterbrück;DE;hauke.nachtigall@post.example;+49 000 3337013;2022-08-13
+0010000417;ORGANIZATION;Ferienpark Strandkorb GmbH & Co. KG;;;Veilchenstraße;119a;00447;Grünfinkental;DE;kontakt@ferienparkstrandkorb.example;+49 000 8309823;2024-11-11
+0010000418;PERSON;;Carla;Sonnabend;Fliederweg;98;00101;Nordlichtstadt;DE;carla.sonnabend@post.example;+49 000 2471052;2024-07-10
+0010000419;ORGANIZATION;Glaserei Durchblick GmbH;;;;84;00236;Quellmoorhausen;DE;kontakt@glasereidurchblick.example;+49 000 1489460;2025-07-28
+0010000420;PERSON;;Mechthild;Lüdtke;Salzwiesen;23;00236;Quellmoorhausen;DE;;+49 000 6576872;2025-09-28
+0010000421;PERSON;;Bärbel;Mehlhorn;Erlengrund;100a;00211;Bernsteinfurth;DE;baerbel.mehlhorn@post.example;+49 000 9492206;2023-07-12
+0010000422;ORGANIZATION;Textilpflege Bügelfalte GmbH;;;Schäfergasse;134a;00258;Wolkenbüttel;DE;kontakt@textilpflegebuegelfalte.example;;2024-01-22
+0010000423;PERSON;;Traute;Yıldız;Rosenstraße;139;00339;Kiefernquell;DE;traute.yildiz@nordnetz.example;;2022-09-02
+0010000424;PERSON;;Sönke;Trautwein;Igelwinkel;112;00101;xxx;DE;;+49 000 4692118;2025-08-28
+0010000425;PERSON;;Nurcan;Gieseking;Deichstraße;122;00147;Möwenhörn;DE;nurcan.gieseking@nordnetz.example;+49 000 6516101;2024-10-29
+0010000426;PERSON;;Nils;Ahlgrimm;Hafenstraße;59;00304;Flunderhafen;DE;;+49 000 1268848;2025-07-31
+0010000427;ORGANIZATION;Bürgerenergie Rückenwind eG;;;Seglerstraße;26a;00339;Kiefernquell;DE;kontakt@buergerenergierueckenwind.example;+49 000 7737101;2024-04-24
+0010000428;ORGANIZATION;Möbelhaus Nussbaum & Eiche GmbH & Co. KG;;;Veilchenstraße;5;00490;Nebelwarder;DE;kontakt@moebelhausnussbaumeiche.example;+49 000 7941076;2025-11-14
+0010000429;PERSON;;Lieselotte;Vahrenkamp;Mühlenstraße;1a;00147;Möwenhörn;DE;;;2024-02-06
+0010000430;PERSON;;Malte;Müller;Fliederweg;116;00362;Lichterbrück;DE;;+49 000 9779495;2023-01-07
+0010000431;PERSON;;Björn;Kästner;Seglerstraße;87;00304;Flunderhafen;DE;;+49 000 8801698;2022-05-24
+0010000432;PERSON;;Günther;Gärtner;Kranichufer;11b;00147;Möwenhörn;DE;guenther.gaertner@nordnetz.example;+49 000 7546384;2024-08-12
+0010000433;PERSON;;Tjark;Ahlgrimm;Jasminstraße;110a;00258;Wolkenbüttel;DE;tjark.ahlgrimm@post.example;+49 000 6417847;2025-02-05
+0010000434;PERSON;;Ingo;Löwenstein;Holunderallee;32;00101;Nordlichtstadt;DE;ingo.loewenstein@post.example;+49 000 5594894;2024-08-15
+0010000435;ORGANIZATION;Kfz-Werkstatt Ölwechsel GmbH;;;Bachstelzengasse;70;00304;Flunderhafen;DE;kontakt@kfzwerkstattoelwechsel.example;+49 000 4925489;2024-03-09
+0010000436;PERSON;;Lieselotte;Claußen;Ahornweg;19;00101;Nordlichtstadt;DE;lieselotte.claussen@mailbox.example;;2024-02-21
+0010000437;PERSON;;Zeynep;Vahrenkamp;Rapsblütenweg;137b;00362;Lichterbrück;DE;zeynep.vahrenkamp@mailbox.example;;2023-11-30
+0010000438;PERSON;;Björn;Lämmerhirt;Pappelstraße;14;00211;Bernsteinfurth;DE;;+49 000 9098801;2025-02-08
+0010000439;PERSON;;Sönke;Ebbinghaus;Pappelstraße;60;00304;Flunderhafen;DE;;+49 000 9568363;2023-06-26
+0010000440;PERSON;;Kerstin;Pfefferkorn;Uferpromenade;101;00147;Möwenhörn;DE;kerstin.pfefferkorn@post.example;;2023-04-17
+0010000441;PERSON;;Gesa;Stöver;Buchenstraße;105;00101;Nordlichtstadt;DE;gesa.stoever@post.example;;2022-05-27
+0010000442;PERSON;;Anja;Sonnabend;Haselnussweg;11;00339;Kiefernquell;DE;anja.sonnabend@post.example;+49 000 7502516;2024-01-09
+0010000443;PERSON;;Philipp;Jablonski;Gartenstraße;39;00123;Sanddornkoog;DE;philipp.jablonski@mailbox.example;+49 000 9167698;2025-04-04
+0010000444;PERSON;;Jasper;Osterloh;Wacholderstraße;134a;00362;Lichterbrück;DE;jasper.osterloh@post.example;;2022-03-30
+0010000445;PERSON;;Ragnhild;Ebbinghaus;Lindenstraße;90;00123;Sanddornkoog;DE;;+49 000 1776054;2022-01-19
+0010000446;PERSON;;Mechthild;Kirschbaum;Igelwinkel;56b;00447;Grünfinkental;DE;;+49 000 5653314;2022-06-03
+0010000447;PERSON;;Kerstin;Klüver;Rapsblütenweg;19b;00211;Bernsteinfurth;DE;kerstin.kluever@mailbox.example;+49 000 3343164;2024-06-17
+0010000448;PERSON;;Hedwig;Iversen;Kupferstraße;94b;0O1O1;Sturmhövel;DE;hedwig.iversen@post.example;+49 000 4465015;2022-09-14
+0010000449;PERSON;;Volker;Reißmann;Marderstieg;56;00304;Flunderhafen;DE;volker.reissmann@mailbox.example;+49 000 4173956;2023-06-12
+0010000450;ORGANIZATION;;;;Kupferstraße;119a;00258;Wolkenbüttel;DE;kontakt@musikaliennotenschluessel.example;+49 000 6844196;2022-06-23
+0010000451;PERSON;;Volker;Claußen;Torfstecherweg;81b;00362;Lichterbrück;DE;volker.claussen@post.example;;2022-10-04
+0010000452;PERSON;;Nils;Schäfer;Leuchtturmstraße;69;00258;Wolkenbüttel;DE;nils.schaefer@mailbox.example;+49 000 8886243;2025-10-17
+0010000453;PERSON;;Günther;Dietzel;Uferpromenade;84;00101;Nordlichtstadt;DE;guenther.dietzel@nordnetz.example;+49 000 7938016;2023-03-04
+0010000454;PERSON;;Karsten;Zuckschwerdt;Kranichufer;119;00339;Kiefernquell;DE;karsten.zuckschwerdt@mailbox.example;+49 000 6050106;2024-07-03
+0010000455;ORGANIZATION;Teeladen Samowar e.K.;;;Buchenstraße;125;00258;Wolkenbüttel;DE;kontakt@teeladensamowar.example;;2022-02-13
+0010000456;PERSON;;Ingo;Niemöller;Weidenkamp;112;00490;Nebelwarder;DE;ingo.niemoeller@nordnetz.example;+49 000 4560026;2022-02-10
+0010000457;PERSON;;Ragnhild;Krüger;Quittengarten;97;00447;Grünfinkental;DE;ragnhild.krueger@nordnetz.example;+49 000 8150849;2022-09-15
+0010000458;PERSON;;Wiebke;Hinrichsen;Salzwiesen;123;00304;Flunderhafen;DE;wiebke.hinrichsen@post.example;+49 000 6451319;2025-03-26
+0010000459;ORGANIZATION;Landhandel Futterrübe GmbH & Co. KG;;;Hafenstraße;125;00490;Nebelwarder;DE;kontakt@landhandelfutterruebe.example;+49 000 3442552;2023-04-08
+0010000460;PERSON;;Olga;Siebenschläfer;Fliederweg;79;00123;Sanddornkoog;DE;olga.siebenschlaefer@mailbox.example;;2023-09-04
+0010000461;PERSON;;Günther;Wiedenroth;Schäfergasse;92;00339;Kiefernquell;DE;guenther.wiedenroth@mailbox.example;+49 000 7754782;2022-01-07
+0010000462;PERSON;;Ingo;Nachtigall;Ginsterbogen;75;00258;Wolkenbüttel;DE;ingo.nachtigall@mailbox.example;+49 000 5892786;2024-02-26
+0010000463;PERSON;;Elke;Süßmilch;Salzwiesen;71;00490;Nebelwarder;DE;elke.suessmilch@nordnetz.example;+49 000 4711769;2023-08-17
+0010000464;PERSON;;Rüdiger;Vahrenkamp;Tannenhöhe;56;00490;Nebelwarder;DE;ruediger.vahrenkamp@post.example;+49 000 1502034;2022-02-05
+0010000465;PERSON;;Karsten;Iversen;Ostseeblick;35b;00490;Nebelwarder;DE;;+49 000 5929384;2024-02-18
+0010000466;PERSON;;Silke;Dähnhardt;Drosselring;137b;00490;Nebelwarder;DE;silke.daehnhardt@nordnetz.example;+49 000 1948077;2024-10-10
+0010000467;PERSON;;Rüdiger;Quasthoff;Eichenplatz;25;00447;Grünfinkental;DE;;+49 000 4203370;2022-06-02
+0010000468;PERSON;;Björn;Bäcker;Weidenkamp;75b;00339;Kiefernquell;DE;bjoern.baecker@mailbox.example;;2023-03-17
+0010000469;PERSON;;Günther;Lüdtke;Salzwiesen;50;00415;Sturmhövel;DE;guenther.luedtke@nordnetz.example;+49 000 3648608;2024-03-27
+0010000470;PERSON;;Ragnhild;Hänsel;Lerchenfeld;48;00362;Lichterbrück;DE;ragnhild.haensel@post.example;+49 000 6803133;2023-08-08
+0010000471;PERSON;;Carla;Hufnagel;Gartenstraße;75;00101;Nordlichtstadt;DE;carla.hufnagel@nordnetz.example;+49 000 6965418;2023-05-19
+0010000472;PERSON;;Olga;Machnik;Igelwinkel;78a;00123;Sanddornkoog;DE;olga.machnik@nordnetz.example;+49 000 6082036;2025-06-12
+0010000473;PERSON;;Bärbel;Pfefferkorn;Glockenstieg;43b;00490;Nebelwarder;DE;;+49 000 4013296;2025-12-15
+0010000474;PERSON;;Wolfgang;Fehlhaber;Erlengrund;97b;00147;Möwenhörn;DE;;+49 000 7773979;2022-01-19
+0010000475;ORGANIZATION;Papierfabrik Eselsohr GmbH;;;Hafenstraße;72;00415;Sturmhövel;DE;kontakt@papierfabrikeselsohr.example;;2022-07-10
+0010000476;PERSON;;Arne;Hinrichsen;Nelkenplatz;20;00101;Nordlichtstadt;DE;arne.hinrichsen@post.example;;2024-05-12
+0010000477;PERSON;;Yasemin;Ahlgrimm;Uferpromenade;80;00447;Grünfinkental;DE;;+49 000 1676908;2025-07-09
+0010000478;PERSON;;Philipp;Wöhrmann;Ziegeleistraße;116;00304;Flunderhafen;DE;philipp.woehrmann@mailbox.example;;2023-12-15
+0010000479;PERSON;;Jasper;Wagenknecht;Igelwinkel;109a;00490;Nebelwarder;DE;;+49 000 5328788;2022-06-02
+0010000480;PERSON;;Volker;Zeißig;Distelpfad;85b;00236;Quellmoorhausen;DE;volker.zeissig@nordnetz.example;+49 000 7455653;2025-11-26
+0010000481;PERSON;;Lieselotte;Löwenstein;Fasanenstraße;38;00490;Nebelwarder;DE;lieselotte.loewenstein@nordnetz.example;;2023-02-02
+0010000482;PERSON;;Anja;Sauerbier;Seglerstraße;101;00447;Grünfinkental;DE;;+49 000 4306517;2023-04-23
+0010000483;PERSON;;Okko;Haberkorn;Distelpfad;102;00211;Bernsteinfurth;DE;okko.haberkorn@post.example;+49 000 4402427;2024-06-05
+0010000484;PERSON;;Ulrike;Bindewald;Tannenhöhe;50a;00101;Nordlichtstadt;DE;ulrike.bindewald@post.example;+49 000 2331364;2023-11-12
+0010000485;PERSON;;Günther;Krüger;Lindenstraße;69a;00304;Flunderhafen;DE;guenther.krueger@mailbox.example;+49 000 4381866;2022-04-05
+0010000486;PERSON;;Bärbel;Erdmann;Fasanenstraße;94;00362;Lichterbrück;DE;baerbel.erdmann@mailbox.example;;2024-09-21
+0010000487;PERSON;;Volker;Oellerich;Fasanenstraße;87;00123;Sanddornkoog;DE;;+49 000 7633226;2022-06-23
+0010000488;PERSON;;Frauke;Dühring;Gartenstraße;97;00236;Quellmoorhausen;DE;frauke.duehring@post.example;+49 000 4447216;2023-03-05
+0010000489;PERSON;;Ingo;Fröhlich;Tannenhöhe;16a;00339;Kiefernquell;DE;ingo.froehlich@mailbox.example;;2024-03-06
+0010000490;ORGANIZATION;Lagerhaus Hochregal AG;;;Kapitänsweg;113;00490;Nebelwarder;DE;;+49 000 4626838;2025-08-21
+0010000491;PERSON;;;Löwenstein;Seglerstraße;21b;00236;Quellmoorhausen;DE;olga.loewenstein@mailbox.example;+49 000 3202413;2024-07-23
+0010000492;ORGANIZATION;Heimatverein Spinnrad e.V.;;;Torfstecherweg;134;00415;Sturmhövel;DE;kontakt@heimatvereinspinnrad.example;+49 000 7629504;2025-02-28
+0010000493;PERSON;;Elke;Hänsel;Wacholderstraße;67a;00415;Sturmhövel;DE;;+49 000 6373341;2022-07-19
+0010000494;PERSON;;Lennart;Mehlhorn;Fasanenstraße;62b;00147;Möwenhörn;DE;;+49 000 1409245;2024-09-04
+0010000495;PERSON;;Björn;Siebenschläfer;Ziegeleistraße;68a;00236;Quellmoorhausen;DE;bjoern.siebenschlaefer@mailbox.example;+49 000 3110334;2024-06-03
+0010000496;PERSON;;Ilka;Oellerich;Schlehenring;110;00490;Nebelwarder;DE;ilka.oellerich@nordnetz.example;+49 000 2058304;2024-05-12
+0010000497;ORGANIZATION;Optiker Scharfblick e.K.;;;Kastanienallee;71;00362;Lichterbrück;DE;;+49 000 8790660;2024-09-10
+0010000498;PERSON;;Philipp;Nüßlein;Marderstieg;102;00490;Nebelwarder;DE;philipp.nuesslein@mailbox.example;+49 000 6773126;2024-08-28
+0010000499;PERSON;;Dörte;Wiedenroth;Amselstraße;93;00147;Möwenhörn;DE;doerte.wiedenroth@post.example;+49 000 8746428;2023-01-19
+0010000500;PERSON;;Wolfgang;Würfel;Weidenkamp;121;00147;Möwenhörn;DE;;+49 000 2231743;2023-07-20
+0010000501;PERSON;;Zeynep;Gieseking;Rapsblütenweg;69b;00490;Nebelwarder;DE;zeynep.gieseking@mailbox.example;+49 000 9150030;2022-05-15
+0010000502;PERSON;;Carla;Hufnagel;Gartenstraße;75;00101;Nordlichtstadt;DE;carla.hufnagel@nordnetz.example;+49 000 6965418;2023-05-19
+0010000503;PERSON;;Okko;Nuesslein;Tannenhoehe;73;00211;Bernsteinfurth;DE;okko.nuesslein@mailbox.example;;2025-07-24
+0010000504;PERSON;;Joerdis;Niemoeller;Uferpromenade;51a;00258;Wolkenbuettel;DE;;;2023-01-28
+0010000505;PERSON;;Ragnhild;Juergensen;Heckenrosenstrasse;50;00339;Kiefernquell;DE;ragnhild.juergensen@post.example;+49 000 2241246;2022-11-22
+0010000506;PERSON;;Xaver;Carstnesen;Fischerstraße;28;00123;Sanddornkoog;DE;xaver.carstensen@post.example;;2023-06-11
+0010000507;PERSON;;Ulrike;Birnsiel;Ginsterbogen;50;00147;Möwenhörn;DE;;+49 000 6254481;2023-10-21
+0010000508;PERSON;;Quirin;Tiedmeann;Amselstraße;24b;00304;Flunderhafen;DE;quirin.tiedemann@nordnetz.example;;2024-09-12
+0010000509;ORGANIZATION;Sägewerk Astloch Gesellschaft mit beschränkter Haftung;;;Bachstelzengasse;71b;00101;Nordlichtstadt;DE;kontakt@saegewerkastloch.example;+49 000 7819338;2023-10-25
+0010000510;ORGANIZATION;Druckerei Tintenfisch, G.m.b.H.;;;Buchenstraße;78a;00211;Bernsteinfurth;DE;;;2023-09-04
+0010000511;ORGANIZATION;Chemiewerk Reagenzglas Aktiengesellschaft;;;Seglerstraße;107;00101;Nordlichtstadt;DE;kontakt@chemiewerkreagenzglas.example;+49 000 8711658;2023-09-02
+0010000512;ORGANIZATION;Schützenverein Zwölfer Ring e.V.;;;Deichstr.;60;00236;Quellmoorhausen;DE;kontakt@schuetzenvereinzwoelferring.example;;2023-05-15
+0010000513;PERSON;;Mechthild;Unverzagt;Ziegeleistr.;53b;00447;Grünfinkental;DE;mechthild.unverzagt@mailbox.example;+49 000 7150918;2023-09-12
+0010000514;PERSON;;XAVER;TIEDEMANN;Igelwinkel;35;00415;Sturmhövel;DE;;+49 000 5758478;2024-03-19
+0010000515;PERSON;;Gesa;Wiedenroth;Rosenstraße;31a;00123;Sanddornkoog;DE;gesa.wiedenroth@post.example;;2022-03-09
+0010000516;PERSON;;Ingo;Böttcher;Holunderallee;131;00147;Möwenhörn;DE;ingo.boettcher@post.example;;2024-07-30
+0010000517;PERSON;;Sönke;Gutknecht;Eichenplatz;36;00211;Bernsteinfurth;DE;soenke.gutknecht@mailbox.example;+49 000 3729442;2023-09-06
+0010000518;PERSON;;Femke;Sonnabend;Fliederweg;115a;00236;Quellmoorhausen;DE;femke.sonnabend@mailbox.example;+49 000 4045369;2023-11-15

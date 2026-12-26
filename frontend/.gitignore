@@ -1,0 +1,3 @@
+# Output of the Playwright tests
+/test-results/
+/playwright-report/
