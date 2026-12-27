@@ -24,11 +24,11 @@ explains why a data set is or is not ready for the next step.
 | Import | CSV, XLSX and JSON with preview, column mapping, error list and atomic commit; a local mock source; a configurable read-only S/4HANA adapter |
 | Rules | DQ-001 to DQ-021: completeness, validity, references, uniqueness, consistency, timeliness ([list](docs/data-quality-rules.md)) |
 | Duplicates | normalisation, phonetic blocking and fuzzy comparison with reasons; people decide, nothing is merged |
-| Corrections | proposal, approval by a second person, new version, new assessment |
+| Corrections | for a finding or for any record in the table: proposal, approval by a second person, new version, new assessment |
 | Readiness | four profiles, weighted score with visible formula, blocking reasons independent of the score ([details](docs/migration-readiness.md)) |
 | Assistant | explains stored findings; offline templates by default, Ollama or OpenAI optional; never creates or changes findings |
 | Reports | quality report, findings, mapping, data export as CSV, XLSX, JSON and partly HTML |
-| Control | five roles checked on the server, masked personal data, append-only audit log |
+| Control | six roles checked on the server, masked personal data, append-only audit log |
 
 ## Quick start
 
@@ -45,7 +45,7 @@ docker compose up -d --build --wait
 ```
 
 Open <http://localhost:3000> and sign in as `consultant` with your `DEMO_PASSWORD`. Further demo users: `admin`, `steward`, `reviewer`,
-`auditor`. They exist only when `SEED_DEMO=true`, and production mode refuses to start with them.
+`auditor`, `employee` (read only). They exist only when `SEED_DEMO=true`, and production mode refuses to start with them.
 
 Load data under **Datenimport → Synthetische Daten mit Fehlern**, or run the complete demo from the command line
 (needs [uv](https://docs.astral.sh/uv/)):

@@ -178,6 +178,7 @@ export const ROLE_LABELS: Record<Role, string> = {
   data_steward: "Data Steward",
   reviewer: "Fachprüfung",
   auditor: "Revision",
+  employee: "Mitarbeiter (Lesezugriff)",
 };
 
 export const WEIGHT_LABELS: Record<keyof ScoreWeights, string> = {

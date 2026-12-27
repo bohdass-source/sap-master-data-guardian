@@ -107,6 +107,7 @@ function ConfirmForm({
       {comment && (
         <Field
           label={comment === "required" ? "Begründung" : "Kommentar (optional)"}
+          hint="Bitte keine personenbezogenen Daten eintragen."
           error={missing ? "Bitte geben Sie eine Begründung an." : null}
         >
           {(control) => (

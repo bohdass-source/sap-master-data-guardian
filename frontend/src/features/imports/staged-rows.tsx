@@ -5,7 +5,6 @@ import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { QueryView } from "@/components/ui/query-view";
 import { DataTable, Pagination, Td, Th } from "@/components/ui/table";
-import { useFieldLabel } from "@/features/datasets/queries";
 import { useImportRows } from "@/features/imports/queries";
 import { FilterSelect } from "@/features/issues/issue-list";
 import { formatCount } from "@/lib/format";
@@ -24,7 +23,6 @@ export function StagedRows({ importId, file }: { importId: string; file: ImportF
   const [status, setStatus] = useState<RowStatus | "">(file.rejected_count > 0 ? "rejected" : "");
   const [page, setPage] = useState(1);
   const rows = useImportRows(importId, file.id, status, page);
-  const fieldLabel = useFieldLabel();
 
   return (
     <div className="border-t border-line">
@@ -77,9 +75,6 @@ export function StagedRows({ importId, file }: { importId: string; file: ImportF
                       <ul className="mt-1 space-y-0.5 text-xs">
                         {row.errors.map((error) => (
                           <li key={`${error.field}-${error.code}`}>
-                            {error.field && file.entity_type && (
-                              <strong>{fieldLabel(file.entity_type, error.field)}: </strong>
-                            )}
                             {error.message_de}
                           </li>
                         ))}

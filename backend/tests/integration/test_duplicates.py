@@ -23,7 +23,7 @@ def clients(client_for: Callable[..., ApiClient], db: Session) -> Clients:
 def run(clients: Clients, db: Session) -> AssessmentRun:
     users = {u.role: u for u in db.scalars(select(User))}
     dataset, snapshot = make_dataset(db, users[Role.DATA_STEWARD])
-    share(db, dataset, users[Role.SAP_CONSULTANT], users[Role.REVIEWER])
+    share(db, dataset, users[Role.EMPLOYEE], users[Role.REVIEWER])
     return make_run(db, snapshot)
 
 
@@ -32,7 +32,7 @@ def test_labels_are_masked_without_permission(clients: Clients, run: AssessmentR
     shown = clients[Role.REVIEWER].get(DUPLICATES).json()["items"][0]
     assert shown["label_a"] == "Erika Musterfrau, Hafenweg 12, 2045 Hamburg"
     assert shown["matching_fields"] == ["name", "city"]
-    for role in (Role.SAP_CONSULTANT, Role.AUDITOR):
+    for role in (Role.EMPLOYEE, Role.AUDITOR):
         hidden = clients[role].get(DUPLICATES).json()["items"][0]
         assert hidden["label_a"] == "E••• M•••, H••• 1•••, 2045 Hamburg"
         assert (hidden["key_a"], hidden["key_b"]) == ("BP-1", "BP-2")
@@ -41,7 +41,7 @@ def test_labels_are_masked_without_permission(clients: Clients, run: AssessmentR
 def test_detail_masks_components_and_records(clients: Clients, run: AssessmentRun, db: Session) -> None:
     candidate = make_duplicate(db, run)
     url = f"{DUPLICATES}/{candidate.id}"
-    response = clients[Role.SAP_CONSULTANT].get(url)
+    response = clients[Role.EMPLOYEE].get(url)
     detail = response.json()
     assert "Musterfrau" not in response.text
     assert "erika@example.org" not in response.text
@@ -100,7 +100,7 @@ def test_review(clients: Clients, run: AssessmentRun, db: Session) -> None:
         return response.status_code, response.json()
 
     assert review("confirmed_duplicate", "Gleiche Person")[1]["error"]["code"] == "invalid_transition"
-    assert review("in_review", role=Role.SAP_CONSULTANT)[0] == 403
+    assert review("in_review", role=Role.EMPLOYEE)[0] == 403
     assert review("in_review")[1]["allowed_transitions"] == ["confirmed_duplicate", "not_duplicate"]
     for target in ("confirmed_duplicate", "not_duplicate"):
         assert review(target, " ")[1]["error"]["code"] == "comment_required"

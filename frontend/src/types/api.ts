@@ -41,7 +41,7 @@ export const RULE_CATEGORIES = [
 ] as const;
 export type RuleCategory = (typeof RULE_CATEGORIES)[number];
 
-export const ROLES = ["admin", "sap_consultant", "data_steward", "reviewer", "auditor"] as const;
+export const ROLES = ["admin", "sap_consultant", "data_steward", "reviewer", "auditor", "employee"] as const;
 export type Role = (typeof ROLES)[number];
 
 export type ImportStatus = "staged" | "invalid" | "committed" | "discarded";
@@ -71,7 +71,8 @@ export const DUPLICATE_STATUSES = [
 export type DuplicateStatus = (typeof DUPLICATE_STATUSES)[number];
 
 export type MatchMethod = "exact" | "normalized" | "fuzzy" | "semantic";
-export type ProposalStatus = "proposed" | "approved" | "rejected" | "applied";
+export const PROPOSAL_STATUSES = ["proposed", "approved", "rejected", "applied"] as const;
+export type ProposalStatus = (typeof PROPOSAL_STATUSES)[number];
 export type ReadinessStatus =
   | "not_assessed"
   | "assessment_in_progress"
@@ -146,6 +147,11 @@ export interface TimelineEntry {
   object_id: string | null;
   dataset_id: Uuid | null;
   details: JsonObject;
+  object_name: string | null;
+  /** Also for deleted data sets, until they are purged. */
+  dataset_name: string | null;
+  /** Display names of the user ids in `details`. */
+  people: Record<Uuid, string>;
 }
 
 // --- identity --------------------------------------------------------------
@@ -512,7 +518,10 @@ export interface DecisionOut {
 
 export interface ProposalOut {
   id: Uuid;
-  issue_id: Uuid;
+  /** Null for a change of a record without a finding. */
+  issue_id: Uuid | null;
+  snapshot_id: Uuid;
+  snapshot_version: number;
   entity_type: EntityType;
   entity_id: string;
   field: string;
@@ -524,6 +533,8 @@ export interface ProposalOut {
   created_at: IsoDateTime;
   applied_snapshot_id: Uuid | null;
   can_decide: boolean;
+  can_approve: boolean;
+  can_revoke: boolean;
 }
 
 export interface PreviousDecision {
@@ -534,6 +545,7 @@ export interface PreviousDecision {
 }
 
 export interface IssueDetail extends IssueOut {
+  latest_snapshot_version: number;
   evidence: JsonObject;
   rule_version: number;
   rule_configuration: JsonObject;
@@ -544,6 +556,8 @@ export interface IssueDetail extends IssueOut {
   proposals: ProposalOut[];
   timeline: TimelineEntry[];
   allowed_transitions: IssueStatus[];
+  /** Who can be assigned; empty if the caller may not assign. */
+  assignees: UserRef[];
   previous_decision: PreviousDecision | null;
 }
 
@@ -551,6 +565,12 @@ export interface ProposalCreate {
   field: string;
   new_value: string | null;
   reason: string;
+}
+
+export interface RecordChangeCreate extends ProposalCreate {
+  snapshot_id: Uuid;
+  entity_type: EntityType;
+  entity_id: string;
 }
 
 export interface ProposalDecision {

@@ -28,10 +28,23 @@ export function DatasetGate({ title, children }: DatasetGateProps) {
 }
 
 function NoDataset() {
-  const { loading, error } = useDatasetSelection();
+  const { missing, loading, error } = useDatasetSelection();
   const can = useCan();
   if (loading) return <Skeleton rows={6} />;
   if (error) return <ErrorNotice error={error} />;
+  if (missing) {
+    return (
+      <div className="rounded-lg border border-line bg-surface">
+        <EmptyState
+          icon={Database}
+          title="Dieser Datenbestand ist nicht verfügbar"
+          actions={<LinkButton href="/">Zur Übersicht</LinkButton>}
+        >
+          Er wurde gelöscht oder ist für Ihr Konto nicht freigegeben. Oben können Sie einen anderen Datenbestand wählen.
+        </EmptyState>
+      </div>
+    );
+  }
   return (
     <div className="rounded-lg border border-line bg-surface">
       <EmptyState

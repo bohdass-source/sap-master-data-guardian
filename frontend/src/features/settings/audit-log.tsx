@@ -7,7 +7,9 @@ import { QueryView } from "@/components/ui/query-view";
 import { EmptyState } from "@/components/ui/states";
 import { DataTable, Pagination, Td, Th } from "@/components/ui/table";
 import { useDatasetSelection } from "@/features/datasets/dataset-context";
+import { useFieldLabel } from "@/features/datasets/queries";
 import { FilterSelect } from "@/features/issues/issue-list";
+import { describeEvent } from "@/features/settings/audit-details";
 import { api } from "@/lib/api-client";
 import { KEYS } from "@/lib/api-hooks";
 import { formatDateTime } from "@/lib/format";
@@ -33,7 +35,8 @@ const OBJECT_TYPES = [
 
 export function AuditLog() {
   const { get, update } = useUrlState();
-  const { current, datasets } = useDatasetSelection();
+  const { current } = useDatasetSelection();
+  const fieldLabel = useFieldLabel();
   const onlyCurrent = get("umfang") === "datenbestand" && current !== null;
   const filter = {
     dataset_id: onlyCurrent ? current.id : undefined,
@@ -46,8 +49,6 @@ export function AuditLog() {
     queryFn: ({ signal }) => api.get<Page<TimelineEntry>>("/audit", filter, signal),
     placeholderData: keepPreviousData,
   });
-  const datasetName = (id: string | null) =>
-    id === null ? "–" : (datasets.find((dataset) => dataset.id === id)?.name ?? "Nicht mehr verfügbar");
 
   return (
     <Panel
@@ -94,14 +95,25 @@ export function AuditLog() {
                   <tr key={entry.id}>
                     <Td className="whitespace-nowrap">{formatDateTime(entry.created_at)}</Td>
                     <Td className="whitespace-nowrap">{entry.actor_name}</Td>
-                    <Td className="min-w-52">{entry.action_label}</Td>
+                    <Td className="min-w-64">
+                      {entry.action_label}
+                      {describeEvent(entry, fieldLabel).map((line) => (
+                        <span key={line} className="block text-xs text-ink-soft">
+                          {line}
+                        </span>
+                      ))}
+                    </Td>
                     <Td>
                       {OBJECT_TYPE_LABELS[entry.object_type] ?? "Sonstiges"}
-                      {entry.object_id && (
-                        <span className="block font-mono text-xs text-ink-soft">{entry.object_id}</span>
+                      {entry.object_name ? (
+                        <span className="block text-xs text-ink-soft">{entry.object_name}</span>
+                      ) : (
+                        entry.object_id && (
+                          <span className="block font-mono text-xs text-ink-soft">{entry.object_id}</span>
+                        )
                       )}
                     </Td>
-                    <Td className="min-w-40">{datasetName(entry.dataset_id)}</Td>
+                    <Td className="min-w-40">{entry.dataset_id === null ? "–" : (entry.dataset_name ?? "Endgültig entfernt")}</Td>
                   </tr>
                 ))}
               </DataTable>

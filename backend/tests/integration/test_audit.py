@@ -37,7 +37,7 @@ def test_events_newest_first_with_filters(client_for: Callable[..., ApiClient], 
     assert actions(page=2, page_size=2) == ["auth.login"]
 
 
-@pytest.mark.parametrize("role", [Role.SAP_CONSULTANT, Role.DATA_STEWARD, Role.REVIEWER])
+@pytest.mark.parametrize("role", [Role.DATA_STEWARD, Role.REVIEWER, Role.EMPLOYEE])
 def test_other_roles_have_no_access(client_for: Callable[..., ApiClient], role: Role) -> None:
     assert client_for(role).get(AUDIT).status_code == 403
 
@@ -50,3 +50,19 @@ def test_unknown_actions_cannot_be_recorded(db: Session) -> None:
 def test_every_recorded_action_has_a_label(client_for: Callable[..., ApiClient], db: Session) -> None:
     client_for(Role.AUDITOR)
     assert set(db.scalars(select(AuditEvent.action))) <= set(audit.ACTION_LABELS)
+
+
+def test_names_behind_the_ids(client_for: Callable[..., ApiClient], db: Session) -> None:
+    client, _ = client_for(Role.ADMIN), client_for(Role.REVIEWER)
+    users = {u.role: u for u in db.scalars(select(User))}
+    dataset, _ = make_dataset(db, users[Role.ADMIN])
+    reviewer = str(users[Role.REVIEWER].id)
+    url = f"/api/v1/datasets/{dataset.id}"
+    assert client.put(f"{url}/access", json={"user_ids": [reviewer]}).status_code == 200
+    assert client.patch(f"/api/v1/users/{reviewer}", json={"role": "auditor"}).status_code == 200
+    assert client.delete(url).status_code == 204
+
+    deleted, changed, shared = client.get(AUDIT).json()["items"][:3]
+    assert (deleted["object_name"], deleted["dataset_name"]) == (dataset.name, dataset.name)
+    assert changed["object_name"] == users[Role.REVIEWER].display_name
+    assert shared["people"] == {reviewer: users[Role.REVIEWER].display_name}

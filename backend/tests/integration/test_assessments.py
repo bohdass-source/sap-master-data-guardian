@@ -535,8 +535,7 @@ def test_api_foreign_user_sees_nothing(
 ) -> None:
     client, ids = api
     run_id = client.post("/api/v1/assessments", json=_body(ids)).json()["id"]
-    stranger = client_for(Role.SAP_CONSULTANT, "stranger")
-    assert stranger.post("/api/v1/assessments", json=_body(ids)).status_code == 404
+    stranger = client_for(Role.REVIEWER, "stranger")
     assert stranger.get(f"/api/v1/assessments/{run_id}").status_code == 404
     assert stranger.get("/api/v1/assessments").json()["total"] == 0
     params = {"dataset_id": ids["dataset_id"]}

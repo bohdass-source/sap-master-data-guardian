@@ -21,7 +21,7 @@ from app.services import issues
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from api_factories import make_dataset, make_issue, make_proposal, make_run, seed_rule, share
+from api_factories import add_snapshot, make_dataset, make_issue, make_proposal, make_run, seed_rule, share
 from conftest import ApiClient
 
 ISSUES = "/api/v1/quality/issues"
@@ -238,7 +238,7 @@ class TestTransitions:
 
     def test_only_reviewers_decide(self, world: World) -> None:
         issue = make_issue(world.db, world.run, status=IssueStatus.IN_REVIEW)
-        for role in (Role.DATA_STEWARD, Role.SAP_CONSULTANT, Role.AUDITOR):
+        for role in (Role.DATA_STEWARD, Role.AUDITOR):
             assert world.move(role, issue, "approved", "Grund")[0] == 403
         assert world.move(Role.REVIEWER, issue, "approved", "Grund")[0] == 200
         assert world.move(Role.REVIEWER, issue, "resolved")[0] == 403, "applying is the steward's task"
@@ -294,6 +294,29 @@ class TestTransitions:
         assert sorted(results) == [False, True]
         assert len(world.db.scalars(select(ReviewDecision)).all()) == 1
 
+    @pytest.mark.parametrize("target", ["approved", "rejected", "false_positive", "waived"])
+    def test_a_pending_proposal_is_decided_first(self, world: World, target: str) -> None:
+        issue = make_issue(world.db, world.run, status=IssueStatus.IN_REVIEW)
+        make_proposal(world.db, issue, world.users[Role.DATA_STEWARD])
+        client = world.clients[Role.REVIEWER]
+        assert client.get(f"{ISSUES}/{issue.id}").json()["allowed_transitions"] == []
+        status, body = world.move(Role.REVIEWER, issue, target, "Grund")
+        assert (status, body["error"]["code"]) == (409, "proposal_pending")
+
+
+def test_detail_tells_when_the_version_is_outdated(world: World) -> None:
+    issue = make_issue(world.db, world.run, status=IssueStatus.IN_REVIEW)
+    make_proposal(world.db, issue, world.users[Role.DATA_STEWARD])
+
+    def shown() -> tuple[int, bool, bool]:
+        body = world.clients[Role.REVIEWER].get(f"{ISSUES}/{issue.id}").json()
+        proposal = body["proposals"][0]
+        return body["latest_snapshot_version"], proposal["can_decide"], proposal["can_approve"]
+
+    assert shown() == (1, True, True)
+    add_snapshot(world.db, world.dataset, world.users[Role.DATA_STEWARD], world.snapshot)
+    assert shown() == (2, True, False), "rejecting is still possible"
+
 
 class TestAssignment:
     def test_assign_and_unassign(self, world: World) -> None:
@@ -321,6 +344,32 @@ class TestAssignment:
             )
             assert response.status_code == 422
             assert response.json()["error"]["code"] == "invalid_assignee"
+
+    def test_only_people_who_can_work_on_it_are_offered(self, world: World) -> None:
+        issue = make_issue(world.db, world.run)
+
+        def offered(role: Role) -> set[str]:
+            body = world.clients[role].get(f"{ISSUES}/{issue.id}").json()
+            return {person["id"] for person in body["assignees"]}
+
+        able = (Role.ADMIN, Role.SAP_CONSULTANT, Role.DATA_STEWARD, Role.REVIEWER)
+        assert offered(Role.DATA_STEWARD) == {str(world.users[role].id) for role in able}
+        assert offered(Role.AUDITOR) == set()
+
+    def test_withdrawn_access_ends_the_assignment(self, world: World) -> None:
+        reviewer, consultant = world.users[Role.REVIEWER], world.users[Role.SAP_CONSULTANT]
+        first, second = make_issue(world.db, world.run), make_issue(world.db, world.run, entity_id="BP-2")
+        first.assigned_to, second.assigned_to = reviewer.id, consultant.id
+        world.db.commit()
+        steward = world.clients[Role.DATA_STEWARD]
+        url = f"/api/v1/datasets/{world.dataset.id}/access"
+        assert steward.put(url, json={"user_ids": []}).status_code == 200
+        assert steward.get(f"{ISSUES}/{first.id}").json()["assigned_to"] is None
+        assert steward.get(f"{ISSUES}/{second.id}").json()["assigned_to"]["id"] == str(consultant.id), (
+            "consultants see every data set"
+        )
+        event = world.db.scalars(select(AuditEvent).where(AuditEvent.action == "dataset.shared")).one()
+        assert event.details["assignments_removed"] == 1
 
 
 def test_empty_comment_is_refused(world: World) -> None:

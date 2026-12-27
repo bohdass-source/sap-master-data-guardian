@@ -22,6 +22,13 @@ SessionDep = Annotated[Session, Depends(get_session)]
 SettingsDep = Annotated[Settings, Depends(get_settings)]
 
 
+def check_origin(request: Request, settings: Settings) -> None:
+    """Refuse requests that a browser sends from a foreign page. Other clients send no Origin."""
+    origin = request.headers.get("origin")
+    if origin is not None and origin not in {o.rstrip("/") for o in settings.allowed_origins}:
+        raise ForbiddenError("Anfragen von dieser Herkunft sind nicht erlaubt.", code="origin_rejected")
+
+
 def get_user_session(request: Request, session: SessionDep, settings: SettingsDep) -> UserSession:
     """Resolve the session cookie and check CSRF for every state-changing request."""
     token = request.cookies.get(SESSION_COOKIE)
@@ -34,10 +41,10 @@ def get_user_session(request: Request, session: SessionDep, settings: SettingsDe
     )
     if found is None or not found.user.is_active:
         raise UnauthorizedError("Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.")
-    if request.method not in SAFE_METHODS and not csrf_valid(
-        token, request.headers.get(CSRF_HEADER), settings.secret_key.get_secret_value()
-    ):
-        raise ForbiddenError("Ungültiges oder fehlendes CSRF-Token.", code="csrf_failed")
+    if request.method not in SAFE_METHODS:
+        check_origin(request, settings)
+        if not csrf_valid(token, request.headers.get(CSRF_HEADER), settings.secret_key.get_secret_value()):
+            raise ForbiddenError("Ungültiges oder fehlendes CSRF-Token.", code="csrf_failed")
     return found
 
 

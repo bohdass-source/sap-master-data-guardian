@@ -31,19 +31,8 @@ P = Permission
 
 ROLE_PERMISSIONS: dict[Role, frozenset[Permission]] = {
     Role.ADMIN: frozenset(Permission),
-    Role.SAP_CONSULTANT: frozenset(
-        {
-            P.DATASET_READ,
-            P.DATASET_IMPORT,
-            P.ASSESSMENT_RUN,
-            P.ISSUE_EDIT,
-            P.PROFILE_EDIT,
-            P.MAPPING_EDIT,
-            P.REPORT_READ,
-            P.REPORT_GENERATE,
-            P.AI_USE,
-        }
-    ),
+    # Leads the project and may do everything. Four eyes still apply: nobody decides on an own proposal.
+    Role.SAP_CONSULTANT: frozenset(Permission),
     Role.DATA_STEWARD: frozenset(
         {
             P.PII_READ,
@@ -71,8 +60,14 @@ ROLE_PERMISSIONS: dict[Role, frozenset[Permission]] = {
         }
     ),
     Role.AUDITOR: frozenset({P.DATASET_READ, P.DATASET_READ_ALL, P.REPORT_READ, P.AUDIT_READ}),
+    # General viewing: shared data sets only, personal data masked.
+    Role.EMPLOYEE: frozenset({P.DATASET_READ, P.REPORT_READ}),
 }
 
 
 def has_permission(role: Role, permission: Permission) -> bool:
     return permission in ROLE_PERMISSIONS[role]
+
+
+def roles_with(permission: Permission) -> frozenset[Role]:
+    return frozenset(role for role in Role if has_permission(role, permission))

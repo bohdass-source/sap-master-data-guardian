@@ -50,6 +50,29 @@ test("Revision sieht Ergebnisse und Protokoll, aber keine schreibenden Aktionen"
   await expect(page.getByRole("table", { name: "Protokoll" })).toBeVisible();
 });
 
+test("SAP-Beratung hat dieselben Einstellungen wie die Administration", async ({ page }) => {
+  await login(page, "consultant");
+  await openPage(page, "Einstellungen");
+  for (const name of ["Benutzer", "Regeln", "Protokoll"]) {
+    await expect(page.getByRole("tab", { name, exact: true })).toBeVisible();
+  }
+});
+
+test("nach dem Ende der Sitzung nennt die Anmeldung den Grund", async ({ page }) => {
+  await login(page, "auditor");
+  await page.route("**/api/v1/datasets?*", (route) =>
+    route.fulfill({ status: 401, json: { error: { code: "unauthorized", message: "Sitzung abgelaufen" } } }),
+  );
+  await page.reload();
+  await expect(page.getByText("Ihre Sitzung wurde beendet")).toBeVisible();
+});
+
+test("ein nicht verfügbarer Datenbestand wird nicht durch einen anderen ersetzt", async ({ page }) => {
+  await login(page, "auditor");
+  await page.goto("/berichte?datenbestand=00000000-0000-4000-8000-000000000000");
+  await expect(page.getByText("Dieser Datenbestand ist nicht verfügbar")).toBeVisible();
+});
+
 for (const target of ["/.//example.org/login", "//example.org", "/\\example.org"]) {
   test(`Rücksprungziel ${target} verlässt die Anwendung nicht`, async ({ page }) => {
     const password = process.env.E2E_PASSWORD ?? "";

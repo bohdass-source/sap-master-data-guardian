@@ -27,6 +27,7 @@ from app.models import (
     DatasetSnapshot,
     DuplicateCandidate,
     MappingProfile,
+    MigrationProfile,
     QualityIssue,
 )
 from app.repositories.snapshots import load_view
@@ -50,18 +51,21 @@ class Content:
     tables: list[Table]
 
 
-def _run_info(dataset: Dataset, snapshot: DatasetSnapshot, run: AssessmentRun) -> list[tuple[str, Any]]:
+def _run_info(
+    session: Session, dataset: Dataset, snapshot: DatasetSnapshot, run: AssessmentRun
+) -> list[tuple[str, Any]]:
     return [
         ("Datensatz", dataset.name),
         ("Datenversion", f"Version {snapshot.version}"),
         ("Synthetische Daten", dataset.is_synthetic),
-        ("Migrationsprofil", run.profile_code),
+        ("Migrationsprofil", session.get_one(MigrationProfile, run.profile_id).name_de),
         ("Stichtag", format_date(run.as_of_date)),
         ("Prüfung abgeschlossen", format_berlin(run.finished_at) if run.finished_at else None),
     ]
 
 
 def quality_report(
+    session: Session,
     dataset: Dataset,
     snapshot: DatasetSnapshot,
     run: AssessmentRun,
@@ -74,7 +78,7 @@ def quality_report(
     metrics = RunMetrics.model_validate(run.metrics)
     readiness = ReadinessResult.model_validate(run.readiness)
     info = [
-        *_run_info(dataset, snapshot, run),
+        *_run_info(session, dataset, snapshot, run),
         ("Status bei Prüfung", READINESS_DE[readiness.status]),
         ("Status nach Review", READINESS_DE[after_review.status]),
         ("Readiness-Score bei Prüfung", run.score),
@@ -255,7 +259,7 @@ def issues_report(
         "Zugewiesen an",
     ]
     info = [
-        *_run_info(dataset, snapshot, run),
+        *_run_info(session, dataset, snapshot, run),
         ("Umfang", "Nur offene Befunde" if only_open else "Alle Befunde"),
     ]
     return Content(

@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { type Browser, expect, type Page } from "@playwright/test";
 
-export type DemoUser = "admin" | "consultant" | "steward" | "reviewer" | "auditor";
+export type DemoUser = "admin" | "consultant" | "steward" | "reviewer" | "auditor" | "employee";
 
 const DATA = path.resolve(__dirname, "../../../data");
 

@@ -59,6 +59,7 @@ class Role(StrEnum):
     DATA_STEWARD = "data_steward"
     REVIEWER = "reviewer"
     AUDITOR = "auditor"
+    EMPLOYEE = "employee"
 
 
 class ImportStatus(StrEnum):

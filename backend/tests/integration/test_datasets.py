@@ -177,6 +177,15 @@ def test_sharing_with_unknown_or_inactive_users_is_refused(client_for: ClientFor
         assert response.status_code == 422
 
 
+def test_an_owner_who_became_auditor_cannot_share(client_for: ClientFor, db: Session) -> None:
+    auditor, _ = client_for(Role.AUDITOR), client_for(Role.REVIEWER)
+    dataset, _ = make_dataset(db, _user(db, "auditor"))
+    url = f"{DATASETS}/{dataset.id}"
+    assert auditor.get(url).json()["can_share"] is False
+    response = auditor.put(f"{url}/access", json={"user_ids": [str(_user(db, "reviewer").id)]})
+    assert response.status_code == 403
+
+
 def test_soft_delete_hides_the_dataset(client_for: ClientFor, db: Session) -> None:
     admin = client_for(Role.ADMIN)
     dataset, snapshot = make_dataset(db, _user(db, "admin"))
@@ -192,9 +201,9 @@ class TestRecords:
     @pytest.fixture
     def url(self, client_for: ClientFor, db: Session) -> str:
         client_for(Role.DATA_STEWARD)
-        client_for(Role.SAP_CONSULTANT)
+        client_for(Role.EMPLOYEE)
         dataset, snapshot = make_dataset(db, _user(db, "data_steward"))
-        share(db, dataset, _user(db, "sap_consultant"))
+        share(db, dataset, _user(db, "employee"))
         return f"{DATASETS}/{dataset.id}/snapshots/{snapshot.id}/records"
 
     @pytest.fixture
@@ -227,9 +236,9 @@ class TestRecords:
         assert events[0].actor_name == "Data Steward"
 
     def test_unmasking_needs_the_permission(self, url: str, anonymous: ApiClient) -> None:
-        consultant = anonymous.login("sap_consultant")
-        assert consultant.get(url, params={"entity_type": "business_partners"}).status_code == 200
-        response = consultant.get(url, params={"entity_type": "business_partners", "unmask": True})
+        employee = anonymous.login("employee")
+        assert employee.get(url, params={"entity_type": "business_partners"}).status_code == 200
+        response = employee.get(url, params={"entity_type": "business_partners", "unmask": True})
         assert response.status_code == 403
         assert "Musterfrau" not in response.text
 

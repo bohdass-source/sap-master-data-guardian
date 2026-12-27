@@ -34,7 +34,8 @@ reports and the record browser use it.
 2. The commit creates one immutable snapshot in a single transaction. Groups that were not uploaded are taken from the previous snapshot.
 3. `POST /assessments` stores a run with status `queued` and sends its id to Redis.
 4. The worker loads the snapshot, runs the rules and the duplicate search, calculates metrics and readiness, and stores everything together.
-5. Reviews and corrections refer to the stored findings. Approved corrections create a **new** snapshot, which is assessed again.
+5. Reviews and corrections refer to the stored findings. People can also propose a change of any record without a
+   finding (`correction_proposals.issue_id` is empty). Approved proposals create a **new** snapshot, which is assessed again.
 
 The run state lives in PostgreSQL. A recovery job puts runs back into the queue when Redis lost them or a worker died, at most three times.
 

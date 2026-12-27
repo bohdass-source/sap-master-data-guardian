@@ -91,13 +91,34 @@ test("vom Import über Prüfung und Korrektur bis zum Bericht", async ({ browser
     issuePath = new URL(steward.url()).pathname;
   });
 
-  await test.step("Vorschlag durch eine zweite Person freigeben", async () => {
+  const city = "Neustadt Nord";
+  await test.step("Datensatz ohne Befund ändern", async () => {
+    await openPage(steward, "Datensätze");
+    await steward.getByLabel("Suche", { exact: true }).fill(partner);
+    await steward.getByRole("button", { name: `Geschäftspartner ${partner} ändern` }).click();
+    const dialog = steward.getByRole("dialog", { name: "Datensatz ändern" });
+    await dialog.getByLabel("Zu änderndes Feld").selectOption({ label: "Ort" });
+    await dialog.getByLabel("Neuer Wert").fill(city);
+    await dialog.getByLabel("Begründung").fill("Schreibweise vereinheitlicht.");
+    await dialog.getByRole("button", { name: "Vorschlag speichern" }).click();
+    await expect(dialog).toBeHidden();
+  });
+
+  await test.step("Vorschläge durch eine zweite Person freigeben", async () => {
     const reviewer = await openAs(browser, "reviewer");
     await reviewer.goto(issuePath);
     await reviewer.getByRole("button", { name: "Vorschlag freigeben" }).click();
     await reviewer.getByRole("button", { name: "Freigabe bestätigen" }).click();
     await expect(reviewer.getByRole("dialog")).toBeHidden();
     await expect(reviewer.getByRole("button", { name: "Vorschlag freigeben" })).toHaveCount(0);
+
+    await openPage(reviewer, "Fehlerbearbeitung");
+    await reviewer.getByRole("tab", { name: "Änderungsvorschläge" }).click();
+    const change = reviewer.getByRole("listitem").filter({ hasText: city });
+    await expect(change.getByText("Änderung ohne Befund")).toBeVisible();
+    await change.getByRole("button", { name: "Vorschlag freigeben" }).click();
+    await reviewer.getByRole("button", { name: "Freigabe bestätigen" }).click();
+    await expect(reviewer.getByText("Keine Vorschläge mit diesem Status")).toBeVisible();
     await reviewer.context().close();
   });
 
@@ -105,7 +126,16 @@ test("vom Import über Prüfung und Korrektur bis zum Bericht", async ({ browser
     await openPage(steward, "Fehlerbearbeitung");
     await steward.getByRole("button", { name: "Bereinigte Version erstellen" }).click();
     await steward.getByRole("button", { name: "Version erstellen", exact: true }).click();
-    await expect(steward.getByText("Version 2 wurde mit 1 Korrektur erstellt")).toBeVisible({ timeout: 60_000 });
+    await expect(steward.getByText("Version 2 wurde mit 2 Korrekturen erstellt")).toBeVisible({ timeout: 60_000 });
+
+    // The new version carries the change, the previous one keeps the old value.
+    await openPage(steward, "Datensätze");
+    await steward.getByLabel("Suche", { exact: true }).fill(partner);
+    const row = steward.getByRole("row").filter({ hasText: partner });
+    await expect(row.getByText(city)).toBeVisible();
+    await steward.getByLabel("Angezeigte Version").selectOption({ index: 1 });
+    await expect(row).toBeVisible();
+    await expect(row.getByText(city)).toHaveCount(0);
     await steward.context().close();
   });
 
@@ -119,6 +149,33 @@ test("vom Import über Prüfung und Korrektur bis zum Bericht", async ({ browser
     await expect(consultant.getByRole("heading", { name: "Befunde aus Version 2" })).toBeVisible(ANALYSIS);
     await filterFindings(consultant, account);
     await expect(consultant.getByText("Keine Befunde gefunden")).toBeVisible();
+  });
+
+  await test.step("Mitarbeiter lesen den freigegebenen Bestand und ändern nichts", async () => {
+    const employee = await openAs(browser, "employee");
+    await selectDataset(employee, dataset);
+    const navigation = employee.getByRole("navigation", { name: "Hauptnavigation" });
+    await expect(navigation.getByRole("link", { name: "KI-Assistent" })).toHaveCount(0);
+
+    await openPage(employee, "Datensätze");
+    await expect(employee.getByRole("table")).toBeVisible();
+    await expect(employee.getByRole("button", { name: /ändern$|löschen|Zugriff verwalten|einblenden/ })).toHaveCount(0);
+
+    await openPage(employee, "Datenimport");
+    await expect(employee.getByRole("button", { name: "Dateien prüfen" })).toHaveCount(0);
+
+    await openPage(employee, "Fehlerbearbeitung");
+    await employee.getByRole("link", { name: /^Befund .* öffnen$/ }).first().click();
+    await expect(employee.getByRole("heading", { name: "Nachweis" })).toBeVisible();
+    await expect(employee.getByRole("button", { name: /vorschlagen|speichern|nehmen|freigeben|ablehnen/ })).toHaveCount(0);
+
+    await openPage(employee, "Berichte");
+    await expect(employee.getByRole("heading", { level: 1, name: "Berichte" })).toBeVisible();
+    await expect(employee.getByRole("button", { name: /Bericht erstellen|löschen/ })).toHaveCount(0);
+
+    await openPage(employee, "Einstellungen");
+    await expect(employee.getByRole("tab", { name: /Benutzer|Protokoll/ })).toHaveCount(0);
+    await employee.context().close();
   });
 
   await test.step("Migrationsbereitschaft ansehen", async () => {

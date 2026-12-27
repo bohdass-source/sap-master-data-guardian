@@ -32,8 +32,9 @@ Technische Einzelheiten: [architecture.md](../architecture.md).
 | LH-11 | Feste Vorlagen als Standard; optional Ollama lokal oder OpenAI; Ausgaben werden geprüft, sonst greift die Vorlage |
 | LH-12 | Eigene Objekte und zwei Zuordnungstabellen; Regeln DQ-012 bis DQ-015 |
 | LH-13 | Lesender Adapter für S/4HANA mit eigener Konfiguration; nur mit nachgestellten Antworten getestet |
+| LH-14 | Knopf *Ändern* je Zeile der neuesten Version, Reiter *Änderungsvorschläge*, danach neue Version |
 | LH-20, LH-21 | Automatische Prüfung der Barrierefreiheit mit axe auf Desktop- und Smartphone-Breite |
-| LH-22, LH-23 | Fünf Rollen, Rechteprüfung in der API, Maskierung nach Feldkatalog, siehe [security.md](../security.md) |
+| LH-22, LH-23 | Sechs Rollen, Rechteprüfung in der API, Maskierung nach Feldkatalog, siehe [security.md](../security.md) |
 | LH-24 | Docker Compose ohne externe Dienste |
 | LH-25 | Stichtag wird je Prüfung gespeichert; Befunde verweisen auf die Regelversion |
 

@@ -16,6 +16,7 @@ DEMO_USERS: tuple[tuple[str, str, Role], ...] = (
     ("steward", "Stefanie Datenpflege (Demo)", Role.DATA_STEWARD),
     ("reviewer", "Rainer Prüfer (Demo)", Role.REVIEWER),
     ("auditor", "Agnes Revision (Demo)", Role.AUDITOR),
+    ("employee", "Emil Mitarbeiter (Demo)", Role.EMPLOYEE),
 )
 
 
@@ -46,7 +47,7 @@ def disable_demo_users(session: Session) -> int:
 
 
 def seed_demo_users(session: Session, password: str) -> list[User]:
-    """Create or restore the five demo accounts, all with the given password. Idempotent."""
+    """Create or restore the demo accounts, all with the given password. Idempotent."""
     if get_settings().environment == "production":
         raise RuntimeError("Demo users are not allowed in production.")
     if len(password) < MIN_PASSWORD_LENGTH:

@@ -63,6 +63,14 @@ def upload(api: httpx.Client, name: str) -> dict[str, Any]:
     return checked(api.post(f"/imports/{job['id']}/commit", json={"label": "Demo"}))
 
 
+def share(api: httpx.Client, dataset_id: str) -> None:
+    """Without this only the owner, consultants, administrators and auditors would see the data."""
+    names = ("steward", "reviewer", "employee")
+    ids = [u["id"] for u in checked(api.get("/users")) if u["username"] in names]
+    checked(api.put(f"/datasets/{dataset_id}/access", json={"user_ids": ids}))
+    print(f"Freigegeben für {len(ids)} weitere Personen")
+
+
 def assess(api: httpx.Client, snapshot_id: str, manifest: dict[str, Any]) -> dict[str, Any]:
     profile = next(p for p in checked(api.get("/profiles")) if p["code"] == manifest["profile"])
     payload = {
@@ -116,6 +124,7 @@ def main() -> int:
         api.headers["X-CSRF-Token"] = session["csrf_token"]
 
         job = upload(api, args.name)
+        share(api, job["dataset_id"])
         run = assess(api, job["snapshot_id"], manifest)
         matches = compare(api, run["id"], manifest)
 

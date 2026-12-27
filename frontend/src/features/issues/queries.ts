@@ -3,7 +3,7 @@
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, type Query } from "@/lib/api-client";
 import { KEYS, RESULT_KEYS, useApiMutation } from "@/lib/api-hooks";
-import type { IssueDetail, IssueOut, Page, RuleOut } from "@/types/api";
+import type { IssueDetail, IssueOut, Page, ProposalOut, RuleOut } from "@/types/api";
 
 export function useIssues(filter: Query, enabled = true) {
   return useQuery({
@@ -18,6 +18,16 @@ export function useIssueDetail(id: string) {
   return useQuery({
     queryKey: [KEYS.issues, "detail", id],
     queryFn: ({ signal }) => api.get<IssueDetail>(`/quality/issues/${id}`, undefined, signal),
+  });
+}
+
+/** Proposals with and without a finding. The key belongs to the issues, so every decision refreshes it. */
+export function useProposals(filter: Query, enabled = true) {
+  return useQuery({
+    queryKey: [KEYS.issues, "proposals", filter],
+    queryFn: ({ signal }) => api.get<Page<ProposalOut>>("/quality/proposals", filter, signal),
+    placeholderData: keepPreviousData,
+    enabled,
   });
 }
 

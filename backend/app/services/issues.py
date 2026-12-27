@@ -21,13 +21,14 @@ from app.domain.enums import (
     Severity,
 )
 from app.domain.masking import mask_value, visible_record
-from app.domain.permissions import ROLE_PERMISSIONS, Permission, has_permission
+from app.domain.permissions import ROLE_PERMISSIONS, Permission, has_permission, roles_with
 from app.domain.workflow import ISSUE_COMMENT_REQUIRED, ISSUE_TRANSITIONS, allowed_issue_targets
 from app.models import (
     AssessmentRun,
     AuditEvent,
     CorrectionProposal,
     Dataset,
+    DatasetAccess,
     DatasetSnapshot,
     IssueComment,
     QualityIssue,
@@ -36,7 +37,7 @@ from app.models import (
     User,
 )
 from app.repositories import access
-from app.repositories.snapshots import get_record
+from app.repositories.snapshots import get_record, latest_snapshot
 from app.schemas.common import Page, SortOrder, UserRef
 from app.schemas.issues import (
     CommentCreate,
@@ -50,7 +51,7 @@ from app.schemas.issues import (
     ProposalOut,
 )
 from app.services import audit
-from app.services.audit_queries import timeline_entry
+from app.services.audit_queries import timeline_entries
 from app.services.datasets import contains, run_scope
 from app.services.refs import user_refs
 
@@ -202,10 +203,16 @@ def issue_detail(session: Session, user: User, issue: QualityIssue) -> IssueDeta
     rule = session.scalars(select(QualityRule).where(QualityRule.rule_code == issue.rule_code)).one()
     record = get_record(session, issue.snapshot_id, issue.entity_type, issue.entity_id)
     targets = allowed_issue_targets(issue.status, ROLE_PERMISSIONS[user.role])
+    # Both restrictions repeat what transition_issue refuses.
     if any(p.status is ProposalStatus.APPROVED for p in proposals):
-        targets = [t for t in targets if t is not IssueStatus.RESOLVED]  # see transition_issue
+        targets = [t for t in targets if t is not IssueStatus.RESOLVED]
+    if any(p.status is ProposalStatus.PROPOSED for p in proposals):
+        targets = [t for t in targets if t in OPEN_STATUSES]
+    latest = latest_snapshot(session, issue.dataset_id)
+    latest_version = latest.version if latest else snapshot_version
     return IssueDetail(
         **_issue_out(issue, snapshot_version, rule_name, users).model_dump(),
+        latest_snapshot_version=latest_version,
         evidence=issue.evidence,
         rule_version=issue.rule_version.version,
         rule_configuration=issue.rule_version.configuration,
@@ -216,9 +223,12 @@ def issue_detail(session: Session, user: User, issue: QualityIssue) -> IssueDeta
             for c in comments
         ],
         decisions=[decision_out(d, users) for d in decisions],
-        proposals=[_proposal_out(user, issue, p, users) for p in proposals],
-        timeline=[timeline_entry(e) for e in _events(session, issue, proposals)],
+        proposals=[
+            proposal_out(user, p, issue.status, snapshot_version, latest_version, users) for p in proposals
+        ],
+        timeline=timeline_entries(session, _events(session, issue, proposals)),
         allowed_transitions=targets,
+        assignees=_assignees(session, issue) if has_permission(user.role, Permission.ISSUE_EDIT) else [],
         previous_decision=_previous_decision(session, issue),
     )
 
@@ -242,15 +252,29 @@ def decision_out(decision: ReviewDecision, users: dict[uuid.UUID, UserRef]) -> D
     )
 
 
-def _proposal_out(
-    user: User, issue: QualityIssue, proposal: CorrectionProposal, users: dict[uuid.UUID, UserRef]
+def proposal_out(
+    user: User,
+    proposal: CorrectionProposal,
+    issue_status: IssueStatus | None,
+    snapshot_version: int,
+    latest_version: int,
+    users: dict[uuid.UUID, UserRef],
 ) -> ProposalOut:
+    """`issue_status` is None for a change of a record without a finding."""
     hide = proposal.field in pii_fields(proposal.entity_type) and not has_permission(
         user.role, Permission.PII_READ
+    )
+    decides = has_permission(user.role, Permission.ISSUE_DECIDE) and proposal.proposed_by != user.id
+    can_decide = (
+        decides
+        and proposal.status is ProposalStatus.PROPOSED
+        and issue_status in (None, IssueStatus.IN_REVIEW, IssueStatus.APPROVED)
     )
     return ProposalOut(
         id=proposal.id,
         issue_id=proposal.issue_id,
+        snapshot_id=proposal.snapshot_id,
+        snapshot_version=snapshot_version,
         entity_type=proposal.entity_type,
         entity_id=proposal.entity_id,
         field=proposal.field,
@@ -261,10 +285,10 @@ def _proposal_out(
         proposed_by=users[proposal.proposed_by],
         created_at=proposal.created_at,
         applied_snapshot_id=proposal.applied_snapshot_id,
-        can_decide=has_permission(user.role, Permission.ISSUE_DECIDE)
-        and proposal.status is ProposalStatus.PROPOSED
-        and proposal.proposed_by != user.id
-        and issue.status in (IssueStatus.IN_REVIEW, IssueStatus.APPROVED),
+        can_decide=can_decide,
+        can_approve=can_decide and snapshot_version == latest_version,
+        # With a finding, the approval is taken back by reopening the finding.
+        can_revoke=decides and proposal.status is ProposalStatus.APPROVED and issue_status is None,
     )
 
 
@@ -375,7 +399,13 @@ def transition_issue(
     if target in ISSUE_COMMENT_REQUIRED and not comment:
         raise ValidationFailedError("Bitte begründen Sie diese Entscheidung.", code="comment_required")
 
-    approved = _approved_proposals(session, issue)
+    if target not in OPEN_STATUSES and _proposals(session, issue, ProposalStatus.PROPOSED):
+        raise ConflictError(
+            "Zu diesem Befund gibt es noch einen Vorschlag ohne Entscheidung. "
+            "Bitte lassen Sie zuerst den Vorschlag freigeben oder ablehnen.",
+            code="proposal_pending",
+        )
+    approved = _proposals(session, issue, ProposalStatus.APPROVED)
     details: dict[str, Any] = {}
     if target is IssueStatus.APPROVED and not approved and not comment:
         raise ValidationFailedError(
@@ -398,10 +428,10 @@ def transition_issue(
     return issue_detail(session, user, issue)
 
 
-def _approved_proposals(session: Session, issue: QualityIssue) -> Sequence[CorrectionProposal]:
+def _proposals(session: Session, issue: QualityIssue, status: ProposalStatus) -> Sequence[CorrectionProposal]:
     return session.scalars(
         select(CorrectionProposal).where(
-            CorrectionProposal.issue_id == issue.id, CorrectionProposal.status == ProposalStatus.APPROVED
+            CorrectionProposal.issue_id == issue.id, CorrectionProposal.status == status
         )
     ).all()
 
@@ -422,8 +452,12 @@ def _reopen_proposal(session: Session, user: User, proposal: CorrectionProposal,
 
 def assign_issue(session: Session, user: User, issue_id: uuid.UUID, payload: IssueAssign) -> IssueDetail:
     issue = lock_issue(session, user, issue_id)
-    if payload.user_id is not None:
-        _check_assignee(session, issue, payload.user_id)
+    if payload.user_id and payload.user_id not in {person.id for person in _assignees(session, issue)}:
+        raise ValidationFailedError(
+            "Diese Person kann den Befund nicht bearbeiten. "
+            "Sie braucht ein aktives Konto, eine passende Rolle und Zugriff auf den Datensatz.",
+            code="invalid_assignee",
+        )
     if payload.user_id != issue.assigned_to:
         issue.assigned_to = payload.user_id
         audit.record(
@@ -439,22 +473,25 @@ def assign_issue(session: Session, user: User, issue_id: uuid.UUID, payload: Iss
     return issue_detail(session, user, issue)
 
 
-def _check_assignee(session: Session, issue: QualityIssue, user_id: uuid.UUID) -> None:
-    assignee = session.get(User, user_id)
-    if (
-        assignee is None
-        or not assignee.is_active
-        or not has_permission(assignee.role, Permission.ISSUE_EDIT)
-        or session.scalar(
-            select(Dataset.id).where(Dataset.id == issue.dataset_id, access.dataset_filter(assignee))
+def _assignees(session: Session, issue: QualityIssue) -> list[UserRef]:
+    """Active people who may edit findings and see this data set."""
+    shared = select(DatasetAccess.user_id).where(DatasetAccess.dataset_id == issue.dataset_id)
+    owner = select(Dataset.owner_id).where(Dataset.id == issue.dataset_id)
+    editors = roles_with(Permission.ISSUE_EDIT)
+    people = session.scalars(
+        select(User)
+        .where(
+            User.is_active.is_(True),
+            User.role.in_(editors),
+            or_(
+                User.role.in_(editors & roles_with(Permission.DATASET_READ_ALL)),
+                User.id.in_(shared),
+                User.id.in_(owner),
+            ),
         )
-        is None
-    ):
-        raise ValidationFailedError(
-            "Diese Person kann den Befund nicht bearbeiten. "
-            "Sie braucht ein aktives Konto, eine passende Rolle und Zugriff auf den Datensatz.",
-            code="invalid_assignee",
-        )
+        .order_by(User.display_name, User.id)
+    )
+    return [UserRef(id=person.id, display_name=person.display_name) for person in people]
 
 
 def add_comment(session: Session, user: User, issue_id: uuid.UUID, payload: CommentCreate) -> IssueDetail:

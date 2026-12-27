@@ -57,7 +57,9 @@ class DecisionOut(OutModel):
 
 class ProposalOut(OutModel):
     id: uuid.UUID
-    issue_id: uuid.UUID
+    issue_id: uuid.UUID | None = Field(description="null for a change of a record without a finding")
+    snapshot_id: uuid.UUID
+    snapshot_version: int
     entity_type: EntityType
     entity_id: str
     field: str
@@ -68,7 +70,9 @@ class ProposalOut(OutModel):
     proposed_by: UserRef
     created_at: datetime
     applied_snapshot_id: uuid.UUID | None
-    can_decide: bool = Field(description="caller may approve or reject (four-eyes: not the proposer)")
+    can_decide: bool = Field(description="caller may reject (four-eyes: not the proposer)")
+    can_approve: bool = Field(description="caller may also approve: only for the latest version")
+    can_revoke: bool = Field(description="caller may take back an approval that is not applied yet")
 
 
 class PreviousDecision(BaseModel):
@@ -81,6 +85,7 @@ class PreviousDecision(BaseModel):
 
 
 class IssueDetail(IssueOut):
+    latest_snapshot_version: int = Field(description="corrections are possible for this version only")
     evidence: dict[str, Any]
     rule_version: int
     rule_configuration: dict[str, Any]
@@ -91,6 +96,7 @@ class IssueDetail(IssueOut):
     proposals: list[ProposalOut]
     timeline: list[TimelineEntry]
     allowed_transitions: list[IssueStatus]
+    assignees: list[UserRef] = Field(description="who can be assigned; empty if the caller may not assign")
     previous_decision: PreviousDecision | None
 
 
@@ -111,6 +117,14 @@ class ProposalCreate(ApiModel):
     field: str = Field(max_length=60)
     new_value: str | None = Field(max_length=200, description="null clears the field")
     reason: str = Field(min_length=1, max_length=2000)
+
+
+class RecordChangeCreate(ProposalCreate):
+    """Change of any record of the latest version, without a finding."""
+
+    snapshot_id: uuid.UUID
+    entity_type: EntityType
+    entity_id: str = Field(min_length=1, max_length=40)
 
 
 class ProposalDecision(ApiModel):

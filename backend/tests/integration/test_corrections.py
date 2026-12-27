@@ -57,7 +57,10 @@ class World:
             f"/api/v1/quality/proposals/{proposal_id}/decision",
             json={"decision": decision, "comment": comment},
         )
-        return response.status_code, response.json()
+        body = response.json()
+        if response.status_code == 200 and body["issue_id"]:
+            body = self.reviewer.get(f"/api/v1/quality/issues/{body['issue_id']}").json()
+        return response.status_code, body
 
     def apply(self, snapshot: DatasetSnapshot, client: ApiClient | None = None) -> tuple[int, dict[str, Any]]:
         response = (client or self.steward).post(
@@ -168,12 +171,12 @@ class TestPropose:
     def test_personal_values_are_masked_without_permission(self, world: World, client_for: ClientFor) -> None:
         issue = make_issue(world.db, world.run, field="last_name")
         world.propose(issue, field="last_name", new_value="Beispiel")
-        consultant = client_for(Role.SAP_CONSULTANT)
+        employee = client_for(Role.EMPLOYEE)
         share(
             world.db, world.dataset, world.db.scalars(select(User).order_by(User.created_at.desc())).first()
         )
         url = f"/api/v1/quality/issues/{issue.id}"
-        hidden = consultant.get(url).json()["proposals"][0]
+        hidden = employee.get(url).json()["proposals"][0]
         assert (hidden["old_value"], hidden["new_value"]) == ("M•••", "B•••")
         shown = world.reviewer.get(url).json()["proposals"][0]
         assert (shown["old_value"], shown["new_value"]) == ("Musterfrau", "Beispiel")
@@ -384,3 +387,136 @@ def test_correction_is_proven_by_a_new_assessment(world: World, client_for: Clie
 
     dashboard = world.steward.get("/api/v1/dashboard").json()
     assert [p["snapshot_version"] for p in dashboard["trend"]] == [1, 1, 2, 1]
+
+
+class TestRecordChanges:
+    """Any record of the latest version can be changed, also without a finding."""
+
+    def change(self, world: World, client: ApiClient | None = None, **body: object) -> Any:
+        payload = {
+            "snapshot_id": str(world.snapshot.id),
+            "entity_type": BP,
+            "entity_id": "BP-1",
+            "field": "last_name",
+            "new_value": "Beispiel",
+            "reason": "Heirat",
+        } | body
+        return (client or world.steward).post("/api/v1/quality/proposals", json=payload)
+
+    def listed(self, world: World, client: ApiClient | None = None, **params: object) -> list[dict[str, Any]]:
+        params = {"dataset_id": str(world.dataset.id)} | params
+        response = (client or world.reviewer).get("/api/v1/quality/proposals", params=params)
+        assert response.status_code == 200, response.text
+        items: list[dict[str, Any]] = response.json()["items"]
+        assert response.json()["total"] == len(items)
+        return items
+
+    def test_from_proposal_to_new_version(self, world: World) -> None:
+        response = self.change(world)
+        assert response.status_code == 201, response.text
+        proposal = response.json()
+        assert (proposal["issue_id"], proposal["old_value"], proposal["new_value"]) == (
+            None,
+            "Musterfrau",
+            "Beispiel",
+        )
+        assert (proposal["can_decide"], proposal["snapshot_version"]) == (False, 1)
+        assert self.listed(world)[0]["can_decide"] is True
+        assert world.apply(world.snapshot)[1]["error"]["code"] == "nothing_to_apply"
+
+        status, body = world.decide(proposal["id"], "approved", "")
+        assert (status, body["status"], body["can_revoke"]) == (200, "approved", True)
+        before = world.content(world.snapshot)
+        status, body = world.apply(world.snapshot)
+        assert (status, body["applied"], body["snapshot_version"]) == (200, 1, 2)
+        assert world.content(world.snapshot) == before
+        record = get_record(world.db, uuid.UUID(body["snapshot_id"]), BP, "BP-1")
+        assert record is not None
+        assert record["last_name"] == "Beispiel"
+        assert self.listed(world, status="applied")[0]["applied_snapshot_id"] == body["snapshot_id"]
+
+    def test_applied_together_with_a_finding(self, world: World) -> None:
+        issue = make_issue(world.db, world.run)
+        world.decide(world.propose(issue)[1]["proposals"][0]["id"], "approved")
+        world.decide(self.change(world).json()["id"], "approved")
+        assert {bool(p["issue_id"]) for p in self.listed(world, status="approved")} == {True, False}
+        body = world.apply(world.snapshot)[1]
+        assert body["applied"] == 2
+        record = get_record(world.db, uuid.UUID(body["snapshot_id"]), BP, "BP-1")
+        assert record is not None
+        assert (record["last_name"], record["postal_code"]) == ("Beispiel", "20457")
+
+    @pytest.mark.parametrize("role", [Role.ADMIN, Role.SAP_CONSULTANT])
+    def test_nobody_decides_on_an_own_change(self, world: World, client_for: ClientFor, role: Role) -> None:
+        client = world.admin if role is Role.ADMIN else client_for(role)
+        proposal = self.change(world, client).json()
+        for decision in ("approved", "rejected"):
+            status, body = world.decide(proposal["id"], decision, client=client)
+            assert (status, body["error"]["code"]) == (403, "four_eyes")
+        assert world.decide(proposal["id"], "approved")[0] == 200
+        status, body = world.decide(proposal["id"], "rejected", client=client)
+        assert (status, body["error"]["code"]) == (403, "four_eyes")
+
+    def test_approval_can_be_taken_back_until_it_is_applied(self, world: World) -> None:
+        proposal_id = self.change(world).json()["id"]
+        world.decide(proposal_id, "approved")
+        assert world.decide(proposal_id, "approved")[1]["error"]["code"] == "already_decided"
+        assert world.decide(proposal_id, "rejected", " ")[1]["error"]["code"] == "comment_required"
+        status, body = world.decide(proposal_id, "rejected", "Doch nicht")
+        assert (status, body["status"], body["can_revoke"]) == (200, "rejected", False)
+        assert world.apply(world.snapshot)[1]["error"]["code"] == "nothing_to_apply"
+
+        world.decide(self.change(world).json()["id"], "approved")
+        world.apply(world.snapshot)
+        applied = self.listed(world, status="applied")[0]["id"]
+        assert world.decide(applied, "rejected")[1]["error"]["code"] == "already_decided"
+
+    def test_one_approved_value_per_field(self, world: World) -> None:
+        first, second = self.change(world).json(), self.change(world, new_value="Anders").json()
+        world.decide(first["id"], "approved")
+        assert world.decide(second["id"], "approved")[1]["error"]["code"] == "field_already_approved"
+
+    @pytest.mark.parametrize(
+        ("body", "status", "code"),
+        [
+            ({"field": "partner_number"}, 422, "validation_failed"),
+            ({"field": "gibt_es_nicht"}, 422, "validation_failed"),
+            ({"field": "changed_on", "new_value": "31.02.2025"}, 422, "validation_failed"),
+            ({"new_value": "Musterfrau"}, 422, "validation_failed"),
+            ({"reason": "  "}, 422, "validation_failed"),
+            ({"entity_id": "BP-99"}, 409, "conflict"),
+            ({"snapshot_id": str(uuid.uuid4())}, 404, "not_found"),
+        ],
+    )
+    def test_invalid_changes(self, world: World, body: dict[str, object], status: int, code: str) -> None:
+        response = self.change(world, **body)
+        assert (response.status_code, response.json()["error"]["code"]) == (status, code)
+        assert self.listed(world) == []
+
+    def test_only_the_latest_version_can_be_changed(self, world: World) -> None:
+        waiting = self.change(world).json()["id"]
+        add_snapshot(world.db, world.dataset, world.users[Role.DATA_STEWARD], world.snapshot)
+        assert self.change(world).json()["error"]["code"] == "snapshot_outdated"
+        assert world.decide(waiting, "approved")[1]["error"]["code"] == "snapshot_outdated"
+        assert world.decide(waiting, "rejected")[0] == 200
+
+    def test_personal_values_stay_hidden(self, world: World, client_for: ClientFor) -> None:
+        self.change(world, new_value="Geheimname")
+        auditor = client_for(Role.AUDITOR)
+        shown = self.listed(world, auditor)[0]
+        assert (shown["old_value"], shown["new_value"], shown["can_decide"]) == ("M•••", "G•••", False)
+        event = world.db.scalars(select(AuditEvent).where(AuditEvent.action == "proposal.created")).one()
+        assert event.details == {
+            "entity_type": "business_partners",
+            "entity_id": "BP-1",
+            "field": "last_name",
+        }
+
+
+@pytest.mark.parametrize(("value", "status"), [("AN-2", 200), ("AN-404", 422), ("GE-1", 422)])
+def test_a_reference_must_point_to_an_existing_record(world: World, value: str, status: int) -> None:
+    issue = make_issue(world.db, world.run, entity_type=EntityType.DEVICE, entity_id="GE-1")
+    result, body = world.propose(issue, field="installation_number", new_value=value)
+    assert result == status, body
+    if status == 422:
+        assert body["error"]["code"] == "reference_missing"

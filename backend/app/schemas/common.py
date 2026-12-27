@@ -53,3 +53,6 @@ class TimelineEntry(BaseModel):
     object_id: str | None
     dataset_id: uuid.UUID | None
     details: dict[str, Any]
+    object_name: str | None = Field(description="name of the user, data set or profile behind object_id")
+    dataset_name: str | None = Field(description="also for deleted data sets, until they are purged")
+    people: dict[str, str] = Field(description="display names of the user ids in details")

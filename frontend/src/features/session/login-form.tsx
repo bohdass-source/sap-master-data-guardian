@@ -5,8 +5,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { type SubmitEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Choice, Field, Input } from "@/components/ui/field";
-import { ErrorNotice } from "@/components/ui/states";
-import { safeReturnPath } from "@/features/session/unauthorized";
+import { ErrorNotice, Notice } from "@/components/ui/states";
+import { SESSION_ENDED, safeReturnPath } from "@/features/session/unauthorized";
 import { api, setCsrfToken } from "@/lib/api-client";
 import { KEYS, useApiMutation } from "@/lib/api-hooks";
 import type { LoginRequest, SessionInfo } from "@/types/api";
@@ -14,7 +14,8 @@ import type { LoginRequest, SessionInfo } from "@/types/api";
 export function LoginForm() {
   const client = useQueryClient();
   const router = useRouter();
-  const returnTo = useSearchParams().get("weiter");
+  const params = useSearchParams();
+  const returnTo = params.get("weiter");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [visible, setVisible] = useState(false);
@@ -38,6 +39,11 @@ export function LoginForm() {
 
   return (
     <form onSubmit={submit} noValidate className="space-y-4">
+      {params.has(SESSION_ENDED) && !login.error && (
+        <Notice title="Ihre Sitzung wurde beendet">
+          Das geschieht nach Ablauf der Anmeldedauer oder wenn Ihr Konto geändert wurde. Bitte melden Sie sich erneut an.
+        </Notice>
+      )}
       <Field label="Benutzername" error={checked && !username.trim() ? "Bitte geben Sie den Benutzernamen ein." : null}>
         {(control) => (
           <Input

@@ -186,3 +186,15 @@ def test_login_checks_the_origin(
     make_user(Role.REVIEWER)
     headers = {} if origin is None else {"Origin": origin}
     assert _login(anonymous, "reviewer", **headers) == expected
+
+
+@pytest.mark.parametrize(
+    ("origin", "expected"),
+    [("http://localhost:3000", 204), ("https://evil.example", 403), ("null", 403), (None, 204)],
+)
+def test_changes_check_the_origin_too(
+    client_for: Callable[..., ApiClient], origin: str | None, expected: int
+) -> None:
+    client = client_for(Role.REVIEWER)
+    headers = {} if origin is None else {"Origin": origin}
+    assert client.post("/api/v1/auth/logout", headers=headers).status_code == expected

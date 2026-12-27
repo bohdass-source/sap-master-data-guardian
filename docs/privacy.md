@@ -27,7 +27,8 @@ Business keys such as partner or contract numbers can also identify a person whe
 - **Text generation:** offline templates are the default. An external provider needs `AI_PROVIDER=openai` **and** `AI_ALLOW_EXTERNAL=true`.
   Values of the affected record are never part of the request, and keys are replaced by placeholders. Models with a cloud suffix in Ollama
   are treated as external.
-- **Access:** data sets are visible to their owner, to users they are shared with, to administrators and to auditors.
+- **Access:** data sets are visible to their owner, to users they are shared with, to administrators, to SAP
+  consultants and to auditors.
 
 ## Retention and deletion
 

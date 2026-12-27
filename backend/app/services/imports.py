@@ -599,7 +599,7 @@ def _row_out(file: ImportFile, row: SourceRecord, shown: Mapping[str, str], *, u
     if row.status is RowStatus.VALID and file.entity_type is not None:
         values = staging.normalize_row(CATALOG[file.entity_type], file.column_mapping, row.raw).values
         normalized = visible_record(file.entity_type, values, unmask=unmask) if values else None
-    raw = row.raw if unmask else _masked_raw(file, row.raw)
+    raw = row.raw if unmask else _masked_raw(file, row)
     return SourceRowOut(
         row_number=row.row_number,
         status=row.status,
@@ -609,14 +609,17 @@ def _row_out(file: ImportFile, row: SourceRecord, shown: Mapping[str, str], *, u
     )
 
 
-def _masked_raw(file: ImportFile, raw: Mapping[str, Any]) -> dict[str, Any]:
+def _masked_raw(file: ImportFile, row: SourceRecord) -> dict[str, Any]:
     """Show only cells that are known to be harmless: mapped to a field without personal data.
 
-    Unmapped columns could contain anything, and shifted rows have values in the wrong column.
+    Unmapped columns could contain anything, and shifted rows have values in the wrong column. A value
+    that does not fit its field may belong to another one: a name in the date column stays hidden.
     """
+    raw = row.raw
     visible: set[str] = set()
     if file.entity_type is not None and not staging.has_wrong_shape(raw, file.source_columns):
-        hidden = pii_fields(file.entity_type)
+        unfit = {e["field"] for e in row.errors if e["code"] not in staging.KEY_ERROR_CODES}
+        hidden = pii_fields(file.entity_type) | unfit
         visible = {source for name, source in file.column_mapping.items() if source and name not in hidden}
     return {column: value if column in visible else mask_value(value) for column, value in raw.items()}
 

@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, Query
 from pydantic import StringConstraints
 
 from app.api.deps import PagingDep, SessionDep, require
-from app.domain.enums import EntityType, IssueStatus, RuleCategory, Severity
+from app.domain.enums import EntityType, IssueStatus, ProposalStatus, RuleCategory, Severity
 from app.domain.permissions import Permission
 from app.models import User
 from app.schemas.common import Page, SortOrder
@@ -17,6 +17,8 @@ from app.schemas.issues import (
     IssueTransition,
     ProposalCreate,
     ProposalDecision,
+    ProposalOut,
+    RecordChangeCreate,
 )
 from app.services import corrections
 from app.services import issues as service
@@ -98,11 +100,40 @@ def create_proposal(
     return corrections.propose(session, user, issue_id, payload)
 
 
+@router.get("/proposals")
+def list_proposals(
+    user: Reader,
+    session: SessionDep,
+    paging: PagingDep,
+    dataset_id: uuid.UUID,
+    snapshot_id: uuid.UUID | None = None,
+    status: Annotated[list[ProposalStatus] | None, Query()] = None,
+) -> Page[ProposalOut]:
+    return corrections.list_proposals(
+        session,
+        user,
+        dataset_id=dataset_id,
+        snapshot_id=snapshot_id,
+        statuses=status or [],
+        page=paging.page,
+        page_size=paging.page_size,
+    )
+
+
+@router.post("/proposals", status_code=201)
+def propose_change(
+    user: Annotated[User, Depends(require(Permission.CORRECTION_PROPOSE))],
+    payload: RecordChangeCreate,
+    session: SessionDep,
+) -> ProposalOut:
+    return corrections.propose_change(session, user, payload)
+
+
 @router.post("/proposals/{proposal_id}/decision")
 def decide_proposal(
     user: Annotated[User, Depends(require(Permission.ISSUE_DECIDE))],
     proposal_id: uuid.UUID,
     payload: ProposalDecision,
     session: SessionDep,
-) -> IssueDetail:
+) -> ProposalOut:
     return corrections.decide(session, user, proposal_id, payload)

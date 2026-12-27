@@ -1,7 +1,6 @@
 from fastapi import APIRouter, Request, Response, status
 
-from app.api.deps import SessionDep, SettingsDep, UserSessionDep
-from app.core.errors import ForbiddenError
+from app.api.deps import SessionDep, SettingsDep, UserSessionDep, check_origin
 from app.core.security import SESSION_COOKIE
 from app.schemas.identity import LoginRequest, SessionInfo
 from app.services import auth as service
@@ -9,18 +8,11 @@ from app.services import auth as service
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
-def _check_origin(request: Request, allowed: list[str]) -> None:
-    """Login has no session yet and therefore no CSRF token: refuse foreign pages by Origin."""
-    origin = request.headers.get("origin")
-    if origin is not None and origin not in {o.rstrip("/") for o in allowed}:
-        raise ForbiddenError("Anmeldung von dieser Herkunft ist nicht erlaubt.", code="origin_rejected")
-
-
 @router.post("/login")
 def login(
     payload: LoginRequest, request: Request, response: Response, session: SessionDep, settings: SettingsDep
 ) -> SessionInfo:
-    _check_origin(request, settings.allowed_origins)
+    check_origin(request, settings)  # without a session there is no CSRF token yet
     token, user_session = service.login(session, settings, payload, request.cookies.get(SESSION_COOKIE))
     response.set_cookie(
         SESSION_COOKIE,

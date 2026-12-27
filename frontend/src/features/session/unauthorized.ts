@@ -1,6 +1,8 @@
 import { ApiError } from "@/lib/api-client";
 
 const LOGIN_PATH = "/login";
+/** Tells the login page to explain why the person is there. */
+export const SESSION_ENDED = "beendet";
 
 /** Loads the target as a new page, which also drops all cached data of the session. */
 export function leaveTo(path: string): void {
@@ -12,7 +14,7 @@ export function redirectIfUnauthorized(error: unknown): void {
   if (!(error instanceof ApiError) || error.status !== 401) return;
   const { pathname, search } = window.location;
   if (pathname === LOGIN_PATH) return;
-  leaveTo(`${LOGIN_PATH}?weiter=${encodeURIComponent(pathname + search)}`);
+  leaveTo(`${LOGIN_PATH}?${SESSION_ENDED}=1&weiter=${encodeURIComponent(pathname + search)}`);
 }
 
 /** Accepts only paths of this application as return target. */

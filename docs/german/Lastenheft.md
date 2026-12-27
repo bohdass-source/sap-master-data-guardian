@@ -16,11 +16,12 @@ erfüllt sind. Einzelheiten zur Ausgangslage enthält die [Ist-Analyse](Ist-Anal
 
 | Rolle | Interesse |
 | --- | --- |
-| SAP-Beratung | Bestand laden, prüfen, Umfang und Mapping festlegen |
+| SAP-Beratung | Bestand laden, prüfen, Umfang und Mapping festlegen; alle Rechte der Administration |
 | Datenverantwortung (Data Steward) | Fehler klären und Korrekturen vorschlagen |
 | Prüfung (Reviewer) | Korrekturen und Ausnahmen entscheiden |
 | Revision | Ergebnisse und Protokoll einsehen, nichts verändern |
 | Administration | Benutzer, Regeln und Löschung verwalten |
+| Mitarbeiter | Freigegebene Bestände und Ergebnisse ansehen, nichts verändern |
 
 ## 3. Funktionale Anforderungen
 
@@ -39,6 +40,7 @@ erfüllt sind. Einzelheiten zur Ausgangslage enthält die [Ist-Analyse](Ist-Anal
 | LH-11 | Befunde in verständlichem Deutsch erläutern, ohne dass ein Sprachmodell Befunde erzeugt oder ändert | Soll |
 | LH-12 | Marktlokation, Messlokation und Zählpunkt getrennt führen und ihre Zuordnung prüfen | Muss |
 | LH-13 | Eine lesende Anbindung an eine Schnittstelle vorbereiten | Kann |
+| LH-14 | Jeden Datensatz auch ohne Befund ändern, mit Freigabe durch eine zweite Person | Muss |
 
 ## 4. Nichtfunktionale Anforderungen
 

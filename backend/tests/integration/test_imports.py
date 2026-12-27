@@ -18,6 +18,7 @@ from app.core.errors import ConflictError
 from app.demo.generator import generate_clean, generate_corrupted
 from app.domain.dataset_view import is_blank
 from app.domain.enums import EntityType, ImportSource, ImportStatus, Role
+from app.domain.permissions import ROLE_PERMISSIONS, Permission
 from app.integrations.mock_sap.client import MockSAPAdapter
 from app.models import (
     AuditEvent,
@@ -57,6 +58,13 @@ def upload(
     assert response.status_code == status, response.text
     body: dict[str, Any] = response.json()
     return body
+
+
+@pytest.fixture
+def importer_without_pii(monkeypatch: pytest.MonkeyPatch) -> None:
+    """No role of today imports without seeing personal data. The check must hold if one is added."""
+    limited = frozenset(Permission) - {Permission.PII_READ, Permission.DATASET_READ_ALL}
+    monkeypatch.setitem(ROLE_PERMISSIONS, Role.SAP_CONSULTANT, limited)
 
 
 def commit(client: TestClient, job: dict[str, Any], *, status: int = 200, **body: Any) -> dict[str, Any]:
@@ -464,8 +472,8 @@ def test_personal_data_is_masked_without_the_permission(
 ) -> None:
     shifted = f"0002;Person;Ada;{SECRET}\n"
     job = upload(steward, {"partner.csv": PARTNERS + shifted})
-    consultant = client_for(Role.SAP_CONSULTANT)
-    user_id = db.scalars(select(User.id).where(User.role == Role.SAP_CONSULTANT)).one()
+    employee = client_for(Role.EMPLOYEE)
+    user_id = db.scalars(select(User.id).where(User.role == Role.EMPLOYEE)).one()
     db.add(DatasetAccess(dataset_id=uuid.UUID(job["dataset_id"]), user_id=user_id))
     db.commit()
 
@@ -473,7 +481,7 @@ def test_personal_data_is_masked_without_the_permission(
     clear = steward.get(url).json()["items"]
     assert clear[0]["raw"]["Nachname"] == clear[0]["normalized"]["last_name"] == SECRET
 
-    response = consultant.get(url)
+    response = employee.get(url)
     assert SECRET not in response.text, "mapped, unmapped and shifted columns are all masked"
     valid, rejected = response.json()["items"]
     assert valid["raw"]["GP-Nummer"] == "0001"
@@ -565,6 +573,7 @@ def _share(db: Session, job: dict[str, Any], role: Role) -> None:
     db.commit()
 
 
+@pytest.mark.usefixtures("importer_without_pii")
 @pytest.mark.parametrize("column", ["Nachname", "Bemerkung"])
 def test_a_changed_mapping_cannot_reveal_personal_data(
     client_for: ClientFor, steward: TestClient, db: Session, column: str
@@ -584,6 +593,7 @@ def test_a_changed_mapping_cannot_reveal_personal_data(
     assert steward.put(f"{url}/mapping", json=body).status_code == 200
 
 
+@pytest.mark.usefixtures("importer_without_pii")
 def test_consultants_can_map_unknown_columns_of_their_own_file(client_for: ClientFor) -> None:
     consultant = client_for(Role.SAP_CONSULTANT)
     job = upload(consultant, {"partner.csv": PARTNERS})
@@ -599,6 +609,7 @@ def test_consultants_can_map_unknown_columns_of_their_own_file(client_for: Clien
     assert response.status_code == 403
 
 
+@pytest.mark.usefixtures("importer_without_pii")
 def test_a_file_without_header_does_not_show_its_first_row(
     client_for: ClientFor, steward: TestClient, db: Session
 ) -> None:
@@ -640,3 +651,20 @@ def test_an_empty_table_of_a_source_does_not_block_the_others(
     assert snapshot.record_counts["devices"] == 1, "an empty delivery does not delete the known records"
 
     assert stage({E.PREMISE: [], E.DEVICE: []}).status is ImportStatus.INVALID
+
+
+def test_a_value_in_the_wrong_column_stays_masked(
+    client_for: ClientFor, steward: TestClient, db: Session
+) -> None:
+    header, *_ = PARTNERS.splitlines()
+    swapped = f"{header};Geändert am\n0001;Person;Muster;Ada;Ort A;;{SECRET}\n"
+    job = upload(steward, {"partner.csv": swapped})
+    employee = client_for(Role.EMPLOYEE)
+    user_id = db.scalars(select(User.id).where(User.role == Role.EMPLOYEE)).one()
+    db.add(DatasetAccess(dataset_id=uuid.UUID(job["dataset_id"]), user_id=user_id))
+    db.commit()
+    response = employee.get(f"{URL}/{job['id']}/files/{job['files'][0]['id']}/rows")
+    row = response.json()["items"][0]
+    assert row["errors"][0]["field"] == "changed_on"
+    assert SECRET not in response.text
+    assert row["raw"]["GP-Nummer"] == "0001"

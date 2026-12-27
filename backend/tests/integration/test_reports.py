@@ -2,6 +2,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 import zipfile
 from typing import Any
 
@@ -117,12 +118,12 @@ def test_roles_and_foreign_users(client_for: Any, owner: Any, assessed: Assessed
     pii = generate(owner, assessed, "data_export", "json", include_pii=True)
     body = {"report_type": "issues_report", "report_format": "csv", "run_id": str(assessed.run_id)}
 
-    stranger = client_for(Role.SAP_CONSULTANT, "stranger")
+    stranger = client_for(Role.REVIEWER, "stranger")
     assert stranger.get(URL).json()["total"] == 0
     assert stranger.get(f"{URL}/{pii['id']}/download").status_code == 404
     assert stranger.post(f"{URL}/generate", json=body).status_code == 404
 
-    colleague = client_for(Role.SAP_CONSULTANT, "colleague")
+    colleague = client_for(Role.EMPLOYEE, "colleague")
     user_id = colleague.get("/api/v1/auth/me").json()["id"]
     db.add(DatasetAccess(dataset_id=assessed.dataset.id, user_id=user_id))
     db.commit()
@@ -249,3 +250,15 @@ def test_column_names_of_an_export_stay_unique_and_formula_safe(
     text = zipfile.ZipFile(io.BytesIO(content)).read("contract_accounts.csv").decode("utf-8-sig")
     header = next(csv.reader(io.StringIO(text), delimiter=";"))
     assert not any(name.startswith("=") for name in header)
+
+
+def test_csv_and_names_are_german(owner: Any, assessed: Assessed) -> None:
+    archive = zipfile.ZipFile(io.BytesIO(generate(owner, assessed, "data_quality_report", "csv")["content"]))
+    notes = archive.read("HINWEIS.txt").decode("utf-8-sig")
+    assert re.search(r"Synthetische Daten: (Ja|Nein)", notes)
+    assert re.search(r"Migrationsprofil: [A-ZÄÖÜ]", notes), "the name, not the code"
+    weights = archive.read("Score.csv").decode("utf-8-sig")
+    assert re.search(r";\d+,\d+;", weights)
+    findings = generate(owner, assessed, "issues_report", "csv")["content"].decode("utf-8-sig")
+    assert ";Ja;" in findings or ";Nein;" in findings
+    assert ";False;" not in findings

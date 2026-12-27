@@ -29,8 +29,8 @@ export function RuleSettings() {
       title="Prüfregeln"
       description={
         mayEdit
-          ? "Änderungen gelten ab der nächsten Prüfung. Jede Änderung wird versioniert."
-          : "Nur die Administration kann Regeln ändern."
+          ? "Änderungen gelten ab der nächsten Prüfung. Schweregrad und Konfiguration werden versioniert, das Ein- und Ausschalten steht im Protokoll."
+          : "Nur die SAP-Beratung und die Administration können Regeln ändern."
       }
       flush
     >

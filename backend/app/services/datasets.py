@@ -4,17 +4,25 @@ import uuid
 from collections.abc import Sequence
 from typing import Any
 
-from sqlalchemy import ColumnElement, Select, String, cast, delete, func, or_, select
+from sqlalchemy import ColumnElement, Select, String, cast, delete, func, or_, select, update
 from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.orm import InstrumentedAttribute, Session
 
 from app.core.clock import utcnow
 from app.core.errors import ForbiddenError, NotFoundError, ValidationFailedError
 from app.domain.catalog import CATALOG, pii_fields
-from app.domain.enums import EntityType, ReadinessStatus, Role, RunStatus
+from app.domain.enums import EntityType, ReadinessStatus, RunStatus
 from app.domain.masking import visible_record
-from app.domain.permissions import Permission, has_permission
-from app.models import ENTITY_MODELS, AssessmentRun, Dataset, DatasetAccess, DatasetSnapshot, User
+from app.domain.permissions import Permission, has_permission, roles_with
+from app.models import (
+    ENTITY_MODELS,
+    AssessmentRun,
+    Dataset,
+    DatasetAccess,
+    DatasetSnapshot,
+    QualityIssue,
+    User,
+)
 from app.repositories import access
 from app.schemas.common import Page
 from app.schemas.datasets import (
@@ -185,7 +193,10 @@ def list_datasets(
 
 
 def _can_share(user: User, dataset: Dataset) -> bool:
-    return dataset.owner_id == user.id or user.role == Role.ADMIN
+    """Owners share their own data sets. A role that only reads changes nothing, not even as owner."""
+    if has_permission(user.role, Permission.USER_MANAGE):
+        return True
+    return dataset.owner_id == user.id and has_permission(user.role, Permission.DATASET_IMPORT)
 
 
 def dataset_detail(session: Session, user: User, dataset: Dataset) -> DatasetDetail:
@@ -231,7 +242,7 @@ def update_access(
 ) -> DatasetDetail:
     dataset = access.get_dataset(session, user, dataset_id, lock=True)
     if not _can_share(user, dataset):
-        raise ForbiddenError("Nur der Besitzer oder ein Administrator darf Freigaben ändern.")
+        raise ForbiddenError("Freigaben ändern nur der Besitzer, die SAP-Beratung oder die Administration.")
     wanted = set(payload.user_ids) - {dataset.owner_id}
     current = set(
         session.scalars(select(DatasetAccess.user_id).where(DatasetAccess.dataset_id == dataset.id))
@@ -249,6 +260,16 @@ def update_access(
         )
     )
     session.add_all(DatasetAccess(dataset_id=dataset.id, user_id=user_id) for user_id in added)
+    # Nobody stays responsible for findings they can no longer open.
+    lost = select(User.id).where(
+        User.id.in_(removed), User.role.not_in(roles_with(Permission.DATASET_READ_ALL))
+    )
+    released = session.execute(
+        update(QualityIssue)
+        .where(QualityIssue.dataset_id == dataset.id, QualityIssue.assigned_to.in_(lost))
+        .values(assigned_to=None)
+        .returning(QualityIssue.id)
+    ).all()
     if added or removed:
         audit.record(
             session,
@@ -259,6 +280,7 @@ def update_access(
             dataset_id=dataset.id,
             added=sorted(str(i) for i in added),
             removed=sorted(str(i) for i in removed),
+            **({"assignments_removed": len(released)} if released else {}),
         )
     session.commit()
     return dataset_detail(session, user, dataset)

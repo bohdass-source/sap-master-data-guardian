@@ -1,20 +1,22 @@
 # Implementation status
 
-Version 0.1.0, state of 26 December 2026. Results are listed only when the check was really run. Environment: macOS (arm64), Docker.
+Version 0.1.0, state of 27 December 2026. Results are listed only when the check was really run. Environment: macOS (arm64), Docker.
 
 ## Checks that were run
 
 | Check | Result |
 | --- | --- |
-| Backend tests with PostgreSQL 16 (`pytest --cov=app`) | 1012 passed, coverage 97 % |
+| Backend tests with PostgreSQL 16 (`pytest --cov=app`) | 1048 passed, coverage 97 % |
 | Ruff lint and format, mypy | no findings, 132 source files typed |
 | Models against migration (`alembic check`) | no difference |
 | Demo data and rule documentation up to date (`--check`) | yes |
 | `scripts/seed_demo.py` against the Docker stack | 264 of 264 findings, 17 of 17 duplicate pairs, nothing additional |
 | Generator and rules with 62 different seeds | nothing missing, nothing additional |
 | ESLint, TypeScript, production build of the frontend | no errors |
-| Playwright against the Docker stack, desktop and smartphone, with axe | 12 passed |
-| GitHub Actions on Ubuntu, first run on 26 December 2026 | all four jobs passed: 1012 backend tests, 12 browser tests with the Chromium bundled with Playwright, dependency audit, secret scan of the history |
+| Playwright against the Docker stack, desktop and smartphone, with axe | 15 passed |
+| Live rights check: 58 API calls with real objects for each of the six roles, without login and without CSRF token | 433 requests, no deviation from the expected matrix |
+| Automatic click-through of all pages for each of the six roles | 1780 clicks, no failed request, no console error; repeated table rows were sampled, buttons that finally delete, discard or apply were not part of it |
+| GitHub Actions on Ubuntu, 26 December 2026, before the changes of 27 December | all four jobs passed: 1012 backend tests, 12 browser tests with the Chromium bundled with Playwright, dependency audit, secret scan of the history |
 | Start in production mode in a separate Compose project | starts; API docs off; refuses the placeholder key and demo users |
 | `pip-audit`, `npm audit` | no known vulnerabilities on that day |
 | gitleaks on the working directory | only files that Git ignores: the local `.env` and the build output of Next.js |
@@ -40,6 +42,7 @@ The local browser tests used an installed Chromium build (1243) that differs fro
 | Duplicate detection with reasons and review | done |
 | Migration profiles, score, blocking reasons | done |
 | Issue workflow, comments, assignment, four-eyes correction, new version | done |
+| Change of any record without a finding, with approval by a second person | done; keys cannot be changed, new records need an import |
 | Assistant: offline templates, Ollama, OpenAI | done, see "Not run" |
 | Reports and exports | done; HTML is not available for data exports, PDF is not offered |
 | Roles, sessions, CSRF protection, masking, audit log | done |
@@ -51,6 +54,23 @@ The code was reviewed for correctness, security and user interface. The review r
 in the frontend. All were addressed, two of them by a clearer label or text only. Most serious was a way to unmask staged personal data by
 changing the column mapping. The code changes in the backend have regression tests. In the frontend only the redirect, the search history
 and the change of the data set have one; eight other fixes were checked once in the browser, the rest by reading, types and lint.
+
+### Role audit of 27 December 2026
+
+Three independent passes over the running application (working roles, administration and audit, direct API calls) and a fourth one that
+tried to refute them confirmed 29 findings, some of them reported twice. None allowed a call that the role matrix forbids. The most
+important ones:
+
+- A correction could point to a record that does not exist, and the finding was closed nevertheless.
+- A finding could be closed while its proposal was still undecided.
+- A name in the wrong column of a faulty import file was shown unmasked.
+- An owner whose role was changed to auditor could still share the data set.
+- The audit log page did not show what was changed.
+- A link to a deleted data set silently opened another one.
+- The demo data were shared with nobody, so steward and reviewer saw an empty application.
+
+All were fixed. Two were solved by a clearer text only: switching a rule on or off is logged but not versioned, and free text cannot be
+masked. The changes in the backend have regression tests; in the frontend the main ones have browser tests or were checked once in the browser.
 
 ## Known limitations
 

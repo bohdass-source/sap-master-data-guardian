@@ -1,40 +1,57 @@
 "use client";
 
 import { Pencil } from "lucide-react";
-import { type SubmitEvent, useState } from "react";
+import Link from "next/link";
+import { useState } from "react";
 import { ProposalStatusBadge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { ConfirmDialog, Dialog, DialogActions } from "@/components/ui/dialog";
-import { Choice, Field, Input, Select, Textarea } from "@/components/ui/field";
+import { Button, TEXT_LINK } from "@/components/ui/button";
+import { ConfirmDialog, Dialog } from "@/components/ui/dialog";
 import { DetailList, Panel } from "@/components/ui/panel";
-import { ErrorNotice } from "@/components/ui/states";
 import { useCatalog, useFieldLabel } from "@/features/datasets/queries";
+import { ProposalForm } from "@/features/issues/proposal-form";
 import { useIssueMutation } from "@/features/issues/queries";
 import { formatFieldValue } from "@/features/records/record-fields";
 import { useCan, useSession } from "@/features/session/session";
 import { api } from "@/lib/api-client";
+import { RESULT_KEYS, useApiMutation } from "@/lib/api-hooks";
 import { formatDateTime } from "@/lib/format";
-import { ENTITY_LABELS_SINGULAR } from "@/lib/labels";
-import type { CatalogField, IssueDetail, ProposalCreate, ProposalDecision, ProposalOut } from "@/types/api";
+import { ENTITY_LABELS_SINGULAR, ISSUE_STATUS_LABELS } from "@/lib/labels";
+import type { IssueDetail, ProposalCreate, ProposalDecision, ProposalOut } from "@/types/api";
 
 export function Proposals({ issue }: { issue: IssueDetail }) {
   const can = useCan();
   const [creating, setCreating] = useState(false);
   const editable = issue.status === "open" || issue.status === "in_review";
-  const mayPropose = can("correction:propose") && issue.record !== null;
+  const mayPropose =
+    can("correction:propose") && issue.record !== null && issue.snapshot_version === issue.latest_snapshot_version;
+  const propose = useIssueMutation(
+    issue.id,
+    (payload: ProposalCreate) => api.post<IssueDetail>(`/quality/issues/${issue.id}/proposals`, payload),
+    "Der Korrekturvorschlag wurde gespeichert.",
+    () => setCreating(false),
+  );
 
   return (
     <Panel
       title="Korrekturvorschläge"
       description="Ein Vorschlag wird erst wirksam, wenn eine zweite Person ihn freigibt und eine bereinigte Version erstellt wird."
       actions={
-        mayPropose && (
-          <Button icon={Pencil} disabled={!editable} onClick={() => setCreating(true)}>
+        mayPropose &&
+        editable && (
+          <Button icon={Pencil} onClick={() => {
+              propose.reset();
+              setCreating(true);
+            }}>
             Korrektur vorschlagen
           </Button>
         )
       }
     >
+      {mayPropose && !editable && (
+        <p className="mb-3 text-ink-soft">
+          Neue Vorschläge sind nur im Status „{ISSUE_STATUS_LABELS.open}“ oder „{ISSUE_STATUS_LABELS.in_review}“ möglich.
+        </p>
+      )}
       {issue.proposals.length === 0 ? (
         <p className="text-ink-soft">Bisher gibt es keinen Vorschlag.</p>
       ) : (
@@ -45,26 +62,38 @@ export function Proposals({ issue }: { issue: IssueDetail }) {
         </ul>
       )}
       <Dialog open={creating} onClose={() => setCreating(false)} title="Korrektur vorschlagen">
-        <ProposalForm issue={issue} onClose={() => setCreating(false)} />
+        <ProposalForm
+          entityType={issue.entity_type}
+          entityId={issue.entity_id}
+          version={issue.snapshot_version}
+          record={issue.record}
+          initialField={issue.field}
+          pending={propose.isPending}
+          error={propose.error}
+          onSubmit={(payload) => propose.mutate(payload)}
+          onClose={() => setCreating(false)}
+        />
       </Dialog>
     </Panel>
   );
 }
 
-function ProposalItem({ proposal }: { proposal: ProposalOut }) {
+/** With `showRecord` the item also names the record and the finding it belongs to. */
+export function ProposalItem({ proposal, showRecord }: { proposal: ProposalOut; showRecord?: boolean }) {
   const me = useSession();
   const fieldLabel = useFieldLabel();
   const field = useCatalog()
     .data?.find((entity) => entity.type === proposal.entity_type)
     ?.fields.find((item) => item.name === proposal.field);
   const [decision, setDecision] = useState<ProposalDecision["decision"] | null>(null);
-  const decide = useIssueMutation(
-    proposal.issue_id,
-    (payload: ProposalDecision) => api.post<IssueDetail>(`/quality/proposals/${proposal.id}/decision`, payload),
-    "Die Entscheidung wurde gespeichert.",
-    () => setDecision(null),
-  );
+  const decide = useApiMutation({
+    mutationFn: (payload: ProposalDecision) => api.post<ProposalOut>(`/quality/proposals/${proposal.id}/decision`, payload),
+    invalidates: RESULT_KEYS,
+    success: "Die Entscheidung wurde gespeichert.",
+    onSuccess: () => setDecision(null),
+  });
   const display = (value: string | null) => (field ? formatFieldValue(field, value) : value) ?? "Leer";
+  const revoking = proposal.status === "approved";
   const ownPending = proposal.status === "proposed" && proposal.proposed_by.id === me.id;
 
   function open(next: ProposalDecision["decision"]) {
@@ -75,7 +104,14 @@ function ProposalItem({ proposal }: { proposal: ProposalOut }) {
   return (
     <li className="rounded-md border border-line p-3">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <p className="font-semibold">{fieldLabel(proposal.entity_type, proposal.field)}</p>
+        <p className="font-semibold">
+          {showRecord && (
+            <>
+              {ENTITY_LABELS_SINGULAR[proposal.entity_type]} <span className="font-mono">{proposal.entity_id}</span>:{" "}
+            </>
+          )}
+          {fieldLabel(proposal.entity_type, proposal.field)}
+        </p>
         <ProposalStatusBadge value={proposal.status} />
       </div>
       <DetailList
@@ -88,15 +124,42 @@ function ProposalItem({ proposal }: { proposal: ProposalOut }) {
             label: "Vorgeschlagen von",
             value: `${proposal.proposed_by.display_name}, ${formatDateTime(proposal.created_at)}`,
           },
+          ...(showRecord
+            ? [
+                { label: "Datenversion", value: `Version ${proposal.snapshot_version}` },
+                {
+                  label: "Anlass",
+                  value: proposal.issue_id ? (
+                    <Link href={`/fehlerbearbeitung/${proposal.issue_id}`} className={TEXT_LINK}>
+                      Befund ansehen
+                    </Link>
+                  ) : (
+                    "Änderung ohne Befund"
+                  ),
+                },
+              ]
+            : []),
         ]}
       />
       {proposal.can_decide && proposal.status === "proposed" && (
         <div className="mt-3 flex flex-wrap gap-2">
-          <Button variant="primary" onClick={() => open("approved")}>
-            Vorschlag freigeben
-          </Button>
+          {proposal.can_approve && (
+            <Button variant="primary" onClick={() => open("approved")}>
+              Vorschlag freigeben
+            </Button>
+          )}
           <Button onClick={() => open("rejected")}>Vorschlag ablehnen</Button>
         </div>
+      )}
+      {proposal.can_decide && !proposal.can_approve && (
+        <p className="mt-3 text-xs text-ink-soft">
+          Der Vorschlag gehört zu einer älteren Version und kann nur noch abgelehnt werden.
+        </p>
+      )}
+      {proposal.can_revoke && (
+        <Button className="mt-3" onClick={() => open("rejected")}>
+          Freigabe zurücknehmen
+        </Button>
       )}
       {ownPending && (
         <p className="mt-3 text-xs text-ink-soft">
@@ -107,8 +170,10 @@ function ProposalItem({ proposal }: { proposal: ProposalOut }) {
         <ConfirmDialog
           open
           onClose={() => setDecision(null)}
-          title={decision === "approved" ? "Vorschlag freigeben" : "Vorschlag ablehnen"}
-          confirmLabel={decision === "approved" ? "Freigabe bestätigen" : "Ablehnung bestätigen"}
+          title={decision === "approved" ? "Vorschlag freigeben" : revoking ? "Freigabe zurücknehmen" : "Vorschlag ablehnen"}
+          confirmLabel={
+            decision === "approved" ? "Freigabe bestätigen" : revoking ? "Rücknahme bestätigen" : "Ablehnung bestätigen"
+          }
           danger={decision === "rejected"}
           comment={decision === "rejected" ? "required" : "optional"}
           pending={decide.isPending}
@@ -118,123 +183,12 @@ function ProposalItem({ proposal }: { proposal: ProposalOut }) {
           <p>
             {decision === "approved"
               ? "Der Wert wird beim Erstellen der nächsten bereinigten Version übernommen. Die geprüfte Version und SAP bleiben unverändert."
-              : "Der Vorschlag wird nicht übernommen. Der festgestellte Fehler bleibt bestehen."}
+              : proposal.issue_id
+                ? "Der Vorschlag wird nicht übernommen. Der festgestellte Fehler bleibt bestehen."
+                : "Der Vorschlag wird nicht übernommen. Der bisherige Wert bleibt bestehen."}
           </p>
         </ConfirmDialog>
       )}
     </li>
-  );
-}
-
-function ProposalForm({ issue, onClose }: { issue: IssueDetail; onClose: () => void }) {
-  const catalog = useCatalog();
-  const fields = (catalog.data?.find((entity) => entity.type === issue.entity_type)?.fields ?? []).filter(
-    (field) => !field.is_key,
-  );
-  const [fieldName, setFieldName] = useState(issue.field ?? "");
-  const [value, setValue] = useState("");
-  const [clear, setClear] = useState(false);
-  const [reason, setReason] = useState("");
-  const [checked, setChecked] = useState(false);
-  const field = fields.find((item) => item.name === fieldName);
-
-  const propose = useIssueMutation(
-    issue.id,
-    (payload: ProposalCreate) => api.post<IssueDetail>(`/quality/issues/${issue.id}/proposals`, payload),
-    "Der Korrekturvorschlag wurde gespeichert.",
-    onClose,
-  );
-  const error = propose.error ?? catalog.error;
-
-  function submit(event: SubmitEvent) {
-    event.preventDefault();
-    setChecked(true);
-    if (!field || (!clear && !value.trim()) || !reason.trim()) return;
-    propose.mutate({ field: field.name, new_value: clear ? null : value.trim(), reason: reason.trim() });
-  }
-
-  return (
-    <form onSubmit={submit} noValidate className="space-y-4">
-      <p className="text-ink-soft">
-        {ENTITY_LABELS_SINGULAR[issue.entity_type]} <span className="font-mono">{issue.entity_id}</span>, Version{" "}
-        {issue.snapshot_version}
-      </p>
-      <Field label="Zu änderndes Feld" error={checked && !field ? "Bitte wählen Sie ein Feld." : null}>
-        {(control) => (
-          <Select
-            {...control}
-            value={field ? fieldName : ""}
-            onChange={(event) => {
-              setFieldName(event.target.value);
-              setValue("");
-            }}
-          >
-            <option value="">Bitte wählen</option>
-            {fields.map((item) => (
-              <option key={item.name} value={item.name}>
-                {item.label}
-              </option>
-            ))}
-          </Select>
-        )}
-      </Field>
-      <Field
-        label="Neuer Wert"
-        error={checked && !clear && !value.trim() ? "Bitte geben Sie den neuen Wert ein." : null}
-        hint={field?.reference ? "Der Verweis muss auf einen vorhandenen Datensatz zeigen." : undefined}
-      >
-        {(control) => (
-          <ValueInput control={control} field={field} value={value} disabled={clear} onChange={setValue} />
-        )}
-      </Field>
-      <Choice label="Feld leeren" checked={clear} onChange={(event) => setClear(event.target.checked)} />
-      <Field label="Begründung" error={checked && !reason.trim() ? "Bitte begründen Sie den Vorschlag." : null}>
-        {(control) => (
-          <Textarea {...control} value={reason} maxLength={2000} onChange={(event) => setReason(event.target.value)} />
-        )}
-      </Field>
-      {error && <ErrorNotice error={error} />}
-      <DialogActions>
-        <Button onClick={onClose}>Abbrechen</Button>
-        <Button type="submit" variant="primary" pending={propose.isPending}>
-          Vorschlag speichern
-        </Button>
-      </DialogActions>
-    </form>
-  );
-}
-
-interface ValueInputProps {
-  control: { id: string };
-  field: CatalogField | undefined;
-  value: string;
-  disabled: boolean;
-  onChange: (value: string) => void;
-}
-
-function ValueInput({ control, field, value, disabled, onChange }: ValueInputProps) {
-  if (field?.type === "enum") {
-    return (
-      <Select {...control} value={value} disabled={disabled} onChange={(event) => onChange(event.target.value)}>
-        <option value="">Bitte wählen</option>
-        {field.enum_values.map((item) => (
-          <option key={item} value={item}>
-            {formatFieldValue(field, item)}
-          </option>
-        ))}
-      </Select>
-    );
-  }
-  return (
-    <Input
-      {...control}
-      type={field?.type === "date" ? "date" : "text"}
-      inputMode={field?.type === "integer" ? "numeric" : undefined}
-      maxLength={field?.max_length}
-      autoComplete="off"
-      value={value}
-      disabled={disabled}
-      onChange={(event) => onChange(event.target.value)}
-    />
   );
 }

@@ -154,7 +154,8 @@ class DuplicateCandidate(UUIDPk, CreatedAt, Base):
 class CorrectionProposal(UUIDPk, CreatedAt, Base):
     __tablename__ = "correction_proposals"
 
-    issue_id: Mapped[uuid.UUID] = mapped_column(
+    # Empty when somebody changes a record without a finding.
+    issue_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("quality_issues.id", ondelete="CASCADE"), index=True
     )
     dataset_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("datasets.id", ondelete="CASCADE"), index=True)

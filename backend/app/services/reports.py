@@ -90,7 +90,7 @@ def _render(content: report_content.Content, report_type: ReportType, fmt: Repor
     # Several tables: one CSV per table without a comment line, notice and context in a text file.
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
-        lines = [EXPORT_NOTICE, "", *(f"{k}: {v}" for k, v in content.info)]
+        lines = [EXPORT_NOTICE, "", *(f"{k}: {tables.format_de(v)}" for k, v in content.info)]
         archive.writestr("HINWEIS.txt", "\r\n".join(lines).encode("utf-8-sig"))
         for table in content.tables:
             archive.writestr(f"{table.name}.csv", tables.to_csv(table, notice=False))
@@ -119,6 +119,7 @@ def generate_report(session: Session, user: User, request: ReportRequest) -> Rep
             select(DuplicateCandidate).where(DuplicateCandidate.run_id == run.id)
         ).all()
         content = report_content.quality_report(
+            session,
             dataset,
             snapshot,
             run,

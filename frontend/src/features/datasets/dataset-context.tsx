@@ -29,6 +29,8 @@ export function rememberDataset(id: string): void {
 interface DatasetSelection {
   datasets: DatasetOut[];
   current: DatasetOut | null;
+  /** The address names a data set that does not exist (any more) or is not shared with this person. */
+  missing: boolean;
   loading: boolean;
   error: ApiError | null;
   select: (id: string) => void;
@@ -58,13 +60,16 @@ export function DatasetProvider({ children }: { children: ReactNode }) {
     () => null,
   );
 
-  useEffect(() => {
-    if (requested) rememberDataset(requested);
-  }, [requested]);
-
   const datasets = list.data?.items ?? [];
-  const wanted = requested ?? stored;
-  const current = datasets.find((item) => item.id === wanted) ?? defaultDataset(datasets);
+  const found = datasets.find((item) => item.id === (requested ?? stored));
+  // Never replace a requested data set silently: people would work on the wrong data.
+  const unknown = requested !== null && !found;
+  const current = found ?? (unknown ? null : defaultDataset(datasets));
+  const remembered = requested && found ? found.id : null;
+
+  useEffect(() => {
+    if (remembered) rememberDataset(remembered);
+  }, [remembered]);
 
   function select(id: string) {
     // Filters, selected runs and detail pages belong to the previous data set. The new one is part of the
@@ -75,7 +80,14 @@ export function DatasetProvider({ children }: { children: ReactNode }) {
 
   return (
     <DatasetContext
-      value={{ datasets, current, loading: list.isPending, error: list.isPending ? null : list.error, select }}
+      value={{
+        datasets,
+        current,
+        missing: unknown && list.isSuccess && !list.isFetching,
+        loading: list.isPending || (unknown && list.isFetching),
+        error: list.isPending ? null : list.error,
+        select,
+      }}
     >
       {children}
     </DatasetContext>

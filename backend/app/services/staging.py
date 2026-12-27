@@ -216,6 +216,8 @@ def convert(field: FieldDef, value: Any) -> Any:
 
 # --- rows ---------------------------------------------------------------------------------
 
+KEY_ERROR_CODES = frozenset({"key_missing", "duplicate_key"})  # the value itself fits the field
+
 
 @dataclass(frozen=True, slots=True)
 class RowResult:

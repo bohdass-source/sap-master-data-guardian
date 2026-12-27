@@ -133,11 +133,18 @@ def test_demo_users_are_idempotent_and_marked(db: Session, anonymous: ApiClient)
     db.commit()
     second = seed_demo_users(db, "Anderes-Passwort-26")
     assert {u.username: u.id for u in second} == first
-    assert {u.username for u in second} == {"admin", "consultant", "steward", "reviewer", "auditor"}
+    assert {u.username for u in second} == {
+        "admin",
+        "consultant",
+        "steward",
+        "reviewer",
+        "auditor",
+        "employee",
+    }
     assert {u.role for u in second} == set(Role)
     assert all(u.is_demo and u.is_active and u.display_name.endswith("(Demo)") for u in second)
     anonymous.login("steward", "Anderes-Passwort-26")
-    assert len(DEMO_USERS) == 5
+    assert len(DEMO_USERS) == 6
 
 
 def test_demo_users_never_replace_a_real_account(db: Session, make_user: MakeUser) -> None:
@@ -193,7 +200,7 @@ def test_cli_create_admin(
 def test_cli_seed_demo_users(db: Session, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("app.cli.get_settings", lambda: Settings(demo_password=PASSWORD))
     assert cli.main(["seed-demo-users"]) == 0
-    assert len(db.scalars(select(User)).all()) == 5
+    assert len(db.scalars(select(User)).all()) == 6
 
 
 def test_cli_has_no_password_argument() -> None:

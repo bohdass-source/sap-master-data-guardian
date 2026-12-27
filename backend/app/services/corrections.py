@@ -2,22 +2,34 @@
 
 import uuid
 from collections import defaultdict
+from collections.abc import Sequence
+from dataclasses import dataclass
 from datetime import date
 from typing import Any
 
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.core.errors import ConflictError, ForbiddenError, NotFoundError, ValidationFailedError
 from app.domain.catalog import CATALOG, EntityDef
 from app.domain.dataset_view import is_blank
 from app.domain.enums import EntityType, IssueStatus, ProposalStatus, SnapshotKind
-from app.models import CorrectionProposal, Dataset, QualityIssue, ReviewDecision, User
+from app.models import CorrectionProposal, Dataset, DatasetSnapshot, QualityIssue, ReviewDecision, User
 from app.repositories import access
 from app.repositories.snapshots import create_snapshot, get_record, latest_snapshot
-from app.schemas.issues import ApplyCorrections, ApplyResult, IssueDetail, ProposalCreate, ProposalDecision
+from app.schemas.common import Page
+from app.schemas.issues import (
+    ApplyCorrections,
+    ApplyResult,
+    IssueDetail,
+    ProposalCreate,
+    ProposalDecision,
+    ProposalOut,
+    RecordChangeCreate,
+)
 from app.services import audit
-from app.services.issues import change_status, issue_detail, lock_issue
+from app.services.issues import change_status, issue_detail, lock_issue, proposal_out
+from app.services.refs import user_refs
 from app.services.staging import normalize_row
 
 type Value = str | int | date | None
@@ -48,9 +60,37 @@ def propose(session: Session, user: User, issue_id: uuid.UUID, payload: Proposal
             "Korrekturen können nur für offene Befunde oder Befunde in Prüfung vorgeschlagen werden.",
             code="invalid_transition",
         )
-    _require_latest(session, issue.dataset_id, issue.snapshot_id)
+    target = _Target(issue.dataset_id, issue.snapshot_id, issue.entity_type, issue.entity_id)
+    _add_proposal(session, user, target, payload, issue)
+    if issue.status is IssueStatus.OPEN:
+        change_status(session, user, issue, IssueStatus.IN_REVIEW)
+    session.commit()
+    return issue_detail(session, user, issue)
 
-    entity = CATALOG[issue.entity_type]
+
+def propose_change(session: Session, user: User, payload: RecordChangeCreate) -> ProposalOut:
+    """Propose a new value for any record of the latest version, whether or not a rule reported it."""
+    snapshot = access.get_snapshot(session, user, payload.snapshot_id)
+    access.get_dataset(session, user, snapshot.dataset_id, lock=True)
+    target = _Target(snapshot.dataset_id, snapshot.id, payload.entity_type, payload.entity_id)
+    proposal = _add_proposal(session, user, target, payload, None)
+    session.commit()
+    return _out(session, user, proposal)
+
+
+@dataclass(frozen=True, slots=True)
+class _Target:
+    dataset_id: uuid.UUID
+    snapshot_id: uuid.UUID
+    entity_type: EntityType
+    entity_id: str
+
+
+def _add_proposal(
+    session: Session, user: User, target: _Target, payload: ProposalCreate, issue: QualityIssue | None
+) -> CorrectionProposal:
+    _require_latest(session, target.dataset_id, target.snapshot_id)
+    entity = CATALOG[target.entity_type]
     if payload.field not in entity.field_names:
         raise ValidationFailedError(f"Das Feld „{payload.field}“ gibt es bei {entity.label_de} nicht.")
     if payload.field == entity.key:
@@ -58,20 +98,27 @@ def propose(session: Session, user: User, issue_id: uuid.UUID, payload: Proposal
     reason = payload.reason.strip()
     if not reason:
         raise ValidationFailedError("Bitte begründen Sie den Vorschlag.")
-    record = get_record(session, issue.snapshot_id, issue.entity_type, issue.entity_id)
+    record = get_record(session, target.snapshot_id, target.entity_type, target.entity_id)
     if record is None:
         raise ConflictError("Der betroffene Datensatz ist in dieser Datenversion nicht vorhanden.")
     old_value = _as_text(record[payload.field])
     new_value = _as_text(parse_value(entity, payload.field, payload.new_value))
+    ref = entity.field(payload.field).ref
+    if ref and new_value and get_record(session, target.snapshot_id, ref, new_value) is None:
+        raise ValidationFailedError(
+            f"{CATALOG[ref].label_de} „{new_value}“ gibt es in dieser Datenversion nicht. "
+            "Der Verweis muss auf einen vorhandenen Datensatz zeigen.",
+            code="reference_missing",
+        )
     if new_value == old_value:
         raise ValidationFailedError("Der vorgeschlagene Wert entspricht dem vorhandenen Wert.")
 
     proposal = CorrectionProposal(
-        issue_id=issue.id,
-        dataset_id=issue.dataset_id,
-        snapshot_id=issue.snapshot_id,
-        entity_type=issue.entity_type,
-        entity_id=issue.entity_id,
+        issue_id=issue.id if issue else None,
+        dataset_id=target.dataset_id,
+        snapshot_id=target.snapshot_id,
+        entity_type=target.entity_type,
+        entity_id=target.entity_id,
         field=payload.field,
         old_value=old_value,
         new_value=new_value,
@@ -80,20 +127,73 @@ def propose(session: Session, user: User, issue_id: uuid.UUID, payload: Proposal
     )
     session.add(proposal)
     session.flush()
+    _log(session, user, proposal, "proposal.created")
+    return proposal
+
+
+def _log(session: Session, user: User, proposal: CorrectionProposal, action: str) -> None:
+    """Field name and record key only; the values may be personal data."""
+    context = {"entity_type": proposal.entity_type.value, "entity_id": proposal.entity_id}
+    if proposal.issue_id is not None:
+        context["issue_id"] = str(proposal.issue_id)
     audit.record(
         session,
         user,
-        "proposal.created",
+        action,
         "proposal",
         proposal.id,
-        dataset_id=issue.dataset_id,
-        issue_id=str(issue.id),
-        field=payload.field,
+        dataset_id=proposal.dataset_id,
+        field=proposal.field,
+        **context,
     )
-    if issue.status is IssueStatus.OPEN:
-        change_status(session, user, issue, IssueStatus.IN_REVIEW)
-    session.commit()
-    return issue_detail(session, user, issue)
+
+
+def _out(session: Session, user: User, proposal: CorrectionProposal) -> ProposalOut:
+    version = session.get_one(DatasetSnapshot, proposal.snapshot_id).version
+    issue = session.get_one(QualityIssue, proposal.issue_id) if proposal.issue_id else None
+    users = user_refs(session, [proposal.proposed_by])
+    latest = _latest_version(session, proposal.dataset_id)
+    return proposal_out(user, proposal, issue.status if issue else None, version, latest, users)
+
+
+def _latest_version(session: Session, dataset_id: uuid.UUID) -> int:
+    latest = latest_snapshot(session, dataset_id)
+    return latest.version if latest else 0
+
+
+def list_proposals(
+    session: Session,
+    user: User,
+    *,
+    dataset_id: uuid.UUID,
+    snapshot_id: uuid.UUID | None,
+    statuses: Sequence[ProposalStatus],
+    page: int,
+    page_size: int,
+) -> Page[ProposalOut]:
+    """All proposals of a data set, newest first, with and without a finding."""
+    dataset = access.get_dataset(session, user, dataset_id)
+    conditions = [CorrectionProposal.dataset_id == dataset.id]
+    if snapshot_id is not None:
+        conditions.append(CorrectionProposal.snapshot_id == snapshot_id)
+    if statuses:
+        conditions.append(CorrectionProposal.status.in_(statuses))
+    total = session.scalar(select(func.count()).select_from(CorrectionProposal).where(*conditions)) or 0
+    rows = session.execute(
+        select(CorrectionProposal, DatasetSnapshot.version, QualityIssue.status)
+        .join(DatasetSnapshot, DatasetSnapshot.id == CorrectionProposal.snapshot_id)
+        .outerjoin(QualityIssue, QualityIssue.id == CorrectionProposal.issue_id)
+        .where(*conditions)
+        .order_by(CorrectionProposal.created_at.desc(), CorrectionProposal.id)
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+    ).all()
+    users = user_refs(session, (proposal.proposed_by for proposal, _, _ in rows))
+    latest = _latest_version(session, dataset.id)
+    items = [
+        proposal_out(user, proposal, status, version, latest, users) for proposal, version, status in rows
+    ]
+    return Page(items=items, total=total, page=page, page_size=page_size)
 
 
 def _get_proposal(session: Session, user: User, proposal_id: uuid.UUID) -> CorrectionProposal:
@@ -107,11 +207,11 @@ def _get_proposal(session: Session, user: User, proposal_id: uuid.UUID) -> Corre
     return proposal
 
 
-def decide(session: Session, user: User, proposal_id: uuid.UUID, payload: ProposalDecision) -> IssueDetail:
+def decide(session: Session, user: User, proposal_id: uuid.UUID, payload: ProposalDecision) -> ProposalOut:
     proposal = _get_proposal(session, user, proposal_id)
     # The data set lock also serialises approvals of two issues that touch the same field.
     access.get_dataset(session, user, proposal.dataset_id, lock=True)
-    issue = lock_issue(session, user, proposal.issue_id)
+    issue = lock_issue(session, user, proposal.issue_id) if proposal.issue_id else None
     session.refresh(proposal, with_for_update=True)
 
     if proposal.proposed_by == user.id:
@@ -119,13 +219,15 @@ def decide(session: Session, user: User, proposal_id: uuid.UUID, payload: Propos
             "Vier-Augen-Prinzip: Über den eigenen Vorschlag muss eine andere Person entscheiden.",
             code="four_eyes",
         )
-    if proposal.status is not ProposalStatus.PROPOSED:
+    previous, target = proposal.status, ProposalStatus(payload.decision)
+    # Without a finding there is nothing to reopen, so the approval itself can be taken back.
+    revoked = issue is None and previous is ProposalStatus.APPROVED and target is ProposalStatus.REJECTED
+    if previous is not ProposalStatus.PROPOSED and not revoked:
         raise ConflictError("Über diesen Vorschlag wurde bereits entschieden.", code="already_decided")
-    if issue.status not in (IssueStatus.IN_REVIEW, IssueStatus.APPROVED):
+    if issue is not None and issue.status not in (IssueStatus.IN_REVIEW, IssueStatus.APPROVED):
         raise ConflictError("Der Befund ist nicht in Prüfung.", code="invalid_transition")
 
     comment = payload.comment.strip()
-    target = ProposalStatus(payload.decision)
     if target is ProposalStatus.REJECTED and not comment:
         raise ValidationFailedError("Bitte begründen Sie die Ablehnung.", code="comment_required")
     if target is ProposalStatus.APPROVED:
@@ -141,30 +243,21 @@ def decide(session: Session, user: User, proposal_id: uuid.UUID, payload: Propos
         ReviewDecision(
             subject_type="proposal",
             subject_id=proposal.id,
-            from_status=ProposalStatus.PROPOSED.value,
+            from_status=previous.value,
             to_status=target.value,
             comment=comment,
             decided_by=user.id,
         )
     )
-    audit.record(
-        session,
-        user,
-        f"proposal.{target.value}",
-        "proposal",
-        proposal.id,
-        dataset_id=issue.dataset_id,
-        issue_id=str(issue.id),
-        field=proposal.field,
-    )
+    _log(session, user, proposal, f"proposal.{target.value}")
     session.flush()
-    if issue.status is IssueStatus.IN_REVIEW:
+    if issue is not None and issue.status is IssueStatus.IN_REVIEW:
         if target is ProposalStatus.APPROVED:
             change_status(session, user, issue, IssueStatus.APPROVED, comment)
         elif not _has_pending_proposal(session, issue):
             change_status(session, user, issue, IssueStatus.REJECTED, comment)
     session.commit()
-    return issue_detail(session, user, issue)
+    return _out(session, user, proposal)
 
 
 def _field_has_approved_proposal(session: Session, proposal: CorrectionProposal) -> bool:
@@ -232,7 +325,7 @@ def apply(session: Session, user: User, dataset_id: uuid.UUID, payload: ApplyCor
     }
     proposals = session.scalars(
         select(CorrectionProposal)
-        .where(*approved, CorrectionProposal.issue_id.in_(issues))
+        .where(*approved, or_(CorrectionProposal.issue_id.in_(issues), CorrectionProposal.issue_id.is_(None)))
         .order_by(CorrectionProposal.id)
         .with_for_update()
     ).all()

@@ -43,7 +43,8 @@ export function ImportReview({ importId }: { importId: string }) {
 function JobContent({ job }: { job: ImportJobOut }) {
   const can = useCan();
   const mayDecide = can("dataset:import") && (job.status === "staged" || job.status === "invalid");
-  const hasErrors = job.rejected_count > 0 || job.files.some((file) => file.file_errors.length > 0);
+  // Discarding deletes the staged rows, so neither rows nor a report about them exist any more.
+  const hasErrors = job.status !== "discarded" && (job.rejected_count > 0 || job.files.some((file) => file.file_errors.length > 0));
   const errorReport = useApiMutation({
     mutationFn: () => downloadFile(`/imports/${job.id}/errors.csv`, "fehlerbericht.csv"),
     success: (name) => `Der Fehlerbericht „${name}“ wurde heruntergeladen.`,
@@ -78,7 +79,8 @@ function JobContent({ job }: { job: ImportJobOut }) {
         {job.status === "committed" && <CommittedNotice job={job} />}
         {job.status === "discarded" && (
           <Notice title="Dieser Import wurde verworfen">
-            Der Datenbestand blieb unverändert. Die Dateien können Sie erneut hochladen.
+            Der Datenbestand blieb unverändert. Die eingelesenen Zeilen und ihr Fehlerbericht wurden gelöscht. Die Dateien
+            können Sie erneut hochladen.
           </Notice>
         )}
         {job.status === "invalid" && (
@@ -249,14 +251,16 @@ function FileCard({ job, file, editable }: { job: ImportJobOut; file: ImportFile
           </p>
         )}
         <div className="mt-3 flex flex-wrap gap-2">
-          <Button
-            size="sm"
-            aria-expanded={showRows}
-            aria-label={`Zeilen von ${file.filename} ${showRows ? "ausblenden" : "anzeigen"}`}
-            onClick={() => setShowRows(!showRows)}
-          >
-            {showRows ? "Zeilen ausblenden" : "Zeilen anzeigen"}
-          </Button>
+          {job.status !== "discarded" && (
+            <Button
+              size="sm"
+              aria-expanded={showRows}
+              aria-label={`Zeilen von ${file.filename} ${showRows ? "ausblenden" : "anzeigen"}`}
+              onClick={() => setShowRows(!showRows)}
+            >
+              {showRows ? "Zeilen ausblenden" : "Zeilen anzeigen"}
+            </Button>
+          )}
           {editable && file.source_columns.length > 0 && (
             <Button
               size="sm"
@@ -269,7 +273,7 @@ function FileCard({ job, file, editable }: { job: ImportJobOut; file: ImportFile
           )}
         </div>
       </div>
-      {showRows && <StagedRows importId={job.id} file={file} />}
+      {showRows && job.status !== "discarded" && <StagedRows importId={job.id} file={file} />}
       <Dialog open={mapping} onClose={() => setMapping(false)} title={`Spalten zuordnen: ${file.filename}`} wide>
         <MappingEditor importId={job.id} file={file} onClose={() => setMapping(false)} />
       </Dialog>

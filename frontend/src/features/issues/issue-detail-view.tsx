@@ -12,12 +12,13 @@ import { DetailList, PageHeader, Panel } from "@/components/ui/panel";
 import { QueryView } from "@/components/ui/query-view";
 import { ErrorNotice, Notice } from "@/components/ui/states";
 import { rememberDataset } from "@/features/datasets/dataset-context";
-import { useDirectory, useFieldLabel } from "@/features/datasets/queries";
+import { useFieldLabel } from "@/features/datasets/queries";
 import { Evidence } from "@/features/issues/evidence";
 import { Proposals } from "@/features/issues/proposals";
 import { useIssueDetail, useIssueMutation } from "@/features/issues/queries";
 import { RecordFields } from "@/features/records/record-fields";
 import { useCan, useSession } from "@/features/session/session";
+import { describeEvent } from "@/features/settings/audit-details";
 import { api } from "@/lib/api-client";
 import { formatDate, formatDateTime } from "@/lib/format";
 import {
@@ -80,6 +81,13 @@ function IssueContent({ issue }: { issue: IssueDetail }) {
           )
         }
       />
+      {issue.latest_snapshot_version > issue.snapshot_version && (
+        <Notice tone="warning" className="mb-6" title="Dieser Befund gehört zu einer älteren Version">
+          Er stammt aus Version {issue.snapshot_version}, inzwischen gibt es Version {issue.latest_snapshot_version}.
+          Korrekturen sind nur für die neueste Version möglich. Ob der Fehler dort noch besteht, zeigt eine Prüfung dieser
+          Version.
+        </Notice>
+      )}
       {previous && (
         <Notice className="mb-6" title="Zu diesem Befund gibt es eine frühere Entscheidung">
           In Version {previous.snapshot_version} lautete der Status „{ISSUE_STATUS_LABELS[previous.status]}“
@@ -118,6 +126,16 @@ function IssueContent({ issue }: { issue: IssueDetail }) {
             title="Betroffener Datensatz"
             description="Personenbezogene Angaben sind maskiert."
             flush={issue.record !== null}
+            actions={
+              issue.record && (
+                <LinkButton
+                  size="sm"
+                  href={`/datensaetze/${issue.dataset_id}?version=${issue.snapshot_id}&objekttyp=${issue.entity_type}&suche=${encodeURIComponent(issue.entity_id)}`}
+                >
+                  Unter „Datensätze“ öffnen
+                </LinkButton>
+              )
+            }
           >
             {issue.record ? (
               <RecordFields entityType={issue.entity_type} record={issue.record} highlight={issue.field} />
@@ -163,6 +181,7 @@ function IssueContent({ issue }: { issue: IssueDetail }) {
                 at: entry.created_at,
                 actor: entry.actor_name,
                 title: entry.action_label,
+                body: describeEvent(entry, fieldLabel).join("\n"),
               }))}
             />
           </Panel>
@@ -191,7 +210,11 @@ function StatusPanel({ issue }: { issue: IssueDetail }) {
     <Panel title="Status">
       <IssueStatusBadge value={issue.status} />
       {issue.allowed_transitions.length === 0 ? (
-        <p className="mt-3 text-ink-soft">Für Ihre Rolle ist derzeit kein Statuswechsel möglich.</p>
+        <p className="mt-3 text-ink-soft">
+          {issue.proposals.some((proposal) => proposal.status === "proposed")
+            ? "Zuerst muss über den offenen Korrekturvorschlag entschieden werden."
+            : "Für Ihre Rolle ist derzeit kein Statuswechsel möglich."}
+        </p>
       ) : (
         <div className="mt-3 flex flex-col gap-2">
           {issue.allowed_transitions.map((status) => (
@@ -226,7 +249,6 @@ function AssignmentPanel({ issue }: { issue: IssueDetail }) {
   const can = useCan();
   const me = useSession();
   const mayEdit = can("issue:edit");
-  const directory = useDirectory(mayEdit);
   const [userId, setUserId] = useState(issue.assigned_to?.id ?? "");
   const assign = useIssueMutation(
     issue.id,
@@ -246,24 +268,22 @@ function AssignmentPanel({ issue }: { issue: IssueDetail }) {
     event.preventDefault();
     assign.mutate(userId || null);
   }
-  const error = assign.error ?? directory.error;
   const assigned = issue.assigned_to;
-  const former = assigned && directory.data && !directory.data.some((user) => user.id === assigned.id) ? assigned : null;
+  const former = assigned && !issue.assignees.some((user) => user.id === assigned.id) ? assigned : null;
 
   return (
     <Panel title="Zuweisung">
       <form onSubmit={submit} className="space-y-3">
-        <Field label="Zugewiesen an">
+        <Field label="Zugewiesen an" hint="Zur Wahl stehen Personen mit passender Rolle und Zugriff.">
           {(control) => (
             <Select
               {...control}
               value={userId}
-              disabled={!directory.data}
               onChange={(event) => setUserId(event.target.value)}
             >
               <option value="">Niemand</option>
-              {former && <option value={former.id}>{former.display_name} (nicht mehr aktiv)</option>}
-              {(directory.data ?? []).map((user) => (
+              {former && <option value={former.id}>{former.display_name} (kein Zugriff mehr)</option>}
+              {issue.assignees.map((user) => (
                 <option key={user.id} value={user.id}>
                   {user.display_name}
                   {user.id === me.id ? " (ich)" : ""}
@@ -272,7 +292,7 @@ function AssignmentPanel({ issue }: { issue: IssueDetail }) {
             </Select>
           )}
         </Field>
-        {error && <ErrorNotice error={error} />}
+        {assign.error && <ErrorNotice error={assign.error} />}
         <Button type="submit" pending={assign.isPending} disabled={userId === (issue.assigned_to?.id ?? "")}>
           Zuweisung speichern
         </Button>

@@ -44,7 +44,9 @@ Jede Regel hat mindestens einen Fall mit Befund, einen ohne Befund und einen Gre
 | Dublette entscheiden | Data Steward | Status geändert, nichts zusammengeführt |
 | Korrektur vorschlagen | Data Steward | eigene Freigabe wird nicht angeboten |
 | Korrektur freigeben | Fachprüfung | Vorschlag freigegeben |
+| Datensatz ohne Befund ändern und freigeben | Data Steward, Fachprüfung | neuer Wert nur in der neuen Version |
 | Bereinigte Version erstellen und prüfen | Data Steward, SAP-Beratung | Befund ist verschwunden |
+| Freigegebenen Bestand ansehen | Mitarbeiter | kein Knopf zum Ändern, Löschen oder Erstellen |
 | Bericht herunterladen | SAP-Beratung | Datei vorhanden |
 
 ## 6. Abnahme

@@ -19,28 +19,38 @@ from sqlalchemy.orm import Session
 from api_factories import make_dataset, make_issue, make_proposal, make_run
 from conftest import PASSWORD, ApiClient
 
-ADMIN, CONSULTANT, STEWARD, REVIEWER, AUDITOR = (
+ADMIN, CONSULTANT, STEWARD, REVIEWER, AUDITOR, EMPLOYEE = (
     Role.ADMIN,
     Role.SAP_CONSULTANT,
     Role.DATA_STEWARD,
     Role.REVIEWER,
     Role.AUDITOR,
+    Role.EMPLOYEE,
 )
-EVERYONE = {ADMIN, CONSULTANT, STEWARD, REVIEWER, AUDITOR}
-ALL_BUT_AUDITOR = EVERYONE - {AUDITOR}
+EVERYONE = {ADMIN, CONSULTANT, STEWARD, REVIEWER, AUDITOR, EMPLOYEE}
+WORKERS = EVERYONE - {AUDITOR, EMPLOYEE}
 IMPORTERS = {ADMIN, CONSULTANT, STEWARD}
+LEADS = {ADMIN, CONSULTANT}
 ID = str(uuid.UUID(int=7))  # exists nowhere, so allowed calls change nothing
 USER = {"username": "neu", "display_name": "Neu", "role": "auditor", "password": PASSWORD}
 PROFILE = {"code": "neu", "name_de": "Neu", "configuration": {}}
+CHANGE = {
+    "snapshot_id": ID,
+    "entity_type": "business_partners",
+    "entity_id": "BP-1",
+    "field": "city",
+    "new_value": "x",
+    "reason": "x",
+}
 
 Case = tuple[str, str, set[Role], dict[str, Any]]
 MATRIX: list[Case] = [
-    ("GET", "/users", {ADMIN}, {}),
-    ("POST", "/users", {ADMIN}, {"json": USER}),
-    ("PATCH", "/users/{id}", {ADMIN}, {"json": {}}),
-    ("DELETE", "/datasets/{id}", {ADMIN}, {}),
+    ("GET", "/users", LEADS, {}),
+    ("POST", "/users", LEADS, {"json": USER}),
+    ("PATCH", "/users/{id}", LEADS, {"json": {}}),
+    ("DELETE", "/datasets/{id}", LEADS, {}),
     ("PUT", "/datasets/{id}/access", EVERYONE, {"json": {"user_ids": []}}),  # then: owner or admin only
-    ("POST", "/datasets/{id}/corrections/apply", {ADMIN, STEWARD}, {"json": {"snapshot_id": ID}}),
+    ("POST", "/datasets/{id}/corrections/apply", {ADMIN, CONSULTANT, STEWARD}, {"json": {"snapshot_id": ID}}),
     (
         "POST",
         "/imports",
@@ -56,36 +66,43 @@ MATRIX: list[Case] = [
     ),
     ("POST", "/imports/{id}/commit", IMPORTERS, {"json": {}}),
     ("POST", "/imports/{id}/discard", IMPORTERS, {}),
-    ("PATCH", "/rules/{id}", {ADMIN}, {"json": {}}),
-    ("POST", "/profiles", {ADMIN, CONSULTANT}, {"json": PROFILE}),
-    ("PATCH", "/profiles/{id}", {ADMIN, CONSULTANT}, {"json": {}}),
-    ("POST", "/assessments", {ADMIN, CONSULTANT}, {"json": {"snapshot_id": ID, "profile_id": ID}}),
-    ("POST", "/quality/issues/{id}/transition", ALL_BUT_AUDITOR, {"json": {"status": "in_review"}}),
-    ("PUT", "/quality/issues/{id}/assignee", ALL_BUT_AUDITOR, {"json": {"user_id": None}}),
-    ("POST", "/quality/issues/{id}/comments", ALL_BUT_AUDITOR, {"json": {"body": "x"}}),
+    ("PATCH", "/rules/{id}", LEADS, {"json": {}}),
+    ("POST", "/profiles", LEADS, {"json": PROFILE}),
+    ("PATCH", "/profiles/{id}", LEADS, {"json": {}}),
+    ("POST", "/assessments", LEADS, {"json": {"snapshot_id": ID, "profile_id": ID}}),
+    ("POST", "/quality/issues/{id}/transition", WORKERS, {"json": {"status": "in_review"}}),
+    ("PUT", "/quality/issues/{id}/assignee", WORKERS, {"json": {"user_id": None}}),
+    ("POST", "/quality/issues/{id}/comments", WORKERS, {"json": {"body": "x"}}),
     (
         "POST",
         "/quality/issues/{id}/proposals",
-        {ADMIN, STEWARD},
+        {ADMIN, CONSULTANT, STEWARD},
         {"json": {"field": "city", "new_value": "x", "reason": "x"}},
     ),
-    ("POST", "/quality/proposals/{id}/decision", {ADMIN, REVIEWER}, {"json": {"decision": "approved"}}),
-    ("POST", "/duplicates/{id}/review", {ADMIN, STEWARD, REVIEWER}, {"json": {"status": "in_review"}}),
-    ("PATCH", "/migration/mappings/{id}", {ADMIN, CONSULTANT}, {"json": {}}),
+    ("GET", f"/quality/proposals?dataset_id={ID}", EVERYONE, {}),
+    ("POST", "/quality/proposals", {ADMIN, CONSULTANT, STEWARD}, {"json": CHANGE}),
+    (
+        "POST",
+        "/quality/proposals/{id}/decision",
+        {ADMIN, CONSULTANT, REVIEWER},
+        {"json": {"decision": "approved"}},
+    ),
+    ("POST", "/duplicates/{id}/review", WORKERS, {"json": {"status": "in_review"}}),
+    ("PATCH", "/migration/mappings/{id}", LEADS, {"json": {}}),
     (
         "POST",
         "/reports/generate",
-        ALL_BUT_AUDITOR,
+        WORKERS,
         {"json": {"report_type": "issues_report", "report_format": "csv", "run_id": ID}},
     ),
-    ("DELETE", "/reports/{id}", ALL_BUT_AUDITOR, {}),
+    ("DELETE", "/reports/{id}", WORKERS, {}),
     ("GET", "/reports/{id}/download", EVERYONE, {}),
-    ("GET", "/ai/status", ALL_BUT_AUDITOR, {}),
-    ("GET", f"/ai/priorities?run_id={ID}", ALL_BUT_AUDITOR, {}),
-    ("POST", "/ai/explain-issue", ALL_BUT_AUDITOR, {"json": {"issue_id": ID}}),
-    ("POST", "/ai/summarize", ALL_BUT_AUDITOR, {"json": {"run_id": ID}}),
-    ("POST", "/ai/ticket-draft", ALL_BUT_AUDITOR, {"json": {"issue_id": ID}}),
-    ("GET", "/audit", {ADMIN, AUDITOR}, {}),
+    ("GET", "/ai/status", WORKERS, {}),
+    ("GET", f"/ai/priorities?run_id={ID}", WORKERS, {}),
+    ("POST", "/ai/explain-issue", WORKERS, {"json": {"issue_id": ID}}),
+    ("POST", "/ai/summarize", WORKERS, {"json": {"run_id": ID}}),
+    ("POST", "/ai/ticket-draft", WORKERS, {"json": {"issue_id": ID}}),
+    ("GET", "/audit", {ADMIN, CONSULTANT, AUDITOR}, {}),
     # Readable for every role; what is visible is decided per data set (test_isolation.py).
     ("GET", "/users/directory", EVERYONE, {}),
     ("GET", "/catalog", EVERYONE, {}),
@@ -155,6 +172,7 @@ def test_unmasking_personal_data(client_for: Callable[..., ApiClient], db: Sessi
     assert {r for r, c in clients.items() if c.get(url).status_code == 200} == EVERYONE
     assert {r for r, c in clients.items() if c.get(f"{url}&unmask=true").status_code == 200} == {
         ADMIN,
+        CONSULTANT,
         STEWARD,
         REVIEWER,
     }
@@ -163,16 +181,16 @@ def test_unmasking_personal_data(client_for: Callable[..., ApiClient], db: Sessi
 @pytest.mark.parametrize(
     ("current", "target", "allowed"),
     [
-        (IssueStatus.OPEN, "in_review", ALL_BUT_AUDITOR),
-        (IssueStatus.IN_REVIEW, "approved", {ADMIN, REVIEWER}),
-        (IssueStatus.IN_REVIEW, "rejected", {ADMIN, REVIEWER}),
-        (IssueStatus.IN_REVIEW, "false_positive", {ADMIN, REVIEWER}),
-        (IssueStatus.IN_REVIEW, "waived", {ADMIN, REVIEWER}),
-        (IssueStatus.APPROVED, "resolved", {ADMIN, STEWARD}),
-        (IssueStatus.APPROVED, "in_review", {ADMIN, REVIEWER}),
-        (IssueStatus.REJECTED, "in_review", ALL_BUT_AUDITOR),
-        (IssueStatus.FALSE_POSITIVE, "in_review", {ADMIN, REVIEWER}),
-        (IssueStatus.WAIVED, "in_review", {ADMIN, REVIEWER}),
+        (IssueStatus.OPEN, "in_review", WORKERS),
+        (IssueStatus.IN_REVIEW, "approved", {ADMIN, CONSULTANT, REVIEWER}),
+        (IssueStatus.IN_REVIEW, "rejected", {ADMIN, CONSULTANT, REVIEWER}),
+        (IssueStatus.IN_REVIEW, "false_positive", {ADMIN, CONSULTANT, REVIEWER}),
+        (IssueStatus.IN_REVIEW, "waived", {ADMIN, CONSULTANT, REVIEWER}),
+        (IssueStatus.APPROVED, "resolved", {ADMIN, CONSULTANT, STEWARD}),
+        (IssueStatus.APPROVED, "in_review", {ADMIN, CONSULTANT, REVIEWER}),
+        (IssueStatus.REJECTED, "in_review", WORKERS),
+        (IssueStatus.FALSE_POSITIVE, "in_review", {ADMIN, CONSULTANT, REVIEWER}),
+        (IssueStatus.WAIVED, "in_review", {ADMIN, CONSULTANT, REVIEWER}),
     ],
 )
 def test_who_may_change_an_issue(
@@ -202,7 +220,7 @@ def test_dataset_owner_role_does_not_extend_permissions(
     client_for: Callable[..., ApiClient], db: Session
 ) -> None:
     """Owning a data set makes it visible, but does not add rights a role does not have."""
-    client = client_for(CONSULTANT)
+    client = client_for(EMPLOYEE)
     owner = db.scalars(select(User)).one()
     dataset, snapshot = make_dataset(db, owner)
     issue = make_issue(db, make_run(db, snapshot), status=IssueStatus.IN_REVIEW)

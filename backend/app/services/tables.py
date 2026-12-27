@@ -33,6 +33,15 @@ def _plain(value: Any) -> Any:
     return value.isoformat() if isinstance(value, date) else value
 
 
+def _csv_value(value: Any) -> Any:
+    """Yes/no and decimal comma as in the application; dates stay ISO so that they sort."""
+    if isinstance(value, bool):
+        return "Ja" if value else "Nein"
+    if isinstance(value, float):
+        return str(value).replace(".", ",")
+    return _plain(value)
+
+
 def to_csv(table: Table, *, notice: bool = True) -> bytes:
     """Semicolon and BOM: opens correctly in a German Excel."""
     buffer = io.StringIO()
@@ -40,7 +49,7 @@ def to_csv(table: Table, *, notice: bool = True) -> bytes:
     if notice:
         writer.writerow([f"# {EXPORT_NOTICE}"])
     writer.writerow([escape_cell(h) for h in table.headers])
-    writer.writerows([escape_cell(_plain(v)) for v in row] for row in table.rows)
+    writer.writerows([escape_cell(_csv_value(v)) for v in row] for row in table.rows)
     return buffer.getvalue().encode("utf-8-sig")
 
 
@@ -52,6 +61,8 @@ def to_xlsx(tables: Sequence[Table], info: Sequence[tuple[str, Any]]) -> bytes:
         sheet = workbook.create_sheet(name[:31])
 
         def cell(value: Any, *, strong: bool = False) -> Any:
+            if isinstance(value, bool):
+                value = _csv_value(value)
             if isinstance(value, str):
                 value = ILLEGAL_CHARACTERS_RE.sub("", escape_cell(value))
             made = WriteOnlyCell(sheet, value=value)
@@ -102,7 +113,7 @@ th{font-weight:600}td.n{text-align:right}
 """
 
 
-def _format_de(value: Any) -> str:
+def format_de(value: Any) -> str:
     if value is None:
         return "–"
     if isinstance(value, bool):
@@ -116,7 +127,7 @@ def _format_de(value: Any) -> str:
 
 def to_html(title: str, lead: str, info: Sequence[tuple[str, Any]], tables: Sequence[Table]) -> bytes:
     def e(value: Any) -> str:
-        return html.escape(_format_de(value))
+        return html.escape(format_de(value))
 
     def td(value: Any) -> str:
         number = isinstance(value, int | float) and not isinstance(value, bool)

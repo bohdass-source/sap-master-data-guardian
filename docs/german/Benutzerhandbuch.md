@@ -5,25 +5,31 @@ Für Personen, die mit der Oberfläche arbeiten. Start und Betrieb beschreibt di
 ## 1. Anmelden
 
 Öffnen Sie <http://localhost:3000> und melden Sie sich an. In der lokalen Demo heißen die Konten `admin`, `consultant`, `steward`,
-`reviewer` und `auditor`. Das Kennwort steht als `DEMO_PASSWORD` in Ihrer Datei `.env`. Nach fünf falschen Versuchen ist ein Konto
+`reviewer`, `auditor` und `employee`. Das Kennwort steht als `DEMO_PASSWORD` in Ihrer Datei `.env`. Nach fünf falschen Versuchen ist ein Konto
 15 Minuten gesperrt.
 
 Oben wählen Sie den **Datenbestand**. Alle Seiten beziehen sich auf diese Auswahl.
 
 ## 2. Wer darf was?
 
-| Aufgabe | Administration | SAP-Beratung | Data Steward | Fachprüfung | Revision |
+| Aufgabe | Administration, SAP-Beratung | Data Steward | Fachprüfung | Revision | Mitarbeiter (Lesezugriff) |
 | --- | :-: | :-: | :-: | :-: | :-: |
-| Daten importieren | ja | ja | ja | – | – |
-| Prüfung starten, Profil und Mapping ändern | ja | ja | – | – | – |
-| Befunde kommentieren und zuweisen | ja | ja | ja | ja | – |
-| Korrektur vorschlagen, bereinigte Version erstellen | ja | – | ja | – | – |
-| Vorschläge und Befunde entscheiden | ja | – | – | ja | – |
-| Dubletten entscheiden | ja | – | ja | ja | – |
-| Protokoll aller Benutzer lesen | ja | – | – | – | ja |
+| Freigegebene Datenbestände, Befunde und Berichte ansehen | ja | ja | ja | ja | ja |
+| Alle Datenbestände sehen, auch ohne Freigabe | ja | – | – | ja | – |
+| Personenbezogene Daten einblenden | ja | ja | ja | – | – |
+| Daten importieren | ja | ja | – | – | – |
+| Datensätze ändern, Korrektur vorschlagen, bereinigte Version erstellen | ja | ja | – | – | – |
+| Vorschläge und Befunde entscheiden | ja | – | ja | – | – |
+| Dubletten entscheiden | ja | ja | ja | – | – |
+| Befunde kommentieren und zuweisen, Berichte erstellen, KI-Assistent | ja | ja | ja | – | – |
+| Prüfung starten, Profil und Mapping ändern | ja | – | – | – | – |
+| Benutzer und Regeln verwalten, Datenbestand löschen | ja | – | – | – | – |
+| Protokoll aller Benutzer lesen | ja | – | – | ja | – |
 
-Fehlt ein Knopf, hat Ihre Rolle das Recht nicht. Einen Datenbestand sehen Sie nur, wenn er Ihnen gehört oder freigegeben wurde.
-Administration und Revision sehen alle.
+Administration und SAP-Beratung haben dieselben Rechte. Für alle gilt das Vier-Augen-Prinzip: Niemand gibt den eigenen Vorschlag frei.
+
+Fehlt ein Knopf, hat Ihre Rolle das Recht nicht. Den Zugriff auf einen Datenbestand vergibt unter **Datensätze → Zugriff verwalten**, wer
+ihn importiert hat, die SAP-Beratung oder die Administration.
 
 ## 3. Daten importieren
 
@@ -58,12 +64,23 @@ Zusammengeführt wird nichts. Das geschieht im führenden System.
 1. Öffnen Sie **Fehlerbearbeitung** und wählen Sie einen Befund.
 2. Lesen Sie Nachweis und Hinweise zur Regel. Weisen Sie den Befund bei Bedarf zu.
 3. Klicken Sie auf **Korrektur vorschlagen**, wählen Sie das Feld, geben Sie den neuen Wert und eine Begründung ein.
-4. Eine andere Person mit der Rolle Fachprüfung gibt den Vorschlag frei oder lehnt ihn ab.
+4. Eine andere Person mit dem Recht zur Entscheidung gibt den Vorschlag frei oder lehnt ihn ab.
 5. Klicken Sie auf **Bereinigte Version erstellen**. Alle freigegebenen Vorschläge fließen in eine neue Version ein.
 6. Lassen Sie die neue Version prüfen. Erst dann ist belegt, dass der Fehler behoben ist.
 
 Ist etwas kein Fehler oder wird bewusst hingenommen, entscheidet die Fachprüfung **Als kein Fehler einstufen** oder
-**Abweichung akzeptieren**.
+**Abweichung akzeptieren**. Gibt es schon einen Vorschlag, muss zuerst über ihn entschieden werden.
+
+### Einen beliebigen Datensatz ändern
+
+1. Öffnen Sie **Datensätze** und wählen Sie die neueste Version und den Objekttyp.
+2. Klicken Sie in der Zeile auf **Ändern**, wählen Sie das Feld, geben Sie den neuen Wert und eine Begründung ein.
+3. Eine andere Person gibt die Änderung unter **Fehlerbearbeitung → Änderungsvorschläge** frei. Dort stehen auch die Vorschläge zu
+   Befunden. Eine Freigabe ohne Befund lässt sich zurücknehmen, solange die Version noch nicht erstellt ist.
+4. **Bereinigte Version erstellen** übernimmt alle freigegebenen Vorschläge. Die bisherige Version bleibt unverändert wählbar.
+
+Der Schlüssel eines Datensatzes ist nicht änderbar. Neue Datensätze kommen über einen Import. Ein Verweis, zum Beispiel auf einen
+Geschäftspartner, muss auf einen vorhandenen Datensatz zeigen.
 
 ## 7. Migrationsbereitschaft
 
@@ -89,4 +106,5 @@ Der Datenexport ist keine zertifizierte SAP-Vorlage.
 | Die Prüfung bleibt „In Warteschlange“. | Der Worker läuft nicht. Bitte die Administration informieren. |
 | Der Import meldet einen Dateifehler. | Die Meldung nennt die Ursache, zum Beispiel doppelte Spalten, Makros oder ein leeres Blatt. |
 | Ein Vorschlag lässt sich nicht freigeben. | Sie haben ihn selbst erstellt, oder es gibt inzwischen eine neuere Version. |
-| Ein Datenbestand fehlt in der Auswahl. | Der Eigentümer muss Ihnen Zugriff geben. |
+| Ein Datenbestand fehlt in der Auswahl. | Er wurde gelöscht, oder Ihnen fehlt der Zugriff. |
+| Der Knopf **Ändern** fehlt. | Ihre Rolle darf nichts ändern, oder es ist eine ältere Version gewählt. |

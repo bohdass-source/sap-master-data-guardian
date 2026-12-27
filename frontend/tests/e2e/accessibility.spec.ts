@@ -10,10 +10,12 @@ const PAGES = [
   "/dubletten",
   "/migrationsbereitschaft",
   "/fehlerbearbeitung",
+  "/fehlerbearbeitung?ansicht=vorschlaege",
   "/ki-assistent",
   "/berichte",
   "/einstellungen",
   "/einstellungen?ansicht=regeln",
+  "/einstellungen?ansicht=protokoll",
 ];
 
 async function expectAccessible(page: Page): Promise<void> {
