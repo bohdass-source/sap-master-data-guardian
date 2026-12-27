@@ -6,17 +6,17 @@ Version 0.1.0, state of 27 December 2026. Results are listed only when the check
 
 | Check | Result |
 | --- | --- |
-| Backend tests with PostgreSQL 16 (`pytest --cov=app`) | 1048 passed, coverage 97 % |
+| Backend tests with PostgreSQL 16 (`pytest --cov=app`) | 1051 passed, coverage 97 % |
 | Ruff lint and format, mypy | no findings, 132 source files typed |
 | Models against migration (`alembic check`) | no difference |
 | Demo data and rule documentation up to date (`--check`) | yes |
-| `scripts/seed_demo.py` against the Docker stack | 264 of 264 findings, 17 of 17 duplicate pairs, nothing additional |
+| `scripts/seed_demo.py` against the Docker stack | 265 of 265 findings, 17 of 17 duplicate pairs, nothing additional |
 | Generator and rules with 62 different seeds | nothing missing, nothing additional |
 | ESLint, TypeScript, production build of the frontend | no errors |
 | Playwright against the Docker stack, desktop and smartphone, with axe | 15 passed |
 | Live rights check: 58 API calls with real objects for each of the six roles, without login and without CSRF token | 433 requests, no deviation from the expected matrix |
 | Automatic click-through of all pages for each of the six roles | 1780 clicks, no failed request, no console error; repeated table rows were sampled, buttons that finally delete, discard or apply were not part of it |
-| GitHub Actions on Ubuntu, 26 December 2026, before the changes of 27 December | all four jobs passed: 1012 backend tests, 12 browser tests with the Chromium bundled with Playwright, dependency audit, secret scan of the history |
+| GitHub Actions on Ubuntu, 27 December 2026, before the check against the reference documents | all four jobs passed: backend, frontend, browser tests with the Chromium bundled with Playwright, dependency audit and secret scan of the history. Later runs: [Actions](https://github.com/bohdass-source/sap-master-data-guardian/actions) |
 | Start in production mode in a separate Compose project | starts; API docs off; refuses the placeholder key and demo users |
 | `pip-audit`, `npm audit` | no known vulnerabilities on that day |
 | gitleaks on the working directory | only files that Git ignores: the local `.env` and the build output of Next.js |
@@ -71,6 +71,19 @@ important ones:
 
 All were fixed. Two were solved by a clearer text only: switching a rule on or off is logged but not versioned, and free text cannot be
 masked. The changes in the backend have regression tests; in the frontend the main ones have browser tests or were checked once in the browser.
+
+### Check against the reference documents, 27 December 2026
+
+The model, the MaLo-ID check, the notes on migration and the privacy page were compared with SAP's pages on S/4HANA Utilities, IS-U master
+data and the migration cockpit, the MaLo-ID guide published by the Bundesnetzagentur and the text of the GDPR. The entities, their
+references and the check digit agree with the sources. Three rules did not and were corrected (migrations `0003` and `0004`):
+
+- DQ-013 ignored a MaLo-ID that was used again for another Marktlokation in a later period, although an ID is assigned only once.
+- DQ-011 reported one device that is assigned to two installations, although SAP describes this for Marktlokation and Messlokation.
+- DQ-019 reported devices in stock, although SAP creates a device before it is installed.
+
+An independent second pass also corrected statements in the documentation, mainly on [privacy.md](privacy.md). The differences between model and sources that remain are listed under "Simplifications" in
+[sap-domain-model.md](sap-domain-model.md).
 
 ## Known limitations
 

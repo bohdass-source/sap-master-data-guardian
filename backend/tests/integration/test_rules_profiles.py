@@ -12,7 +12,7 @@ from api_factories import make_profile, seed_rule
 from conftest import ApiClient
 
 RULE = "/api/v1/rules/DQ-013"
-CONFIG = {"scope": "dataset", "only_overlapping_validity": True}
+CONFIG = {"scope": "dataset", "only_overlapping_validity": False}
 PROFILES = "/api/v1/profiles"
 ClientFor = Callable[..., ApiClient]
 

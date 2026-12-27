@@ -58,16 +58,16 @@ class TestDQ013MaloUniqueness:
         data[E.MARKET_LOCATION][0]["malo_id"] = "123"
         assert spots("DQ-013", data) == []
 
-    def test_successive_periods_are_allowed_by_default(self) -> None:
+    def test_an_id_is_not_reused_in_a_later_period(self) -> None:
         data = self._twin(valid_from=date(2023, 1, 1))
         data[E.MARKET_LOCATION][0]["valid_to"] = date(2022, 12, 31)
-        assert spots("DQ-013", data) == []
-        assert spots("DQ-013", data, {"only_overlapping_validity": False}) == [("ML2", "malo_id")]
+        assert spots("DQ-013", data) == [("ML2", "malo_id")]
+        assert spots("DQ-013", data, {"only_overlapping_validity": True}) == []
 
     def test_one_shared_day_is_an_overlap(self) -> None:
         data = self._twin(valid_from=date(2022, 12, 31))
         data[E.MARKET_LOCATION][0]["valid_to"] = date(2022, 12, 31)
-        assert spots("DQ-013", data) == [("ML2", "malo_id")]
+        assert spots("DQ-013", data, {"only_overlapping_validity": True}) == [("ML2", "malo_id")]
 
     def test_scope_division_separates_electricity_and_gas(self) -> None:
         data = self._twin(division="GAS")

@@ -33,7 +33,7 @@ Jede Regel hat mindestens einen Fall mit Befund, einen ohne Befund und einen Gre
 | --- | --- | --- | --- |
 | DQ-007 | zwei Verträge mit gemeinsamem Zeitraum | Folgevertrag am nächsten Tag | gleicher Tag als Ende und Beginn |
 | DQ-012 | falsche Prüfziffer | veröffentlichtes Beispiel `41373559241` | Prüfziffer 0 |
-| DQ-013 | gleiche ID zur gleichen Zeit | gleiche ID in getrennten Zeiträumen | offenes Ende |
+| DQ-013 | gleiche ID bei zwei Marktlokationen, auch in getrennten Zeiträumen | verschiedene IDs | Zeitscheiben, wenn die Einstellung sie erlaubt |
 
 ## 5. Systemtest
 

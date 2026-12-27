@@ -73,7 +73,17 @@ Exports carry the label "Prepared Data Quality Export — Not a Certified SAP Mi
    `Requires SAP Consultant Review`;
 3. define value conversions, for example for account categories, divisions and payment terms, from the customizing of the target system;
 4. decide on number ranges and on keeping old keys;
-5. transform the file with the project's own tool and run a test load in a non-production system;
-6. reconcile record counts and samples, and only then plan the productive load.
+5. leave out personal data whose purpose has ended; SAP points out that migrating data that should have been deleted can be unlawful
+   processing ([source 6](sap-integration.md#sources));
+6. transform the file with the project's own tool and run a test load in a non-production system;
+7. reconcile record counts and samples, and only then plan the productive load.
+
+If the project uses the SAP S/4HANA migration cockpit with staging tables, SAP describes this order: create a project in a test system and
+select migration objects, fill and prepare the staging tables, complete the mapping tasks, simulate (optional, writes nothing to the
+target), migrate, correct errors with correction files
+([The Migration Process](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/29193bf0ebdd4583930b2176cb993268/c67e14ff693e423aae2b96d9f3b0fc91.html),
+[Simulating the Migration](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/29193bf0ebdd4583930b2176cb993268/0ee46d72aa734da6ba5d9285da4d7148.html)).
+This application covers only the work before that: it finds and corrects defects in the source data. Its mapping status is a note for the
+project and is not connected to the mapping tasks of the cockpit.
 
 The built-in mapping is an example. No entry is marked as validated for a real system.

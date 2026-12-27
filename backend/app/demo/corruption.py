@@ -627,15 +627,18 @@ def _malo_ids(inj: Injector) -> None:
         row["valid_to"] = change_date
     for row in (new.malo, new.location_assignment, new.pod_assignment):
         row["valid_from"] = change_date + DAY
-    new.malo.update(malo_id=old.malo["malo_id"], changed_on=date(2024, 7, 15))
-    inj.control(
-        "DQ-013",
-        "malo_id_successive",
-        "Gleiche Marktlokations-ID in zwei aufeinanderfolgenden Zeiträumen.",
-        E.MARKET_LOCATION,
-        old.malo,
-        new.malo,
+    new.malo["changed_on"] = date(2024, 7, 15)
+    defect = inj.set(
+        new,
+        "malo",
+        "malo_id",
+        old.malo["malo_id"],
+        "reused_malo_id",
+        "Marktlokations-ID einer beendeten Marktlokation erneut vergeben",
     )
+    # As above, the record with the smallest key is not the one that is reported.
+    reported = max(old, new, key=lambda c: str(c.malo["malo_key"]))
+    inj.expect_part("DQ-013", reported, "malo", "malo_id", defect)
 
 
 def _missing_assignments(inj: Injector) -> None:

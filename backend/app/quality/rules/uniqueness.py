@@ -72,7 +72,9 @@ def check_duplicate_partners(ctx: RuleContext) -> Iterator[Finding]:
 
 class MaloUniquenessConfig(RuleConfig):
     scope: Literal["dataset", "division"] = "dataset"
-    only_overlapping_validity: bool = True
+    # A MaLo-ID is assigned once and permanently (BDEW guide 1.0, chapters 3.1 and 3.2). Set this to
+    # true if the source delivers time slices of one Marktlokation as separate records.
+    only_overlapping_validity: bool = False
 
 
 def check_malo_uniqueness(ctx: RuleContext) -> Iterator[Finding]:
@@ -125,11 +127,13 @@ SPECS = (
         severity=Severity.HIGH,
         entity_types=[E.MARKET_LOCATION],
         description_de="Meldet Marktlokationen, deren formal gültige Marktlokations-ID bei mehreren "
-        "Datensätzen vorkommt. Standardmäßig zählen nur Datensätze mit überlappender Gültigkeit. Der "
-        "Datensatz mit dem kleinsten Schlüssel wird nicht gemeldet; das ist keine Aussage darüber, "
-        "welcher Datensatz richtig ist.",
+        "Datensätzen vorkommt. Eine ID wird nur einmal und dauerhaft vergeben, deshalb zählen auch "
+        "getrennte Zeiträume. Führt der Bestand Zeitscheiben derselben Marktlokation als eigene "
+        "Datensätze, lässt sich die Prüfung auf überlappende Gültigkeit beschränken. Der Datensatz mit "
+        "dem kleinsten Schlüssel wird nicht gemeldet; das ist keine Aussage darüber, welcher Datensatz "
+        "richtig ist.",
         guidance_de="Richtige Zuordnung der ID mit dem Netzbetreiber klären und die übrigen Datensätze "
-        "berichtigen oder zeitlich abgrenzen.",
+        "berichtigen.",
         check=check_malo_uniqueness,
         config_model=MaloUniquenessConfig,
     ),

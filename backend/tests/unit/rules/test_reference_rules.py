@@ -57,6 +57,15 @@ class TestDQ019OtherReferences:
         melo = {"market_object_type": "MELO", "market_object_key": "MT1"}
         assert spots("DQ-019", chain(pod_assignments=melo)) == []
 
+    def test_device_in_stock_is_not_an_orphan(self) -> None:
+        data = chain()
+        another(data, E.DEVICE, device_number="D2", device_location_number=None, installation_number=" ")
+        assert spots("DQ-019", data) == []
+        assert spots("DQ-019", data, {"allow_uninstalled_devices": False}) == [
+            ("D2", "device_location_number"),
+            ("D2", "installation_number"),
+        ]
+
     def test_without_type_only_the_type_is_reported(self) -> None:
         assert spots("DQ-019", chain(pod_assignments={"market_object_type": None})) == [
             ("PA1", "market_object_type")

@@ -24,7 +24,8 @@ def purge(session: Session, settings: Settings, *, older_than_days: int, execute
     """Remove data sets that were deleted more than `older_than_days` ago with everything that
     belongs to them, reports beyond REPORT_RETENTION_DAYS and expired sessions.
 
-    Audit events and review decisions stay: they are append-only and hold no master data values.
+    Audit events and review decisions stay: they are append-only. They name
+    users, and a decision holds the reason as free text.
     """
     now = utcnow()
     datasets = session.scalars(

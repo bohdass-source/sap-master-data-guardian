@@ -323,6 +323,7 @@ def test_discard_removes_the_staged_rows(steward: TestClient, db: Session) -> No
     assert count(db, SourceRecord) == 2
     body = steward.post(f"{URL}/{job['id']}/discard").json()
     assert body["status"] == "discarded"
+    assert body["files"][0]["source_columns"] == [], "a file without header line shows data here"
     assert count(db, SourceRecord) == 0
     commit(steward, job, status=409)
     assert actions(db)[-1] == "import.discarded"

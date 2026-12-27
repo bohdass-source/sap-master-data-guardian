@@ -76,7 +76,7 @@ independent. Result of `scripts/seed_demo.py` against the running stack (seed 20
 | DQ-010 | Anlage: gültige Referenz auf Verbrauchsstelle | 7 | 7 |
 | DQ-011 | Widersprüche bei Geräten | 12 | 12 |
 | DQ-012 | Format und Prüfziffer der Marktlokations-ID | 10 | 10 |
-| DQ-013 | Eindeutige Marktlokations-ID | 6 | 6 |
+| DQ-013 | Eindeutige Marktlokations-ID | 7 | 7 |
 | DQ-014 | Zuordnung von Markt- und Messlokationen | 18 | 18 |
 | DQ-015 | Widersprüchliche Sparten | 22 | 22 |
 | DQ-016 | Vollständige Adressen | 16 | 16 |
@@ -84,7 +84,7 @@ independent. Result of `scripts/seed_demo.py` against the running stack (seed 20
 | DQ-018 | Gültigkeitszeiträume | 18 | 18 |
 | DQ-019 | Verwaiste und isolierte Datensätze | 56 | 56 |
 | DQ-020 | Pflichtfelder des Migrationsprofils | 18 | 18 |
-| **Total** | | **264** | **264** |
+| **Total** | | **265** | **265** |
 
 No finding was missing and none was additional. All 17 expected duplicate pairs were found. DQ-021 (outdated records) is not active in the
 profile of the demo and is covered by unit tests.
@@ -92,13 +92,13 @@ profile of the demo and is covered by unit tests.
 | Metric | Value |
 | --- | ---: |
 | Records | 6,859 |
-| Records with at least one finding | 249 |
-| Blocking findings | 50 |
+| Faulty records (possible duplicates, DQ-002, are not counted) | 250 |
+| Blocking findings | 51 |
 | Completeness of required fields | 99.71 % |
-| Readiness score | 98.67 of 100 |
+| Readiness score | 98.66 of 100 |
 | Status | Nacharbeit erforderlich (remediation required) |
 
-The status shows why the score alone is not enough: 98.67 points, but 50 blocking findings. The match proves that rules and generator
+The status shows why the score alone is not enough: 98.66 points, but 51 blocking findings. The match proves that rules and generator
 agree on synthetic data. It says nothing about the hit rate on real data.
 
 ## Architecture

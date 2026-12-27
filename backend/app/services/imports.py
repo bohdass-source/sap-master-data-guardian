@@ -401,6 +401,8 @@ def discard_import(session: Session, user: User, job_id: uuid.UUID) -> ImportJob
     files = _locked(session, job)
     _require_open(job)
     session.execute(delete(SourceRecord).where(SourceRecord.file_id.in_([f.id for f in files])))
+    for file in files:  # without a header line the first record became the column names
+        file.source_columns, file.column_mapping = [], {}
     job.status = ImportStatus.DISCARDED
     job.finished_at = utcnow()
     audit.record(session, user, "import.discarded", "import", job.id, dataset_id=job.dataset_id)

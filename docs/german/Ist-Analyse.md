@@ -35,13 +35,13 @@ flowchart LR
 ## 4. Datenlage der Demo
 
 Der Testbestand enthält 6.859 Datensätze in 13 Gruppen. Er ist aus einem fehlerfreien Bestand entstanden, in den Fehler gezielt eingebaut
-wurden. Das Manifest nennt 264 erwartete Befunde und 17 Dublettenpaare.
+wurden. Das Manifest nennt 265 erwartete Befunde und 17 Dublettenpaare.
 
 | Art des Problems | Regeln | Erwartete Befunde |
 | --- | --- | ---: |
 | Fehlende Pflichtangaben und Zuordnungen | DQ-001, DQ-014, DQ-016, DQ-017, DQ-020 | 71 |
 | Beziehungen ohne gültiges Ziel, verwaiste Datensätze | DQ-003, DQ-004, DQ-005, DQ-008, DQ-009, DQ-010, DQ-019 | 96 |
-| Mögliche Dubletten und mehrfach vergebene Marktlokations-IDs | DQ-002, DQ-013 | 20 |
+| Mögliche Dubletten und mehrfach vergebene Marktlokations-IDs | DQ-002, DQ-013 | 21 |
 | Fehler in Zeiträumen und Formaten | DQ-006, DQ-012, DQ-018 | 35 |
 | Widersprüche zwischen Objekten | DQ-007, DQ-011, DQ-015 | 42 |
 

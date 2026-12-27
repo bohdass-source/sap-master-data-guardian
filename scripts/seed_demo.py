@@ -131,7 +131,7 @@ def main() -> int:
         metrics = run["metrics"]
         print("\nDatenqualitätsprüfung abgeschlossen")
         print(f"  Datensätze              {metrics['total_records']}")
-        print(f"  davon mit Befund        {metrics['invalid_records']}")
+        print(f"  davon fehlerhaft        {metrics['invalid_records']}")
         print(f"  blockierende Befunde    {metrics['blocking_issues']}")
         print(f"  Vollständigkeit         {metrics['completeness_percent']} %")
         print(f"  Readiness-Score         {run['score']}")

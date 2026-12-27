@@ -32,7 +32,7 @@
   "DQ-010": 7,
   "DQ-011": 12,
   "DQ-012": 10,
-  "DQ-013": 6,
+  "DQ-013": 7,
   "DQ-014": 18,
   "DQ-015": 22,
   "DQ-016": 16,
@@ -1306,6 +1306,18 @@
   },
   {
    "defect_id": "DEF-110",
+   "kind": "reused_malo_id",
+   "description_de": "Marktlokations-ID einer beendeten Marktlokation erneut vergeben",
+   "entity_type": "market_locations",
+   "entity_id": "MALO-0000040",
+   "field": "malo_id",
+   "change": {
+    "action": "set",
+    "value": "50834061132"
+   }
+  },
+  {
+   "defect_id": "DEF-111",
    "kind": "missing_location_assignment",
    "description_de": "Zuordnung zwischen Marktlokation und Messlokation entfernt",
    "entity_type": "location_assignments",
@@ -1316,7 +1328,7 @@
    }
   },
   {
-   "defect_id": "DEF-111",
+   "defect_id": "DEF-112",
    "kind": "missing_location_assignment",
    "description_de": "Zuordnung zwischen Marktlokation und Messlokation entfernt",
    "entity_type": "location_assignments",
@@ -1327,7 +1339,7 @@
    }
   },
   {
-   "defect_id": "DEF-112",
+   "defect_id": "DEF-113",
    "kind": "missing_location_assignment",
    "description_de": "Zuordnung zwischen Marktlokation und Messlokation entfernt",
    "entity_type": "location_assignments",
@@ -1338,7 +1350,7 @@
    }
   },
   {
-   "defect_id": "DEF-113",
+   "defect_id": "DEF-114",
    "kind": "missing_location_assignment",
    "description_de": "Zuordnung zwischen Marktlokation und Messlokation entfernt",
    "entity_type": "location_assignments",
@@ -1349,7 +1361,7 @@
    }
   },
   {
-   "defect_id": "DEF-114",
+   "defect_id": "DEF-115",
    "kind": "assigned_to_wrong_malo",
    "description_de": "Messlokation einer falschen Marktlokation zugeordnet",
    "entity_type": "location_assignments",
@@ -1361,7 +1373,7 @@
    }
   },
   {
-   "defect_id": "DEF-115",
+   "defect_id": "DEF-116",
    "kind": "assigned_to_wrong_malo",
    "description_de": "Messlokation einer falschen Marktlokation zugeordnet",
    "entity_type": "location_assignments",
@@ -1373,7 +1385,7 @@
    }
   },
   {
-   "defect_id": "DEF-116",
+   "defect_id": "DEF-117",
    "kind": "assigned_to_wrong_malo",
    "description_de": "Messlokation einer falschen Marktlokation zugeordnet",
    "entity_type": "location_assignments",
@@ -1385,7 +1397,7 @@
    }
   },
   {
-   "defect_id": "DEF-117",
+   "defect_id": "DEF-118",
    "kind": "unassigned_metering_location",
    "description_de": "Zusätzliche Messlokation ohne Zuordnung zu einer Marktlokation",
    "entity_type": "metering_locations",
@@ -1396,7 +1408,7 @@
    }
   },
   {
-   "defect_id": "DEF-118",
+   "defect_id": "DEF-119",
    "kind": "unassigned_metering_location",
    "description_de": "Zusätzliche Messlokation ohne Zuordnung zu einer Marktlokation",
    "entity_type": "metering_locations",
@@ -1407,7 +1419,7 @@
    }
   },
   {
-   "defect_id": "DEF-119",
+   "defect_id": "DEF-120",
    "kind": "unassigned_metering_location",
    "description_de": "Zusätzliche Messlokation ohne Zuordnung zu einer Marktlokation",
    "entity_type": "metering_locations",
@@ -1418,7 +1430,7 @@
    }
   },
   {
-   "defect_id": "DEF-120",
+   "defect_id": "DEF-121",
    "kind": "division_conflict",
    "description_de": "Falsche Sparte: Vertrag",
    "entity_type": "contracts",
@@ -1430,7 +1442,7 @@
    }
   },
   {
-   "defect_id": "DEF-121",
+   "defect_id": "DEF-122",
    "kind": "division_conflict",
    "description_de": "Falsche Sparte: Gerät / Zähler",
    "entity_type": "devices",
@@ -1442,7 +1454,7 @@
    }
   },
   {
-   "defect_id": "DEF-122",
+   "defect_id": "DEF-123",
    "kind": "division_conflict",
    "description_de": "Falsche Sparte: Zählpunkt (SAP Point of Delivery)",
    "entity_type": "points_of_delivery",
@@ -1454,7 +1466,7 @@
    }
   },
   {
-   "defect_id": "DEF-123",
+   "defect_id": "DEF-124",
    "kind": "division_conflict",
    "description_de": "Falsche Sparte: Messlokation",
    "entity_type": "metering_locations",
@@ -1466,7 +1478,7 @@
    }
   },
   {
-   "defect_id": "DEF-124",
+   "defect_id": "DEF-125",
    "kind": "division_conflict",
    "description_de": "Falsche Sparte: Vertrag",
    "entity_type": "contracts",
@@ -1478,7 +1490,7 @@
    }
   },
   {
-   "defect_id": "DEF-125",
+   "defect_id": "DEF-126",
    "kind": "division_conflict",
    "description_de": "Falsche Sparte: Gerät / Zähler",
    "entity_type": "devices",
@@ -1490,7 +1502,7 @@
    }
   },
   {
-   "defect_id": "DEF-126",
+   "defect_id": "DEF-127",
    "kind": "division_conflict",
    "description_de": "Falsche Sparte: Zählpunkt (SAP Point of Delivery)",
    "entity_type": "points_of_delivery",
@@ -1502,7 +1514,7 @@
    }
   },
   {
-   "defect_id": "DEF-127",
+   "defect_id": "DEF-128",
    "kind": "division_conflict",
    "description_de": "Falsche Sparte: Messlokation",
    "entity_type": "metering_locations",
@@ -1514,7 +1526,7 @@
    }
   },
   {
-   "defect_id": "DEF-128",
+   "defect_id": "DEF-129",
    "kind": "division_conflict",
    "description_de": "Falsche Sparte: Vertrag",
    "entity_type": "contracts",
@@ -1526,7 +1538,7 @@
    }
   },
   {
-   "defect_id": "DEF-129",
+   "defect_id": "DEF-130",
    "kind": "division_conflict",
    "description_de": "Falsche Sparte: Gerät / Zähler",
    "entity_type": "devices",
@@ -1538,7 +1550,7 @@
    }
   },
   {
-   "defect_id": "DEF-130",
+   "defect_id": "DEF-131",
    "kind": "division_conflict",
    "description_de": "Falsche Sparte: Zählpunkt (SAP Point of Delivery)",
    "entity_type": "points_of_delivery",
@@ -1550,7 +1562,7 @@
    }
   },
   {
-   "defect_id": "DEF-131",
+   "defect_id": "DEF-132",
    "kind": "division_conflict",
    "description_de": "Falsche Sparte: Messlokation",
    "entity_type": "metering_locations",
@@ -1562,7 +1574,7 @@
    }
   },
   {
-   "defect_id": "DEF-132",
+   "defect_id": "DEF-133",
    "kind": "division_conflict",
    "description_de": "Falsche Sparte: Marktlokation",
    "entity_type": "market_locations",
@@ -1574,7 +1586,7 @@
    }
   },
   {
-   "defect_id": "DEF-133",
+   "defect_id": "DEF-134",
    "kind": "division_conflict",
    "description_de": "Falsche Sparte: Marktlokation",
    "entity_type": "market_locations",
@@ -1586,7 +1598,7 @@
    }
   },
   {
-   "defect_id": "DEF-134",
+   "defect_id": "DEF-135",
    "kind": "division_conflict",
    "description_de": "Falsche Sparte: Anlage",
    "entity_type": "installations",
@@ -1598,7 +1610,7 @@
    }
   },
   {
-   "defect_id": "DEF-135",
+   "defect_id": "DEF-136",
    "kind": "missing_address_field",
    "description_de": "Straße fehlt",
    "entity_type": "connection_objects",
@@ -1609,7 +1621,7 @@
    }
   },
   {
-   "defect_id": "DEF-136",
+   "defect_id": "DEF-137",
    "kind": "missing_address_field",
    "description_de": "Hausnummer fehlt",
    "entity_type": "connection_objects",
@@ -1620,7 +1632,7 @@
    }
   },
   {
-   "defect_id": "DEF-137",
+   "defect_id": "DEF-138",
    "kind": "missing_address_field",
    "description_de": "Postleitzahl fehlt",
    "entity_type": "connection_objects",
@@ -1631,7 +1643,7 @@
    }
   },
   {
-   "defect_id": "DEF-138",
+   "defect_id": "DEF-139",
    "kind": "missing_address_field",
    "description_de": "Ort fehlt",
    "entity_type": "connection_objects",
@@ -1642,7 +1654,7 @@
    }
   },
   {
-   "defect_id": "DEF-139",
+   "defect_id": "DEF-140",
    "kind": "invalid_postal_code",
    "description_de": "Führende Nullen der Postleitzahl verloren",
    "entity_type": "connection_objects",
@@ -1654,7 +1666,7 @@
    }
   },
   {
-   "defect_id": "DEF-140",
+   "defect_id": "DEF-141",
    "kind": "invalid_postal_code",
    "description_de": "Postleitzahl enthält Buchstaben",
    "entity_type": "connection_objects",
@@ -1666,7 +1678,7 @@
    }
   },
   {
-   "defect_id": "DEF-141",
+   "defect_id": "DEF-142",
    "kind": "address_placeholder",
    "description_de": "Platzhalter statt Straße",
    "entity_type": "connection_objects",
@@ -1677,7 +1689,7 @@
    }
   },
   {
-   "defect_id": "DEF-142",
+   "defect_id": "DEF-143",
    "kind": "address_placeholder",
    "description_de": "Platzhalter statt Ort",
    "entity_type": "connection_objects",
@@ -1689,7 +1701,7 @@
    }
   },
   {
-   "defect_id": "DEF-143",
+   "defect_id": "DEF-144",
    "kind": "missing_address_field",
    "description_de": "Straße fehlt",
    "entity_type": "business_partners",
@@ -1700,7 +1712,7 @@
    }
   },
   {
-   "defect_id": "DEF-144",
+   "defect_id": "DEF-145",
    "kind": "missing_address_field",
    "description_de": "Hausnummer fehlt",
    "entity_type": "business_partners",
@@ -1711,7 +1723,7 @@
    }
   },
   {
-   "defect_id": "DEF-145",
+   "defect_id": "DEF-146",
    "kind": "missing_address_field",
    "description_de": "Postleitzahl fehlt",
    "entity_type": "business_partners",
@@ -1722,7 +1734,7 @@
    }
   },
   {
-   "defect_id": "DEF-146",
+   "defect_id": "DEF-147",
    "kind": "missing_address_field",
    "description_de": "Ort fehlt",
    "entity_type": "business_partners",
@@ -1733,7 +1745,7 @@
    }
   },
   {
-   "defect_id": "DEF-147",
+   "defect_id": "DEF-148",
    "kind": "invalid_postal_code",
    "description_de": "Führende Nullen der Postleitzahl verloren",
    "entity_type": "business_partners",
@@ -1745,7 +1757,7 @@
    }
   },
   {
-   "defect_id": "DEF-148",
+   "defect_id": "DEF-149",
    "kind": "invalid_postal_code",
    "description_de": "Postleitzahl enthält Buchstaben",
    "entity_type": "business_partners",
@@ -1757,7 +1769,7 @@
    }
   },
   {
-   "defect_id": "DEF-149",
+   "defect_id": "DEF-150",
    "kind": "address_placeholder",
    "description_de": "Platzhalter statt Straße",
    "entity_type": "business_partners",
@@ -1768,7 +1780,7 @@
    }
   },
   {
-   "defect_id": "DEF-150",
+   "defect_id": "DEF-151",
    "kind": "address_placeholder",
    "description_de": "Platzhalter statt Ort",
    "entity_type": "business_partners",
@@ -1780,7 +1792,7 @@
    }
   },
   {
-   "defect_id": "DEF-151",
+   "defect_id": "DEF-152",
    "kind": "missing_device_field",
    "description_de": "Serialnummer fehlt",
    "entity_type": "devices",
@@ -1791,7 +1803,7 @@
    }
   },
   {
-   "defect_id": "DEF-152",
+   "defect_id": "DEF-153",
    "kind": "missing_device_field",
    "description_de": "Serialnummer fehlt",
    "entity_type": "devices",
@@ -1802,7 +1814,7 @@
    }
   },
   {
-   "defect_id": "DEF-153",
+   "defect_id": "DEF-154",
    "kind": "missing_device_field",
    "description_de": "Gerätetyp fehlt",
    "entity_type": "devices",
@@ -1813,7 +1825,7 @@
    }
   },
   {
-   "defect_id": "DEF-154",
+   "defect_id": "DEF-155",
    "kind": "missing_device_field",
    "description_de": "Gerätetyp fehlt",
    "entity_type": "devices",
@@ -1824,7 +1836,7 @@
    }
   },
   {
-   "defect_id": "DEF-155",
+   "defect_id": "DEF-156",
    "kind": "missing_device_field",
    "description_de": "Hersteller fehlt",
    "entity_type": "devices",
@@ -1835,7 +1847,7 @@
    }
   },
   {
-   "defect_id": "DEF-156",
+   "defect_id": "DEF-157",
    "kind": "missing_device_field",
    "description_de": "Hersteller fehlt",
    "entity_type": "devices",
@@ -1846,7 +1858,7 @@
    }
   },
   {
-   "defect_id": "DEF-157",
+   "defect_id": "DEF-158",
    "kind": "missing_device_field",
    "description_de": "Anzahl der Zählwerke fehlt",
    "entity_type": "devices",
@@ -1857,7 +1869,7 @@
    }
   },
   {
-   "defect_id": "DEF-158",
+   "defect_id": "DEF-159",
    "kind": "missing_device_field",
    "description_de": "Anzahl der Zählwerke fehlt",
    "entity_type": "devices",
@@ -1868,7 +1880,7 @@
    }
   },
   {
-   "defect_id": "DEF-159",
+   "defect_id": "DEF-160",
    "kind": "missing_device_field",
    "description_de": "Gerätetyp fehlt",
    "entity_type": "devices",
@@ -1879,7 +1891,7 @@
    }
   },
   {
-   "defect_id": "DEF-160",
+   "defect_id": "DEF-161",
    "kind": "missing_device_field",
    "description_de": "Hersteller fehlt",
    "entity_type": "devices",
@@ -1890,7 +1902,7 @@
    }
   },
   {
-   "defect_id": "DEF-161",
+   "defect_id": "DEF-162",
    "kind": "inverted_validity",
    "description_de": "Gültigkeitsende liegt vor dem Beginn",
    "entity_type": "installations",
@@ -1902,7 +1914,7 @@
    }
   },
   {
-   "defect_id": "DEF-162",
+   "defect_id": "DEF-163",
    "kind": "inverted_validity",
    "description_de": "Gültigkeitsende liegt vor dem Beginn",
    "entity_type": "devices",
@@ -1914,7 +1926,7 @@
    }
   },
   {
-   "defect_id": "DEF-163",
+   "defect_id": "DEF-164",
    "kind": "inverted_validity",
    "description_de": "Gültigkeitsende liegt vor dem Beginn",
    "entity_type": "points_of_delivery",
@@ -1926,7 +1938,7 @@
    }
   },
   {
-   "defect_id": "DEF-164",
+   "defect_id": "DEF-165",
    "kind": "inverted_validity",
    "description_de": "Gültigkeitsende liegt vor dem Beginn",
    "entity_type": "market_locations",
@@ -1938,7 +1950,7 @@
    }
   },
   {
-   "defect_id": "DEF-165",
+   "defect_id": "DEF-166",
    "kind": "inverted_validity",
    "description_de": "Gültigkeitsende liegt vor dem Beginn",
    "entity_type": "metering_locations",
@@ -1950,7 +1962,7 @@
    }
   },
   {
-   "defect_id": "DEF-166",
+   "defect_id": "DEF-167",
    "kind": "inverted_validity",
    "description_de": "Gültigkeitsende liegt vor dem Beginn",
    "entity_type": "location_assignments",
@@ -1962,7 +1974,7 @@
    }
   },
   {
-   "defect_id": "DEF-167",
+   "defect_id": "DEF-168",
    "kind": "inverted_validity",
    "description_de": "Gültigkeitsende liegt vor dem Beginn",
    "entity_type": "pod_assignments",
@@ -1974,7 +1986,7 @@
    }
   },
   {
-   "defect_id": "DEF-168",
+   "defect_id": "DEF-169",
    "kind": "outside_parent_validity",
    "description_de": "Vertrag beginnt vor der Anlage",
    "entity_type": "contracts",
@@ -1986,7 +1998,7 @@
    }
   },
   {
-   "defect_id": "DEF-169",
+   "defect_id": "DEF-170",
    "kind": "outside_parent_validity",
    "description_de": "Vertrag beginnt vor der Anlage",
    "entity_type": "contracts",
@@ -1998,7 +2010,7 @@
    }
   },
   {
-   "defect_id": "DEF-170",
+   "defect_id": "DEF-171",
    "kind": "outside_parent_validity",
    "description_de": "Vertrag beginnt vor der Anlage",
    "entity_type": "contracts",
@@ -2010,7 +2022,7 @@
    }
   },
   {
-   "defect_id": "DEF-171",
+   "defect_id": "DEF-172",
    "kind": "outside_parent_validity",
    "description_de": "Vertrag endet nach der Anlage",
    "entity_type": "contracts",
@@ -2022,7 +2034,7 @@
    }
   },
   {
-   "defect_id": "DEF-172",
+   "defect_id": "DEF-173",
    "kind": "outside_parent_validity",
    "description_de": "Vertrag endet nach der Anlage",
    "entity_type": "contracts",
@@ -2034,7 +2046,7 @@
    }
   },
   {
-   "defect_id": "DEF-173",
+   "defect_id": "DEF-174",
    "kind": "outside_parent_validity",
    "description_de": "Vertrag beginnt vor und endet nach der Anlage",
    "entity_type": "contracts",
@@ -2046,7 +2058,7 @@
    }
   },
   {
-   "defect_id": "DEF-174",
+   "defect_id": "DEF-175",
    "kind": "outside_parent_validity",
    "description_de": "Zuordnung beginnt vor der Gültigkeit der Lokation",
    "entity_type": "market_locations",
@@ -2058,7 +2070,7 @@
    }
   },
   {
-   "defect_id": "DEF-175",
+   "defect_id": "DEF-176",
    "kind": "outside_parent_validity",
    "description_de": "Zuordnung beginnt vor der Gültigkeit der Lokation",
    "entity_type": "market_locations",
@@ -2070,7 +2082,7 @@
    }
   },
   {
-   "defect_id": "DEF-176",
+   "defect_id": "DEF-177",
    "kind": "outside_parent_validity",
    "description_de": "Zuordnung beginnt vor der Gültigkeit der Lokation",
    "entity_type": "metering_locations",
@@ -2082,7 +2094,7 @@
    }
   },
   {
-   "defect_id": "DEF-177",
+   "defect_id": "DEF-178",
    "kind": "outside_parent_validity",
    "description_de": "Zuordnung beginnt vor der Gültigkeit der Lokation",
    "entity_type": "metering_locations",
@@ -2094,7 +2106,7 @@
    }
   },
   {
-   "defect_id": "DEF-178",
+   "defect_id": "DEF-179",
    "kind": "outside_parent_validity",
    "description_de": "Zuordnung endet nach der Marktlokation",
    "entity_type": "location_assignments",
@@ -2106,7 +2118,7 @@
    }
   },
   {
-   "defect_id": "DEF-179",
+   "defect_id": "DEF-180",
    "kind": "broken_reference",
    "description_de": "Verweis auf nicht vorhandenen Schlüssel (Geräteplatz)",
    "entity_type": "devices",
@@ -2118,7 +2130,7 @@
    }
   },
   {
-   "defect_id": "DEF-180",
+   "defect_id": "DEF-181",
    "kind": "missing_reference",
    "description_de": "Verweis auf Geräteplatz fehlt",
    "entity_type": "devices",
@@ -2129,7 +2141,7 @@
    }
   },
   {
-   "defect_id": "DEF-181",
+   "defect_id": "DEF-182",
    "kind": "broken_reference",
    "description_de": "Verweis auf nicht vorhandenen Schlüssel (Anlage)",
    "entity_type": "devices",
@@ -2141,7 +2153,7 @@
    }
   },
   {
-   "defect_id": "DEF-182",
+   "defect_id": "DEF-183",
    "kind": "missing_reference",
    "description_de": "Verweis auf Anlage fehlt",
    "entity_type": "devices",
@@ -2152,7 +2164,7 @@
    }
   },
   {
-   "defect_id": "DEF-183",
+   "defect_id": "DEF-184",
    "kind": "broken_reference",
    "description_de": "Verweis auf nicht vorhandenen Schlüssel (Anlage)",
    "entity_type": "points_of_delivery",
@@ -2164,7 +2176,7 @@
    }
   },
   {
-   "defect_id": "DEF-184",
+   "defect_id": "DEF-185",
    "kind": "missing_reference",
    "description_de": "Verweis auf Anlage fehlt",
    "entity_type": "points_of_delivery",
@@ -2175,7 +2187,7 @@
    }
   },
   {
-   "defect_id": "DEF-185",
+   "defect_id": "DEF-186",
    "kind": "broken_reference",
    "description_de": "Verweis auf nicht vorhandenen Schlüssel (Marktlokation)",
    "entity_type": "location_assignments",
@@ -2187,7 +2199,7 @@
    }
   },
   {
-   "defect_id": "DEF-186",
+   "defect_id": "DEF-187",
    "kind": "missing_reference",
    "description_de": "Verweis auf Marktlokation fehlt",
    "entity_type": "location_assignments",
@@ -2198,7 +2210,7 @@
    }
   },
   {
-   "defect_id": "DEF-187",
+   "defect_id": "DEF-188",
    "kind": "broken_reference",
    "description_de": "Verweis auf nicht vorhandenen Schlüssel (Messlokation)",
    "entity_type": "location_assignments",
@@ -2210,7 +2222,7 @@
    }
   },
   {
-   "defect_id": "DEF-188",
+   "defect_id": "DEF-189",
    "kind": "missing_reference",
    "description_de": "Verweis auf Messlokation fehlt",
    "entity_type": "location_assignments",
@@ -2221,7 +2233,7 @@
    }
   },
   {
-   "defect_id": "DEF-189",
+   "defect_id": "DEF-190",
    "kind": "broken_reference",
    "description_de": "Verweis auf nicht vorhandenen Schlüssel (Zählpunkt (SAP Point of Delivery))",
    "entity_type": "pod_assignments",
@@ -2233,7 +2245,7 @@
    }
   },
   {
-   "defect_id": "DEF-190",
+   "defect_id": "DEF-191",
    "kind": "missing_reference",
    "description_de": "Verweis auf Zählpunkt (SAP Point of Delivery) fehlt",
    "entity_type": "pod_assignments",
@@ -2244,7 +2256,7 @@
    }
   },
   {
-   "defect_id": "DEF-191",
+   "defect_id": "DEF-192",
    "kind": "broken_reference",
    "description_de": "Verweis auf nicht vorhandenen Schlüssel (Marktlokation)",
    "entity_type": "pod_assignments",
@@ -2256,7 +2268,7 @@
    }
   },
   {
-   "defect_id": "DEF-192",
+   "defect_id": "DEF-193",
    "kind": "missing_reference",
    "description_de": "Verweis auf Marktlokation fehlt",
    "entity_type": "pod_assignments",
@@ -2267,7 +2279,7 @@
    }
   },
   {
-   "defect_id": "DEF-193",
+   "defect_id": "DEF-194",
    "kind": "wrong_market_object_type",
    "description_de": "Marktobjekttyp passt nicht zum Schlüssel des Marktobjekts",
    "entity_type": "pod_assignments",
@@ -2279,7 +2291,7 @@
    }
   },
   {
-   "defect_id": "DEF-194",
+   "defect_id": "DEF-195",
    "kind": "isolated_record",
    "description_de": "Zusätzlicher Geschäftspartner ohne Vertragskonto",
    "entity_type": "business_partners",
@@ -2290,7 +2302,7 @@
    }
   },
   {
-   "defect_id": "DEF-195",
+   "defect_id": "DEF-196",
    "kind": "isolated_record",
    "description_de": "Zusätzlicher Geschäftspartner ohne Vertragskonto",
    "entity_type": "business_partners",
@@ -2301,7 +2313,7 @@
    }
   },
   {
-   "defect_id": "DEF-196",
+   "defect_id": "DEF-197",
    "kind": "isolated_record",
    "description_de": "Zusätzlicher Geschäftspartner ohne Vertragskonto",
    "entity_type": "business_partners",
@@ -2312,7 +2324,7 @@
    }
   },
   {
-   "defect_id": "DEF-197",
+   "defect_id": "DEF-198",
    "kind": "isolated_record",
    "description_de": "Zusätzlicher Geschäftspartner ohne Vertragskonto",
    "entity_type": "business_partners",
@@ -2323,7 +2335,7 @@
    }
   },
   {
-   "defect_id": "DEF-198",
+   "defect_id": "DEF-199",
    "kind": "isolated_record",
    "description_de": "Zusätzliches Vertragskonto ohne Vertrag",
    "entity_type": "contract_accounts",
@@ -2334,7 +2346,7 @@
    }
   },
   {
-   "defect_id": "DEF-199",
+   "defect_id": "DEF-200",
    "kind": "isolated_record",
    "description_de": "Zusätzliches Vertragskonto ohne Vertrag",
    "entity_type": "contract_accounts",
@@ -2345,7 +2357,7 @@
    }
   },
   {
-   "defect_id": "DEF-200",
+   "defect_id": "DEF-201",
    "kind": "isolated_record",
    "description_de": "Zusätzliches Vertragskonto ohne Vertrag",
    "entity_type": "contract_accounts",
@@ -2356,7 +2368,7 @@
    }
   },
   {
-   "defect_id": "DEF-201",
+   "defect_id": "DEF-202",
    "kind": "isolated_record",
    "description_de": "Zusätzliches Anschlussobjekt ohne Verbrauchsstelle und Geräteplatz",
    "entity_type": "connection_objects",
@@ -2367,7 +2379,7 @@
    }
   },
   {
-   "defect_id": "DEF-202",
+   "defect_id": "DEF-203",
    "kind": "isolated_record",
    "description_de": "Zusätzliches Anschlussobjekt ohne Verbrauchsstelle und Geräteplatz",
    "entity_type": "connection_objects",
@@ -2378,7 +2390,7 @@
    }
   },
   {
-   "defect_id": "DEF-203",
+   "defect_id": "DEF-204",
    "kind": "isolated_record",
    "description_de": "Zusätzliches Anschlussobjekt ohne Verbrauchsstelle und Geräteplatz",
    "entity_type": "connection_objects",
@@ -2389,7 +2401,7 @@
    }
   },
   {
-   "defect_id": "DEF-204",
+   "defect_id": "DEF-205",
    "kind": "isolated_record",
    "description_de": "Zusätzliche Verbrauchsstelle ohne Anlage",
    "entity_type": "premises",
@@ -2400,7 +2412,7 @@
    }
   },
   {
-   "defect_id": "DEF-205",
+   "defect_id": "DEF-206",
    "kind": "isolated_record",
    "description_de": "Zusätzliche Verbrauchsstelle ohne Anlage",
    "entity_type": "premises",
@@ -2411,7 +2423,7 @@
    }
   },
   {
-   "defect_id": "DEF-206",
+   "defect_id": "DEF-207",
    "kind": "isolated_record",
    "description_de": "Zusätzliche Verbrauchsstelle ohne Anlage",
    "entity_type": "premises",
@@ -2422,7 +2434,7 @@
    }
   },
   {
-   "defect_id": "DEF-207",
+   "defect_id": "DEF-208",
    "kind": "missing_pod_assignment",
    "description_de": "Zuordnung des Zählpunkts zum Marktobjekt entfernt",
    "entity_type": "pod_assignments",
@@ -2433,7 +2445,7 @@
    }
   },
   {
-   "defect_id": "DEF-208",
+   "defect_id": "DEF-209",
    "kind": "missing_pod_assignment",
    "description_de": "Zuordnung des Zählpunkts zum Marktobjekt entfernt",
    "entity_type": "pod_assignments",
@@ -2444,7 +2456,7 @@
    }
   },
   {
-   "defect_id": "DEF-209",
+   "defect_id": "DEF-210",
    "kind": "missing_pod_assignment",
    "description_de": "Zuordnung des Zählpunkts zum Marktobjekt entfernt",
    "entity_type": "pod_assignments",
@@ -2455,7 +2467,7 @@
    }
   },
   {
-   "defect_id": "DEF-210",
+   "defect_id": "DEF-211",
    "kind": "missing_profile_field",
    "description_de": "Pflichtfeld fehlt: Vertragskontotyp",
    "entity_type": "contract_accounts",
@@ -2466,7 +2478,7 @@
    }
   },
   {
-   "defect_id": "DEF-211",
+   "defect_id": "DEF-212",
    "kind": "missing_profile_field",
    "description_de": "Pflichtfeld fehlt: Vertragskontotyp",
    "entity_type": "contract_accounts",
@@ -2477,7 +2489,7 @@
    }
   },
   {
-   "defect_id": "DEF-212",
+   "defect_id": "DEF-213",
    "kind": "missing_profile_field",
    "description_de": "Pflichtfeld fehlt: Zahlungsbedingung",
    "entity_type": "contract_accounts",
@@ -2488,7 +2500,7 @@
    }
   },
   {
-   "defect_id": "DEF-213",
+   "defect_id": "DEF-214",
    "kind": "missing_profile_field",
    "description_de": "Pflichtfeld fehlt: Zahlungsbedingung",
    "entity_type": "contract_accounts",
@@ -2499,7 +2511,7 @@
    }
   },
   {
-   "defect_id": "DEF-214",
+   "defect_id": "DEF-215",
    "kind": "missing_profile_field",
    "description_de": "Pflichtfeld fehlt: Währung",
    "entity_type": "contract_accounts",
@@ -2510,7 +2522,7 @@
    }
   },
   {
-   "defect_id": "DEF-215",
+   "defect_id": "DEF-216",
    "kind": "missing_profile_field",
    "description_de": "Pflichtfeld fehlt: Sparte",
    "entity_type": "installations",
@@ -2521,7 +2533,7 @@
    }
   },
   {
-   "defect_id": "DEF-216",
+   "defect_id": "DEF-217",
    "kind": "missing_profile_field",
    "description_de": "Pflichtfeld fehlt: Gültig ab",
    "entity_type": "installations",
@@ -2532,7 +2544,7 @@
    }
   },
   {
-   "defect_id": "DEF-217",
+   "defect_id": "DEF-218",
    "kind": "missing_profile_field",
    "description_de": "Pflichtfeld fehlt: Sparte",
    "entity_type": "contracts",
@@ -2543,7 +2555,7 @@
    }
   },
   {
-   "defect_id": "DEF-218",
+   "defect_id": "DEF-219",
    "kind": "missing_profile_field",
    "description_de": "Pflichtfeld fehlt: Sparte",
    "entity_type": "devices",
@@ -2554,7 +2566,7 @@
    }
   },
   {
-   "defect_id": "DEF-219",
+   "defect_id": "DEF-220",
    "kind": "missing_profile_field",
    "description_de": "Pflichtfeld fehlt: Sparte",
    "entity_type": "points_of_delivery",
@@ -2565,7 +2577,7 @@
    }
   },
   {
-   "defect_id": "DEF-220",
+   "defect_id": "DEF-221",
    "kind": "missing_profile_field",
    "description_de": "Pflichtfeld fehlt: Sparte",
    "entity_type": "market_locations",
@@ -2576,7 +2588,7 @@
    }
   },
   {
-   "defect_id": "DEF-221",
+   "defect_id": "DEF-222",
    "kind": "missing_profile_field",
    "description_de": "Pflichtfeld fehlt: Netzbetreiber (Codenummer)",
    "entity_type": "market_locations",
@@ -2587,7 +2599,7 @@
    }
   },
   {
-   "defect_id": "DEF-222",
+   "defect_id": "DEF-223",
    "kind": "missing_profile_field",
    "description_de": "Pflichtfeld fehlt: Netzbetreiber (Codenummer)",
    "entity_type": "market_locations",
@@ -2598,7 +2610,7 @@
    }
   },
   {
-   "defect_id": "DEF-223",
+   "defect_id": "DEF-224",
    "kind": "missing_profile_field",
    "description_de": "Pflichtfeld fehlt: Messlokations-ID",
    "entity_type": "metering_locations",
@@ -2609,7 +2621,7 @@
    }
   },
   {
-   "defect_id": "DEF-224",
+   "defect_id": "DEF-225",
    "kind": "missing_profile_field",
    "description_de": "Pflichtfeld fehlt: Messlokations-ID",
    "entity_type": "metering_locations",
@@ -2620,7 +2632,7 @@
    }
   },
   {
-   "defect_id": "DEF-225",
+   "defect_id": "DEF-226",
    "kind": "missing_profile_field",
    "description_de": "Pflichtfeld fehlt: Sparte",
    "entity_type": "metering_locations",
@@ -2631,7 +2643,7 @@
    }
   },
   {
-   "defect_id": "DEF-226",
+   "defect_id": "DEF-227",
    "kind": "missing_profile_field",
    "description_de": "Pflichtfeld fehlt: Messstellenbetreiber (Codenummer)",
    "entity_type": "metering_locations",
@@ -2642,7 +2654,7 @@
    }
   },
   {
-   "defect_id": "DEF-227",
+   "defect_id": "DEF-228",
    "kind": "missing_profile_field",
    "description_de": "Pflichtfeld fehlt: Messstellenbetreiber (Codenummer)",
    "entity_type": "metering_locations",
@@ -3379,6 +3391,13 @@
   {
    "rule_code": "DQ-013",
    "entity_type": "market_locations",
+   "entity_id": "MALO-0000249",
+   "field": "malo_id",
+   "caused_by": "DEF-110"
+  },
+  {
+   "rule_code": "DQ-013",
+   "entity_type": "market_locations",
    "entity_id": "MALO-0000329",
    "field": "malo_id",
    "caused_by": "DEF-107"
@@ -3423,126 +3442,126 @@
    "entity_type": "market_locations",
    "entity_id": "MALO-0000022",
    "field": null,
-   "caused_by": "DEF-114"
+   "caused_by": "DEF-115"
   },
   {
    "rule_code": "DQ-014",
    "entity_type": "market_locations",
    "entity_id": "MALO-0000137",
    "field": null,
-   "caused_by": "DEF-110"
+   "caused_by": "DEF-111"
   },
   {
    "rule_code": "DQ-014",
    "entity_type": "market_locations",
    "entity_id": "MALO-0000146",
    "field": null,
-   "caused_by": "DEF-111"
+   "caused_by": "DEF-112"
   },
   {
    "rule_code": "DQ-014",
    "entity_type": "market_locations",
    "entity_id": "MALO-0000173",
    "field": null,
-   "caused_by": "DEF-115"
+   "caused_by": "DEF-116"
   },
   {
    "rule_code": "DQ-014",
    "entity_type": "market_locations",
    "entity_id": "MALO-0000201",
    "field": null,
-   "caused_by": "DEF-112"
+   "caused_by": "DEF-113"
   },
   {
    "rule_code": "DQ-014",
    "entity_type": "market_locations",
    "entity_id": "MALO-0000255",
    "field": null,
-   "caused_by": "DEF-116"
+   "caused_by": "DEF-117"
   },
   {
    "rule_code": "DQ-014",
    "entity_type": "market_locations",
    "entity_id": "MALO-0000275",
    "field": null,
-   "caused_by": "DEF-186"
+   "caused_by": "DEF-187"
   },
   {
    "rule_code": "DQ-014",
    "entity_type": "market_locations",
    "entity_id": "MALO-0000397",
    "field": null,
-   "caused_by": "DEF-113"
+   "caused_by": "DEF-114"
   },
   {
    "rule_code": "DQ-014",
    "entity_type": "market_locations",
    "entity_id": "MALO-0000437",
    "field": null,
-   "caused_by": "DEF-185"
+   "caused_by": "DEF-186"
   },
   {
    "rule_code": "DQ-014",
    "entity_type": "metering_locations",
    "entity_id": "MELO-0000170",
    "field": null,
-   "caused_by": "DEF-111"
+   "caused_by": "DEF-112"
   },
   {
    "rule_code": "DQ-014",
    "entity_type": "metering_locations",
    "entity_id": "MELO-0000212",
    "field": null,
-   "caused_by": "DEF-110"
+   "caused_by": "DEF-111"
   },
   {
    "rule_code": "DQ-014",
    "entity_type": "metering_locations",
    "entity_id": "MELO-0000240",
    "field": null,
-   "caused_by": "DEF-112"
+   "caused_by": "DEF-113"
   },
   {
    "rule_code": "DQ-014",
    "entity_type": "metering_locations",
    "entity_id": "MELO-0000284",
    "field": null,
-   "caused_by": "DEF-188"
+   "caused_by": "DEF-189"
   },
   {
    "rule_code": "DQ-014",
    "entity_type": "metering_locations",
    "entity_id": "MELO-0000413",
    "field": null,
-   "caused_by": "DEF-113"
+   "caused_by": "DEF-114"
   },
   {
    "rule_code": "DQ-014",
    "entity_type": "metering_locations",
    "entity_id": "MELO-0000539",
    "field": null,
-   "caused_by": "DEF-187"
+   "caused_by": "DEF-188"
   },
   {
    "rule_code": "DQ-014",
    "entity_type": "metering_locations",
    "entity_id": "MELO-0000551",
    "field": null,
-   "caused_by": "DEF-117"
+   "caused_by": "DEF-118"
   },
   {
    "rule_code": "DQ-014",
    "entity_type": "metering_locations",
    "entity_id": "MELO-0000552",
    "field": null,
-   "caused_by": "DEF-118"
+   "caused_by": "DEF-119"
   },
   {
    "rule_code": "DQ-014",
    "entity_type": "metering_locations",
    "entity_id": "MELO-0000553",
    "field": null,
-   "caused_by": "DEF-119"
+   "caused_by": "DEF-120"
   },
   {
    "rule_code": "DQ-015",
@@ -3550,7 +3569,7 @@
    "entity_id": "0070000361",
    "field": "division",
    "discriminator": "installations",
-   "caused_by": "DEF-124"
+   "caused_by": "DEF-125"
   },
   {
    "rule_code": "DQ-015",
@@ -3558,7 +3577,7 @@
    "entity_id": "0070000422",
    "field": "division",
    "discriminator": "installations",
-   "caused_by": "DEF-120"
+   "caused_by": "DEF-121"
   },
   {
    "rule_code": "DQ-015",
@@ -3566,7 +3585,7 @@
    "entity_id": "0070000437",
    "field": "division",
    "discriminator": "installations",
-   "caused_by": "DEF-128"
+   "caused_by": "DEF-129"
   },
   {
    "rule_code": "DQ-015",
@@ -3574,7 +3593,7 @@
    "entity_id": "0070000533",
    "field": "division",
    "discriminator": "installations",
-   "caused_by": "DEF-134"
+   "caused_by": "DEF-135"
   },
   {
    "rule_code": "DQ-015",
@@ -3582,7 +3601,7 @@
    "entity_id": "0090000167",
    "field": "division",
    "discriminator": "installations",
-   "caused_by": "DEF-134"
+   "caused_by": "DEF-135"
   },
   {
    "rule_code": "DQ-015",
@@ -3590,7 +3609,7 @@
    "entity_id": "0090000241",
    "field": "division",
    "discriminator": "installations",
-   "caused_by": "DEF-129"
+   "caused_by": "DEF-130"
   },
   {
    "rule_code": "DQ-015",
@@ -3598,7 +3617,7 @@
    "entity_id": "0090000326",
    "field": "division",
    "discriminator": "installations",
-   "caused_by": "DEF-121"
+   "caused_by": "DEF-122"
   },
   {
    "rule_code": "DQ-015",
@@ -3606,77 +3625,77 @@
    "entity_id": "0090000499",
    "field": "division",
    "discriminator": "installations",
-   "caused_by": "DEF-125"
+   "caused_by": "DEF-126"
   },
   {
    "rule_code": "DQ-015",
    "entity_type": "location_assignments",
    "entity_id": "MLZ-0000023",
    "field": null,
-   "caused_by": "DEF-133"
+   "caused_by": "DEF-134"
   },
   {
    "rule_code": "DQ-015",
    "entity_type": "location_assignments",
    "entity_id": "MLZ-0000135",
    "field": null,
-   "caused_by": "DEF-131"
+   "caused_by": "DEF-132"
   },
   {
    "rule_code": "DQ-015",
    "entity_type": "location_assignments",
    "entity_id": "MLZ-0000218",
    "field": null,
-   "caused_by": "DEF-127"
+   "caused_by": "DEF-128"
   },
   {
    "rule_code": "DQ-015",
    "entity_type": "location_assignments",
    "entity_id": "MLZ-0000284",
    "field": null,
-   "caused_by": "DEF-132"
+   "caused_by": "DEF-133"
   },
   {
    "rule_code": "DQ-015",
    "entity_type": "location_assignments",
    "entity_id": "MLZ-0000546",
    "field": null,
-   "caused_by": "DEF-123"
+   "caused_by": "DEF-124"
   },
   {
    "rule_code": "DQ-015",
    "entity_type": "pod_assignments",
    "entity_id": "PMZ-0000020",
    "field": null,
-   "caused_by": "DEF-132"
+   "caused_by": "DEF-133"
   },
   {
    "rule_code": "DQ-015",
    "entity_type": "pod_assignments",
    "entity_id": "PMZ-0000028",
    "field": null,
-   "caused_by": "DEF-133"
+   "caused_by": "DEF-134"
   },
   {
    "rule_code": "DQ-015",
    "entity_type": "pod_assignments",
    "entity_id": "PMZ-0000030",
    "field": null,
-   "caused_by": "DEF-130"
+   "caused_by": "DEF-131"
   },
   {
    "rule_code": "DQ-015",
    "entity_type": "pod_assignments",
    "entity_id": "PMZ-0000084",
    "field": null,
-   "caused_by": "DEF-126"
+   "caused_by": "DEF-127"
   },
   {
    "rule_code": "DQ-015",
    "entity_type": "pod_assignments",
    "entity_id": "PMZ-0000539",
    "field": null,
-   "caused_by": "DEF-122"
+   "caused_by": "DEF-123"
   },
   {
    "rule_code": "DQ-015",
@@ -3684,7 +3703,7 @@
    "entity_id": "POD-0000062",
    "field": "division",
    "discriminator": "installations",
-   "caused_by": "DEF-126"
+   "caused_by": "DEF-127"
   },
   {
    "rule_code": "DQ-015",
@@ -3692,7 +3711,7 @@
    "entity_id": "POD-0000145",
    "field": "division",
    "discriminator": "installations",
-   "caused_by": "DEF-122"
+   "caused_by": "DEF-123"
   },
   {
    "rule_code": "DQ-015",
@@ -3700,7 +3719,7 @@
    "entity_id": "POD-0000198",
    "field": "division",
    "discriminator": "installations",
-   "caused_by": "DEF-130"
+   "caused_by": "DEF-131"
   },
   {
    "rule_code": "DQ-015",
@@ -3708,189 +3727,189 @@
    "entity_id": "POD-0000365",
    "field": "division",
    "discriminator": "installations",
-   "caused_by": "DEF-134"
+   "caused_by": "DEF-135"
   },
   {
    "rule_code": "DQ-016",
    "entity_type": "business_partners",
    "entity_id": "0010000016",
    "field": "postal_code",
-   "caused_by": "DEF-145"
+   "caused_by": "DEF-146"
   },
   {
    "rule_code": "DQ-016",
    "entity_type": "business_partners",
    "entity_id": "0010000094",
    "field": "city",
-   "caused_by": "DEF-146"
+   "caused_by": "DEF-147"
   },
   {
    "rule_code": "DQ-016",
    "entity_type": "business_partners",
    "entity_id": "0010000241",
    "field": "street",
-   "caused_by": "DEF-149"
+   "caused_by": "DEF-150"
   },
   {
    "rule_code": "DQ-016",
    "entity_type": "business_partners",
    "entity_id": "0010000264",
    "field": "house_number",
-   "caused_by": "DEF-144"
+   "caused_by": "DEF-145"
   },
   {
    "rule_code": "DQ-016",
    "entity_type": "business_partners",
    "entity_id": "0010000394",
    "field": "postal_code",
-   "caused_by": "DEF-147"
+   "caused_by": "DEF-148"
   },
   {
    "rule_code": "DQ-016",
    "entity_type": "business_partners",
    "entity_id": "0010000419",
    "field": "street",
-   "caused_by": "DEF-143"
+   "caused_by": "DEF-144"
   },
   {
    "rule_code": "DQ-016",
    "entity_type": "business_partners",
    "entity_id": "0010000424",
    "field": "city",
-   "caused_by": "DEF-150"
+   "caused_by": "DEF-151"
   },
   {
    "rule_code": "DQ-016",
    "entity_type": "business_partners",
    "entity_id": "0010000448",
    "field": "postal_code",
-   "caused_by": "DEF-148"
+   "caused_by": "DEF-149"
   },
   {
    "rule_code": "DQ-016",
    "entity_type": "connection_objects",
    "entity_id": "0040000026",
    "field": "postal_code",
-   "caused_by": "DEF-137"
+   "caused_by": "DEF-138"
   },
   {
    "rule_code": "DQ-016",
    "entity_type": "connection_objects",
    "entity_id": "0040000069",
    "field": "street",
-   "caused_by": "DEF-141"
+   "caused_by": "DEF-142"
   },
   {
    "rule_code": "DQ-016",
    "entity_type": "connection_objects",
    "entity_id": "0040000075",
    "field": "postal_code",
-   "caused_by": "DEF-140"
+   "caused_by": "DEF-141"
   },
   {
    "rule_code": "DQ-016",
    "entity_type": "connection_objects",
    "entity_id": "0040000162",
    "field": "street",
-   "caused_by": "DEF-135"
+   "caused_by": "DEF-136"
   },
   {
    "rule_code": "DQ-016",
    "entity_type": "connection_objects",
    "entity_id": "0040000232",
    "field": "house_number",
-   "caused_by": "DEF-136"
+   "caused_by": "DEF-137"
   },
   {
    "rule_code": "DQ-016",
    "entity_type": "connection_objects",
    "entity_id": "0040000265",
    "field": "city",
-   "caused_by": "DEF-138"
+   "caused_by": "DEF-139"
   },
   {
    "rule_code": "DQ-016",
    "entity_type": "connection_objects",
    "entity_id": "0040000321",
    "field": "postal_code",
-   "caused_by": "DEF-139"
+   "caused_by": "DEF-140"
   },
   {
    "rule_code": "DQ-016",
    "entity_type": "connection_objects",
    "entity_id": "0040000335",
    "field": "city",
-   "caused_by": "DEF-142"
+   "caused_by": "DEF-143"
   },
   {
    "rule_code": "DQ-017",
    "entity_type": "devices",
    "entity_id": "0090000090",
    "field": "serial_number",
-   "caused_by": "DEF-152"
+   "caused_by": "DEF-153"
   },
   {
    "rule_code": "DQ-017",
    "entity_type": "devices",
    "entity_id": "0090000127",
    "field": "manufacturer",
-   "caused_by": "DEF-155"
+   "caused_by": "DEF-156"
   },
   {
    "rule_code": "DQ-017",
    "entity_type": "devices",
    "entity_id": "0090000210",
    "field": "device_type",
-   "caused_by": "DEF-159"
+   "caused_by": "DEF-160"
   },
   {
    "rule_code": "DQ-017",
    "entity_type": "devices",
    "entity_id": "0090000210",
    "field": "manufacturer",
-   "caused_by": "DEF-160"
+   "caused_by": "DEF-161"
   },
   {
    "rule_code": "DQ-017",
    "entity_type": "devices",
    "entity_id": "0090000300",
    "field": "device_type",
-   "caused_by": "DEF-154"
+   "caused_by": "DEF-155"
   },
   {
    "rule_code": "DQ-017",
    "entity_type": "devices",
    "entity_id": "0090000395",
    "field": "manufacturer",
-   "caused_by": "DEF-156"
+   "caused_by": "DEF-157"
   },
   {
    "rule_code": "DQ-017",
    "entity_type": "devices",
    "entity_id": "0090000431",
    "field": "register_count",
-   "caused_by": "DEF-158"
+   "caused_by": "DEF-159"
   },
   {
    "rule_code": "DQ-017",
    "entity_type": "devices",
    "entity_id": "0090000433",
    "field": "serial_number",
-   "caused_by": "DEF-151"
+   "caused_by": "DEF-152"
   },
   {
    "rule_code": "DQ-017",
    "entity_type": "devices",
    "entity_id": "0090000472",
    "field": "register_count",
-   "caused_by": "DEF-157"
+   "caused_by": "DEF-158"
   },
   {
    "rule_code": "DQ-017",
    "entity_type": "devices",
    "entity_id": "0090000514",
    "field": "device_type",
-   "caused_by": "DEF-153"
+   "caused_by": "DEF-154"
   },
   {
    "rule_code": "DQ-018",
@@ -3898,7 +3917,7 @@
    "entity_id": "0070000039",
    "field": "valid_from",
    "discriminator": "installations",
-   "caused_by": "DEF-173"
+   "caused_by": "DEF-174"
   },
   {
    "rule_code": "DQ-018",
@@ -3906,7 +3925,7 @@
    "entity_id": "0070000078",
    "field": "valid_to",
    "discriminator": "installations",
-   "caused_by": "DEF-172"
+   "caused_by": "DEF-173"
   },
   {
    "rule_code": "DQ-018",
@@ -3914,7 +3933,7 @@
    "entity_id": "0070000103",
    "field": "valid_from",
    "discriminator": "installations",
-   "caused_by": "DEF-168"
+   "caused_by": "DEF-169"
   },
   {
    "rule_code": "DQ-018",
@@ -3922,7 +3941,7 @@
    "entity_id": "0070000194",
    "field": "valid_from",
    "discriminator": "installations",
-   "caused_by": "DEF-169"
+   "caused_by": "DEF-170"
   },
   {
    "rule_code": "DQ-018",
@@ -3930,7 +3949,7 @@
    "entity_id": "0070000220",
    "field": "valid_from",
    "discriminator": "installations",
-   "caused_by": "DEF-170"
+   "caused_by": "DEF-171"
   },
   {
    "rule_code": "DQ-018",
@@ -3938,21 +3957,21 @@
    "entity_id": "0070000528",
    "field": "valid_to",
    "discriminator": "installations",
-   "caused_by": "DEF-171"
+   "caused_by": "DEF-172"
   },
   {
    "rule_code": "DQ-018",
    "entity_type": "devices",
    "entity_id": "0090000469",
    "field": "valid_to",
-   "caused_by": "DEF-162"
+   "caused_by": "DEF-163"
   },
   {
    "rule_code": "DQ-018",
    "entity_type": "installations",
    "entity_id": "0060000223",
    "field": "valid_to",
-   "caused_by": "DEF-161"
+   "caused_by": "DEF-162"
   },
   {
    "rule_code": "DQ-018",
@@ -3960,7 +3979,7 @@
    "entity_id": "MLZ-0000126",
    "field": "valid_to",
    "discriminator": "market_locations",
-   "caused_by": "DEF-178"
+   "caused_by": "DEF-179"
   },
   {
    "rule_code": "DQ-018",
@@ -3968,7 +3987,7 @@
    "entity_id": "MLZ-0000234",
    "field": "valid_from",
    "discriminator": "market_locations",
-   "caused_by": "DEF-175"
+   "caused_by": "DEF-176"
   },
   {
    "rule_code": "DQ-018",
@@ -3976,7 +3995,7 @@
    "entity_id": "MLZ-0000431",
    "field": "valid_from",
    "discriminator": "metering_locations",
-   "caused_by": "DEF-176"
+   "caused_by": "DEF-177"
   },
   {
    "rule_code": "DQ-018",
@@ -3984,14 +4003,14 @@
    "entity_id": "MLZ-0000437",
    "field": "valid_from",
    "discriminator": "market_locations",
-   "caused_by": "DEF-174"
+   "caused_by": "DEF-175"
   },
   {
    "rule_code": "DQ-018",
    "entity_type": "location_assignments",
    "entity_id": "MLZ-0000441",
    "field": "valid_to",
-   "caused_by": "DEF-166"
+   "caused_by": "DEF-167"
   },
   {
    "rule_code": "DQ-018",
@@ -3999,35 +4018,35 @@
    "entity_id": "MLZ-0000465",
    "field": "valid_from",
    "discriminator": "metering_locations",
-   "caused_by": "DEF-177"
+   "caused_by": "DEF-178"
   },
   {
    "rule_code": "DQ-018",
    "entity_type": "market_locations",
    "entity_id": "MALO-0000331",
    "field": "valid_to",
-   "caused_by": "DEF-164"
+   "caused_by": "DEF-165"
   },
   {
    "rule_code": "DQ-018",
    "entity_type": "metering_locations",
    "entity_id": "MELO-0000165",
    "field": "valid_to",
-   "caused_by": "DEF-165"
+   "caused_by": "DEF-166"
   },
   {
    "rule_code": "DQ-018",
    "entity_type": "pod_assignments",
    "entity_id": "PMZ-0000211",
    "field": "valid_to",
-   "caused_by": "DEF-167"
+   "caused_by": "DEF-168"
   },
   {
    "rule_code": "DQ-018",
    "entity_type": "points_of_delivery",
    "entity_id": "POD-0000419",
    "field": "valid_to",
-   "caused_by": "DEF-163"
+   "caused_by": "DEF-164"
   },
   {
    "rule_code": "DQ-019",
@@ -4104,28 +4123,28 @@
    "entity_type": "business_partners",
    "entity_id": "0010000515",
    "field": null,
-   "caused_by": "DEF-194"
+   "caused_by": "DEF-195"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "business_partners",
    "entity_id": "0010000516",
    "field": null,
-   "caused_by": "DEF-195"
+   "caused_by": "DEF-196"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "business_partners",
    "entity_id": "0010000517",
    "field": null,
-   "caused_by": "DEF-196"
+   "caused_by": "DEF-197"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "business_partners",
    "entity_id": "0010000518",
    "field": null,
-   "caused_by": "DEF-197"
+   "caused_by": "DEF-198"
   },
   {
    "rule_code": "DQ-019",
@@ -4139,21 +4158,21 @@
    "entity_type": "connection_objects",
    "entity_id": "0040000404",
    "field": null,
-   "caused_by": "DEF-201"
+   "caused_by": "DEF-202"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "connection_objects",
    "entity_id": "0040000405",
    "field": null,
-   "caused_by": "DEF-202"
+   "caused_by": "DEF-203"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "connection_objects",
    "entity_id": "0040000406",
    "field": null,
-   "caused_by": "DEF-203"
+   "caused_by": "DEF-204"
   },
   {
    "rule_code": "DQ-019",
@@ -4202,161 +4221,161 @@
    "entity_type": "contract_accounts",
    "entity_id": "000200000561",
    "field": null,
-   "caused_by": "DEF-198"
+   "caused_by": "DEF-199"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "contract_accounts",
    "entity_id": "000200000562",
    "field": null,
-   "caused_by": "DEF-199"
+   "caused_by": "DEF-200"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "contract_accounts",
    "entity_id": "000200000563",
    "field": null,
-   "caused_by": "DEF-200"
+   "caused_by": "DEF-201"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "devices",
    "entity_id": "0090000023",
    "field": "installation_number",
-   "caused_by": "DEF-181"
+   "caused_by": "DEF-182"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "devices",
    "entity_id": "0090000040",
    "field": "installation_number",
-   "caused_by": "DEF-182"
+   "caused_by": "DEF-183"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "devices",
    "entity_id": "0090000355",
    "field": "device_location_number",
-   "caused_by": "DEF-180"
+   "caused_by": "DEF-181"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "devices",
    "entity_id": "0090000410",
    "field": "device_location_number",
-   "caused_by": "DEF-179"
+   "caused_by": "DEF-180"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "location_assignments",
    "entity_id": "MLZ-0000216",
    "field": "melo_key",
-   "caused_by": "DEF-188"
+   "caused_by": "DEF-189"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "location_assignments",
    "entity_id": "MLZ-0000364",
    "field": "malo_key",
-   "caused_by": "DEF-186"
+   "caused_by": "DEF-187"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "location_assignments",
    "entity_id": "MLZ-0000516",
    "field": "melo_key",
-   "caused_by": "DEF-187"
+   "caused_by": "DEF-188"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "location_assignments",
    "entity_id": "MLZ-0000535",
    "field": "malo_key",
-   "caused_by": "DEF-185"
+   "caused_by": "DEF-186"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "pod_assignments",
    "entity_id": "PMZ-0000002",
    "field": "market_object_key",
-   "caused_by": "DEF-193"
+   "caused_by": "DEF-194"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "pod_assignments",
    "entity_id": "PMZ-0000115",
    "field": "market_object_key",
-   "caused_by": "DEF-192"
+   "caused_by": "DEF-193"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "pod_assignments",
    "entity_id": "PMZ-0000243",
    "field": "pod_key",
-   "caused_by": "DEF-189"
+   "caused_by": "DEF-190"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "pod_assignments",
    "entity_id": "PMZ-0000323",
    "field": "pod_key",
-   "caused_by": "DEF-190"
+   "caused_by": "DEF-191"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "pod_assignments",
    "entity_id": "PMZ-0000492",
    "field": "market_object_key",
-   "caused_by": "DEF-191"
+   "caused_by": "DEF-192"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "points_of_delivery",
    "entity_id": "POD-0000063",
    "field": null,
-   "caused_by": "DEF-208"
+   "caused_by": "DEF-209"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "points_of_delivery",
    "entity_id": "POD-0000096",
    "field": "installation_number",
-   "caused_by": "DEF-183"
+   "caused_by": "DEF-184"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "points_of_delivery",
    "entity_id": "POD-0000149",
    "field": null,
-   "caused_by": "DEF-209"
+   "caused_by": "DEF-210"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "points_of_delivery",
    "entity_id": "POD-0000329",
    "field": null,
-   "caused_by": "DEF-207"
+   "caused_by": "DEF-208"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "points_of_delivery",
    "entity_id": "POD-0000383",
    "field": null,
-   "caused_by": "DEF-190"
+   "caused_by": "DEF-191"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "points_of_delivery",
    "entity_id": "POD-0000406",
    "field": null,
-   "caused_by": "DEF-189"
+   "caused_by": "DEF-190"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "points_of_delivery",
    "entity_id": "POD-0000451",
    "field": "installation_number",
-   "caused_by": "DEF-184"
+   "caused_by": "DEF-185"
   },
   {
    "rule_code": "DQ-019",
@@ -4405,147 +4424,147 @@
    "entity_type": "premises",
    "entity_id": "0050000501",
    "field": null,
-   "caused_by": "DEF-204"
+   "caused_by": "DEF-205"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "premises",
    "entity_id": "0050000502",
    "field": null,
-   "caused_by": "DEF-205"
+   "caused_by": "DEF-206"
   },
   {
    "rule_code": "DQ-019",
    "entity_type": "premises",
    "entity_id": "0050000503",
    "field": null,
-   "caused_by": "DEF-206"
+   "caused_by": "DEF-207"
   },
   {
    "rule_code": "DQ-020",
    "entity_type": "contract_accounts",
    "entity_id": "000200000117",
    "field": "account_category",
-   "caused_by": "DEF-210"
+   "caused_by": "DEF-211"
   },
   {
    "rule_code": "DQ-020",
    "entity_type": "contract_accounts",
    "entity_id": "000200000345",
    "field": "payment_terms",
-   "caused_by": "DEF-213"
+   "caused_by": "DEF-214"
   },
   {
    "rule_code": "DQ-020",
    "entity_type": "contract_accounts",
    "entity_id": "000200000371",
    "field": "payment_terms",
-   "caused_by": "DEF-212"
+   "caused_by": "DEF-213"
   },
   {
    "rule_code": "DQ-020",
    "entity_type": "contract_accounts",
    "entity_id": "000200000380",
    "field": "account_category",
-   "caused_by": "DEF-211"
+   "caused_by": "DEF-212"
   },
   {
    "rule_code": "DQ-020",
    "entity_type": "contract_accounts",
    "entity_id": "000200000497",
    "field": "currency",
-   "caused_by": "DEF-214"
+   "caused_by": "DEF-215"
   },
   {
    "rule_code": "DQ-020",
    "entity_type": "contracts",
    "entity_id": "0070000302",
    "field": "division",
-   "caused_by": "DEF-217"
+   "caused_by": "DEF-218"
   },
   {
    "rule_code": "DQ-020",
    "entity_type": "devices",
    "entity_id": "0090000536",
    "field": "division",
-   "caused_by": "DEF-218"
+   "caused_by": "DEF-219"
   },
   {
    "rule_code": "DQ-020",
    "entity_type": "installations",
    "entity_id": "0060000400",
    "field": "valid_from",
-   "caused_by": "DEF-216"
+   "caused_by": "DEF-217"
   },
   {
    "rule_code": "DQ-020",
    "entity_type": "installations",
    "entity_id": "0060000460",
    "field": "division",
-   "caused_by": "DEF-215"
+   "caused_by": "DEF-216"
   },
   {
    "rule_code": "DQ-020",
    "entity_type": "market_locations",
    "entity_id": "MALO-0000217",
    "field": "network_operator_code",
-   "caused_by": "DEF-222"
+   "caused_by": "DEF-223"
   },
   {
    "rule_code": "DQ-020",
    "entity_type": "market_locations",
    "entity_id": "MALO-0000228",
    "field": "network_operator_code",
-   "caused_by": "DEF-221"
+   "caused_by": "DEF-222"
   },
   {
    "rule_code": "DQ-020",
    "entity_type": "market_locations",
    "entity_id": "MALO-0000465",
    "field": "division",
-   "caused_by": "DEF-220"
+   "caused_by": "DEF-221"
   },
   {
    "rule_code": "DQ-020",
    "entity_type": "metering_locations",
    "entity_id": "MELO-0000116",
    "field": "melo_id",
-   "caused_by": "DEF-224"
+   "caused_by": "DEF-225"
   },
   {
    "rule_code": "DQ-020",
    "entity_type": "metering_locations",
    "entity_id": "MELO-0000419",
    "field": "division",
-   "caused_by": "DEF-225"
+   "caused_by": "DEF-226"
   },
   {
    "rule_code": "DQ-020",
    "entity_type": "metering_locations",
    "entity_id": "MELO-0000446",
    "field": "metering_operator_code",
-   "caused_by": "DEF-226"
+   "caused_by": "DEF-227"
   },
   {
    "rule_code": "DQ-020",
    "entity_type": "metering_locations",
    "entity_id": "MELO-0000481",
    "field": "metering_operator_code",
-   "caused_by": "DEF-227"
+   "caused_by": "DEF-228"
   },
   {
    "rule_code": "DQ-020",
    "entity_type": "metering_locations",
    "entity_id": "MELO-0000543",
    "field": "melo_id",
-   "caused_by": "DEF-223"
+   "caused_by": "DEF-224"
   },
   {
    "rule_code": "DQ-020",
    "entity_type": "points_of_delivery",
    "entity_id": "POD-0000199",
    "field": "division",
-   "caused_by": "DEF-219"
+   "caused_by": "DEF-220"
   }
  ],
  "expected_duplicate_pairs": [
@@ -4678,16 +4697,6 @@
    "entity_ids": [
     "0090000277",
     "0090000285"
-   ]
-  },
-  {
-   "rule_code": "DQ-013",
-   "kind": "malo_id_successive",
-   "description_de": "Gleiche Marktlokations-ID in zwei aufeinanderfolgenden Zeiträumen.",
-   "entity_type": "market_locations",
-   "entity_ids": [
-    "MALO-0000249",
-    "MALO-0000040"
    ]
   },
   {

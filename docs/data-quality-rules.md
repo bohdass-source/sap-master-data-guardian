@@ -144,7 +144,7 @@ Prüft, ob das Feld „Verbrauchsstellennummer“ gefüllt ist und auf einen Dat
 
 ## DQ-011 Widersprüche bei Geräten
 
-Meldet Geräte, deren Kombination aus Serialnummer und Gerätetyp im selben Zeitraum mehrfach vorkommt, und Geräte, deren Geräteplatz zu einem anderen Anschlussobjekt gehört als ihre Anlage. Beide Teile sind einzeln abschaltbar.
+Meldet Geräte, deren Kombination aus Serialnummer und Gerätetyp im selben Zeitraum mehrfach vorkommt, und Geräte, deren Geräteplatz zu einem anderen Anschlussobjekt gehört als ihre Anlage. Datensätze am selben Geräteplatz mit verschiedenen Anlagen gelten als ein Gerät, das mehreren Anlagen zugeordnet ist, und werden nicht gemeldet. Alle Teile sind einzeln einstellbar.
 
 - **Datenobjekte:** Geräte / Zähler
 - **Vorgehen:** Geräteeinbau vor Ort oder anhand des Einbaubelegs prüfen und Serialnummer oder Geräteplatz berichtigen.
@@ -154,6 +154,7 @@ Default configuration:
 ```json
 {
   "check_serial_reuse": true,
+  "ignore_same_location": true,
   "check_location_match": true
 }
 ```
@@ -175,17 +176,17 @@ Default configuration:
 
 ## DQ-013 Eindeutige Marktlokations-ID
 
-Meldet Marktlokationen, deren formal gültige Marktlokations-ID bei mehreren Datensätzen vorkommt. Standardmäßig zählen nur Datensätze mit überlappender Gültigkeit. Der Datensatz mit dem kleinsten Schlüssel wird nicht gemeldet; das ist keine Aussage darüber, welcher Datensatz richtig ist.
+Meldet Marktlokationen, deren formal gültige Marktlokations-ID bei mehreren Datensätzen vorkommt. Eine ID wird nur einmal und dauerhaft vergeben, deshalb zählen auch getrennte Zeiträume. Führt der Bestand Zeitscheiben derselben Marktlokation als eigene Datensätze, lässt sich die Prüfung auf überlappende Gültigkeit beschränken. Der Datensatz mit dem kleinsten Schlüssel wird nicht gemeldet; das ist keine Aussage darüber, welcher Datensatz richtig ist.
 
 - **Datenobjekte:** Marktlokationen
-- **Vorgehen:** Richtige Zuordnung der ID mit dem Netzbetreiber klären und die übrigen Datensätze berichtigen oder zeitlich abgrenzen.
+- **Vorgehen:** Richtige Zuordnung der ID mit dem Netzbetreiber klären und die übrigen Datensätze berichtigen.
 
 Default configuration:
 
 ```json
 {
   "scope": "dataset",
-  "only_overlapping_validity": true
+  "only_overlapping_validity": false
 }
 ```
 
@@ -265,7 +266,7 @@ Meldet Datensätze, deren Gültigkeit vor ihrem Beginn endet. Meldet außerdem V
 
 ## DQ-019 Verwaiste und isolierte Datensätze
 
-Meldet leere oder nicht auflösbare Referenzen von Geräten, Zählpunkten und Zuordnungen, die keine andere Regel prüft. Meldet außerdem isolierte Datensätze, auf die kein abhängiger Datensatz verweist, zum Beispiel Geschäftspartner ohne Vertragskonto. Welche Gruppen auf Isolation geprüft werden, ist konfigurierbar.
+Meldet leere oder nicht auflösbare Referenzen von Geräten, Zählpunkten und Zuordnungen, die keine andere Regel prüft. Geräte ohne Geräteplatz und ohne Anlage gelten als nicht eingebaut und werden nicht gemeldet; das ist einstellbar. Meldet außerdem isolierte Datensätze, auf die kein abhängiger Datensatz verweist, zum Beispiel Geschäftspartner ohne Vertragskonto. Welche Gruppen auf Isolation geprüft werden, ist konfigurierbar.
 
 - **Datenobjekte:** Geschäftspartner, Vertragskonten, Anschlussobjekte, Verbrauchsstellen, Geräte / Zähler, Zählpunkte (SAP Point of Delivery), MaLo/MeLo-Zuordnungen, Zählpunkt/Markt-Zuordnungen
 - **Vorgehen:** Richtigen Schlüssel ermitteln und eintragen oder den fehlenden Datensatz nachliefern.
@@ -280,7 +281,8 @@ Default configuration:
     "connection_objects",
     "premises",
     "points_of_delivery"
-  ]
+  ],
+  "allow_uninstalled_devices": true
 }
 ```
 

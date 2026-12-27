@@ -102,6 +102,7 @@ def test_partial_configuration_is_completed_with_defaults() -> None:
     assert validate_config("DQ-011", {"check_location_match": False}) == {
         "check_serial_reuse": True,
         "check_location_match": False,
+        "ignore_same_location": True,
     }
 
 

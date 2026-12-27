@@ -7,6 +7,7 @@ from typing import Annotated, Any
 from pydantic import AfterValidator, Field
 
 from app.domain.catalog import CATALOG
+from app.domain.dataset_view import is_blank
 from app.domain.enums import EntityType, MarketObjectType, RuleCategory, Severity
 from app.quality.rules.common import (
     E,
@@ -88,16 +89,30 @@ def _supported(value: list[EntityType]) -> list[EntityType]:
 
 class OrphanConfig(RuleConfig):
     isolated: Annotated[list[EntityType], AfterValidator(_supported)] = Field(default=list(_DEPENDANTS))
+    # SAP creates a device at goods receipt, before it is installed.
+    allow_uninstalled_devices: bool = True
 
 
 def check_orphans(ctx: RuleContext) -> Iterator[Finding]:
+    cfg = config(ctx, OrphanConfig)
+    in_stock = _uninstalled_devices(ctx) if cfg.allow_uninstalled_devices else frozenset()
     for entity_type, field in _OTHER_REFERENCES:
         target = CATALOG[entity_type].field(field).ref
         assert target is not None  # noqa: S101 - fixed table above
-        yield from check_reference(ctx, entity_type=entity_type, field=field, target=target)
+        for finding in check_reference(ctx, entity_type=entity_type, field=field, target=target):
+            if entity_type is not E.DEVICE or finding.entity_id not in in_stock:
+                yield finding
     yield from _market_object_references(ctx)
-    for entity_type in config(ctx, OrphanConfig).isolated:
+    for entity_type in cfg.isolated:
         yield from _isolated(ctx, entity_type)
+
+
+def _uninstalled_devices(ctx: RuleContext) -> frozenset[str]:
+    return frozenset(
+        key_of(E.DEVICE, d)
+        for d in ctx.view.all(E.DEVICE)
+        if is_blank(d.get("device_location_number")) and is_blank(d.get("installation_number"))
+    )
 
 
 def _market_object_references(ctx: RuleContext) -> Iterator[Finding]:
@@ -156,9 +171,10 @@ SPECS = (
             E.POD_ASSIGNMENT,
         ],
         description_de="Meldet leere oder nicht auflösbare Referenzen von Geräten, Zählpunkten und "
-        "Zuordnungen, die keine andere Regel prüft. Meldet außerdem isolierte Datensätze, auf die kein "
-        "abhängiger Datensatz verweist, zum Beispiel Geschäftspartner ohne Vertragskonto. Welche Gruppen "
-        "auf Isolation geprüft werden, ist konfigurierbar.",
+        "Zuordnungen, die keine andere Regel prüft. Geräte ohne Geräteplatz und ohne Anlage gelten als "
+        "nicht eingebaut und werden nicht gemeldet; das ist einstellbar. Meldet außerdem isolierte "
+        "Datensätze, auf die kein abhängiger Datensatz verweist, zum Beispiel Geschäftspartner ohne "
+        "Vertragskonto. Welche Gruppen auf Isolation geprüft werden, ist konfigurierbar.",
         guidance_de="Richtigen Schlüssel ermitteln und eintragen oder den fehlenden Datensatz nachliefern.",
         check=check_orphans,
         config_model=OrphanConfig,

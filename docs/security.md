@@ -21,7 +21,7 @@ What is implemented, what is not, and what an operator has to add. No external a
 | Formula injection | cells and column names that a spreadsheet would run get a leading apostrophe | `services/csv_safety.py` |
 | Script in a report | HTML reports are escaped and always delivered as a download | `services/reports.py` |
 | Changing history | database triggers reject updates of snapshots, audit events and review decisions | migration `0001` |
-| Instructions hidden in imported data | record values are not sent to a model; output must match a schema and cite known facts; the model has no tools | `ai/facts.py`, `ai/providers.py` |
+| Instructions hidden in imported data | values of personal fields and free text are not sent to a model, only facts of the finding; output must match a schema and cite known facts; the model has no tools | `ai/facts.py`, `ai/providers.py` |
 | Data sent to an external model | off by default, second switch needed, business keys replaced by placeholders | `services/ai_assistant.py` |
 | Master data in logs | SQL parameters hidden, failure logs without exception messages | `core/db.py`, `workers` |
 

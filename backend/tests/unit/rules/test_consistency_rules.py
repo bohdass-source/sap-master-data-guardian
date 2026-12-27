@@ -82,6 +82,22 @@ class TestDQ011Devices:
         assert spots("DQ-011", data) == [("D2", "serial_number"), ("D3", "serial_number")]
         assert spots("DQ-011", data, {"check_serial_reuse": False}) == []
 
+    def test_one_device_in_two_installations_is_no_conflict(self) -> None:
+        data = chain()
+        another(data, E.INSTALLATION, installation_number="I2")
+        another(data, E.DEVICE, device_number="D2", installation_number="I2")
+        assert spots("DQ-011", data) == []
+        assert spots("DQ-011", data, {"ignore_same_location": False}) == [("D2", "serial_number")]
+        another(data, E.DEVICE, device_number="D3", installation_number="I2")
+        assert spots("DQ-011", data) == [("D3", "serial_number")], "same installation twice"
+
+    def test_same_serial_at_another_location_is_a_conflict(self) -> None:
+        data = chain()
+        another(data, E.INSTALLATION, installation_number="I2")
+        another(data, E.DEVICE_LOCATION, device_location_number="DL2")
+        another(data, E.DEVICE, device_number="D2", installation_number="I2", device_location_number="DL2")
+        assert spots("DQ-011", data) == [("D2", "serial_number")]
+
     @pytest.mark.parametrize(
         "difference",
         [

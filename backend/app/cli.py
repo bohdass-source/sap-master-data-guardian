@@ -114,7 +114,7 @@ def _parser() -> argparse.ArgumentParser:
         "seed-reference", help="insert missing rules, migration profiles and mapping profiles"
     ).set_defaults(run=_seed_reference)
     commands.add_parser(
-        "seed-demo-users", help="create the five demo accounts (password: DEMO_PASSWORD or prompt)"
+        "seed-demo-users", help="create the demo accounts (password: DEMO_PASSWORD or prompt)"
     ).set_defaults(run=_seed_demo_users)
     commands.add_parser("disable-demo-users", help="deactivate all demo accounts").set_defaults(
         run=_disable_demo_users

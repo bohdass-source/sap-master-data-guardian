@@ -1,7 +1,7 @@
 """Consistency: DQ-007, DQ-011, DQ-015."""
 
 from collections import defaultdict
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from datetime import date
 from heapq import heappop, heappush
 from typing import Any
@@ -71,18 +71,20 @@ def _end(value: date) -> str | None:
 
 class DeviceConsistencyConfig(RuleConfig):
     check_serial_reuse: bool = True
+    # SAP assigns one device to two installations when Marktlokation and Messlokation are kept apart.
+    ignore_same_location: bool = True
     check_location_match: bool = True
 
 
 def check_devices(ctx: RuleContext) -> Iterator[Finding]:
     cfg = config(ctx, DeviceConsistencyConfig)
     if cfg.check_serial_reuse:
-        yield from _reused_serials(ctx)
+        yield from _reused_serials(ctx, cfg.ignore_same_location)
     if cfg.check_location_match:
         yield from _location_mismatch(ctx)
 
 
-def _reused_serials(ctx: RuleContext) -> Iterator[Finding]:
+def _reused_serials(ctx: RuleContext, ignore_same_location: bool) -> Iterator[Finding]:
     groups: dict[tuple[str, str], list[Record]] = defaultdict(list)
     for device in ctx.view.all(E.DEVICE):
         serial, device_type = device.get("serial_number"), device.get("device_type")
@@ -91,7 +93,9 @@ def _reused_serials(ctx: RuleContext) -> Iterator[Finding]:
     for group in groups.values():
         for cluster in overlapping_groups(group, "device_number"):
             keys = [key_of(E.DEVICE, d) for d in cluster]
-            for key in keys[1:]:
+            for position, key in enumerate(keys[1:], start=1):
+                if ignore_same_location and _further_installation(cluster[position], cluster[:position]):
+                    continue
                 others = [k for k in keys if k != key]
                 yield Finding(
                     entity_type=E.DEVICE,
@@ -101,6 +105,18 @@ def _reused_serials(ctx: RuleContext) -> Iterator[Finding]:
                     f"Zeitraum auch bei {key_list(others)} vor.",
                     evidence={"other_records": others[:20], "group_size": len(keys)},
                 )
+
+
+def _further_installation(device: Record, earlier: Sequence[Record]) -> bool:
+    """True if the record only assigns a device that is already known at this location to one more
+    installation."""
+    location, installation = device.get("device_location_number"), device.get("installation_number")
+    if is_blank(location) or is_blank(installation):
+        return False
+    same_place = [
+        d.get("installation_number") for d in earlier if d.get("device_location_number") == location
+    ]
+    return bool(same_place) and all(not is_blank(i) and i != installation for i in same_place)
 
 
 def _location_mismatch(ctx: RuleContext) -> Iterator[Finding]:
@@ -233,7 +249,8 @@ SPECS = (
         entity_types=[E.DEVICE],
         description_de="Meldet Geräte, deren Kombination aus Serialnummer und Gerätetyp im selben Zeitraum "
         "mehrfach vorkommt, und Geräte, deren Geräteplatz zu einem anderen Anschlussobjekt gehört als ihre "
-        "Anlage. Beide Teile sind einzeln abschaltbar.",
+        "Anlage. Datensätze am selben Geräteplatz mit verschiedenen Anlagen gelten als ein Gerät, das "
+        "mehreren Anlagen zugeordnet ist, und werden nicht gemeldet. Alle Teile sind einzeln einstellbar.",
         guidance_de="Geräteeinbau vor Ort oder anhand des Einbaubelegs prüfen und Serialnummer oder "
         "Geräteplatz berichtigen.",
         check=check_devices,
